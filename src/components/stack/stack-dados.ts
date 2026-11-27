@@ -30,6 +30,12 @@ export const GRAPH = {
     docker: 'D',
     linux: 'L',
     erps: 'ERP',
+    three: '3D',
+    astro: 'A',
+    cloudflare: 'CF',
+    abacatepay: 'AP',
+    mercadopago: 'MP',
+    pix: 'Pix',
   },
   /* Cada pilar: onde fica a etiqueta do grupo (anchor, em unidades do
      desenho, y para baixo) e o leque das folhas em volta dela: `leque` é
@@ -38,10 +44,14 @@ export const GRAPH = {
      desenhado, não simulado: é o que garante que nada se cobre. */
   pillars: {
     core: { color: '#f3f6ff', depth: -40, anchor: [0, 0], leque: [0, 0], raio: 0 },
-    frontend: { color: '#5b9cff', depth: -70, anchor: [-225, -80], leque: [205, 130], raio: 138 },
+    frontend: { color: '#5b9cff', depth: -70, anchor: [-225, -80], leque: [205, 140], raio: 160 },
     ai: { color: '#f0a94c', depth: -70, anchor: [195, -80], leque: [325, 160], raio: 165 },
-    backend: { color: '#93a4b8', depth: 40, anchor: [-195, 120], leque: [125, 130], raio: 128 },
-    infra: { color: '#7f8a99', depth: 40, anchor: [195, 120], leque: [55, 100], raio: 136 },
+    backend: { color: '#93a4b8', depth: 40, anchor: [-250, 120], leque: [125, 130], raio: 128 },
+    infra: { color: '#7f8a99', depth: 40, anchor: [250, 120], leque: [50, 120], raio: 150 },
+    /* Pagamentos fica embaixo do W, entre backend e infra (que abriram para
+       os lados para dar lugar a ele). Leque aberto para baixo: as
+       folhas das pontas levam o rótulo de lado, a do meio embaixo. */
+    pay: { color: '#3ecf9a', depth: 10, anchor: [0, 130], leque: [90, 130], raio: 100 },
   },
   nodes: [
     /* noIcon: o centro é o monograma "W" de propósito, então nem tenta
@@ -53,6 +63,8 @@ export const GRAPH = {
     { id: 'next', label: 'Next.js', pillar: 'frontend', r: 15 },
     { id: 'ts', label: 'TypeScript', pillar: 'frontend', r: 15 },
     { id: 'tw', label: 'Tailwind', pillar: 'frontend', r: 10 },
+    { id: 'astro', label: 'Astro', pillar: 'frontend', r: 10 },
+    { id: 'three', label: 'Three.js', pillar: 'frontend', r: 11 },
 
     { id: 'h-ai', label: 'IA & AUTOMAÇÃO', pillar: 'ai', r: 9, hub: true },
     /* A ordem é a do leque, de cima para baixo: rótulo curto no topo (onde os
@@ -79,14 +91,21 @@ export const GRAPH = {
       mobile: 'hide',
     },
     { id: 'docker', label: 'Docker', pillar: 'infra', r: 9.5, mobile: 'hide' },
-    { id: 'linux', label: 'Linux / WSL', pillar: 'infra', r: 9.5, mobile: 'hide' },
+    { id: 'linux', label: 'Linux · nginx · pm2', pillar: 'infra', r: 9.5, mobile: 'hide' },
+    { id: 'cloudflare', label: 'Cloudflare Tunnel', pillar: 'infra', r: 9.5, mobile: 'hide' },
     { id: 'erps', label: 'ERP CIGAM', pillar: 'infra', r: 9.5, mobile: 'hide' },
+
+    { id: 'h-pay', label: 'PAGAMENTOS', pillar: 'pay', r: 8, hub: true },
+    { id: 'mercadopago', label: 'Mercado Pago', pillar: 'pay', r: 11 },
+    { id: 'pix', label: 'Pix · webhooks', pillar: 'pay', r: 10 },
+    { id: 'abacatepay', label: 'AbacatePay', pillar: 'pay', r: 11 },
   ],
   edges: [
     ['w', 'h-fe'],
     ['w', 'h-ai'],
     ['w', 'h-be'],
     ['w', 'h-in'],
+    ['w', 'h-pay'],
     ['h-fe', 'react'],
     ['h-fe', 'next'],
     ['h-fe', 'ts'],
@@ -104,6 +123,15 @@ export const GRAPH = {
     ['h-in', 'docker'],
     ['h-in', 'linux'],
     ['h-in', 'erps'],
+    ['h-in', 'cloudflare'],
+    ['h-fe', 'astro'],
+    ['h-fe', 'three'],
+    ['h-pay', 'abacatepay'],
+    ['h-pay', 'mercadopago'],
+    ['h-pay', 'pix'],
+    ['abacatepay', 'supabase'],
+    ['mercadopago', 'next'],
+    ['pix', 'node'],
     ['next', 'aisdk'],
     ['aisdk', 'openai'],
     ['aisdk', 'claude'],

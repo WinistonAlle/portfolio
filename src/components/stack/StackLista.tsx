@@ -3,7 +3,7 @@
  * O grafo (StackGraph) precisa de largura: numa tela de 390px ele ficava
  * pequeno no meio de uma caixa alta, os nomes se atropelavam e metade da
  * stack era escondida pra caber. Aqui a mesma informação vira um trilho
- * vertical: o núcleo em cima e os quatro pilares descendo, cada um com as
+ * vertical: o núcleo em cima e os cinco pilares descendo, cada um com as
  * ferramentas.
  *
  * Lê os mesmos dados do grafo (stack-dados.ts) e não tem estado nenhum:
@@ -17,7 +17,7 @@ import './stack-lista.css';
 type No = (typeof GRAPH.nodes)[number];
 type Pilar = keyof typeof GRAPH.pillars;
 
-const ORDEM: Pilar[] = ['frontend', 'ai', 'backend', 'infra'];
+const ORDEM: Pilar[] = ['frontend', 'ai', 'backend', 'infra', 'pay'];
 
 const ehFolha = (n: No) => n.pillar !== 'core' && !('hub' in n && n.hub);
 
