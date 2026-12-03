@@ -5,7 +5,7 @@
    `date` é ano-mês: ordena a lista e vira "outubro de 2026" na dica da pílula.
    `url` é o link da credencial. Sem ele a linha aparece, mas não é clicável. */
 
-export type Issuer = 'Anthropic' | 'Asimov Academy' | 'D2L';
+export type Issuer = 'Anthropic' | 'Asimov Academy' | 'D2L' | 'OpenAI';
 
 export type Certification = {
   name: string;
@@ -16,6 +16,8 @@ export type Certification = {
 };
 
 const CERTIFICATIONS: Certification[] = [
+  /* Distintivo da OpenAI Academy (Accredible), concluído em 03/12/2026. */
+  { name: 'OpenAI Academy: AI Foundations', issuer: 'OpenAI', date: '2026-12' },
   { name: 'Claude Academy: Introduction to Claude Cowork', issuer: 'Anthropic', date: '2026-10' },
   { name: 'Claude Academy: Claude Code 101', issuer: 'Anthropic', date: '2026-10' },
   { name: 'Claude Academy: Claude 101', issuer: 'Anthropic', date: '2026-10' },

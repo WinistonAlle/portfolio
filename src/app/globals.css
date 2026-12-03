@@ -1916,6 +1916,32 @@ a.cert-piece:focus-visible .cert-frame {
   letter-spacing: -0.01em;
 }
 
+.cert-face--openai {
+  color: #0d0d0d;
+  background: linear-gradient(160deg, #ffffff, #f1f1f3);
+}
+.cert-face--openai .cf-orb {
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c9d4ff, #6f6bf0 55%, #3b3fd1);
+  margin-bottom: 2.6cqw;
+}
+.cert-face--openai .cf-kicker {
+  font-family: var(--font-mono), monospace;
+  font-size: 2.9cqw;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cert-face--openai .cf-small {
+  color: #6e6e73;
+}
+.cert-face--openai .cf-course {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 .cert-face--d2l {
   color: #0f1b33;
   background: linear-gradient(160deg, #fbfcff, #e8eefb);

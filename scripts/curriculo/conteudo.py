@@ -138,13 +138,13 @@ SECOES = [
     ]},
     {'titulo': 'Idiomas', 'itens': ['Português: nativo', 'Inglês: intermediário']},
     {'titulo': 'Certificações', 'itens': [
+        'OpenAI Academy (dez/2026): AI Foundations',
         'Anthropic, Claude Academy (out/2026): Claude 101, Claude Code 101 e Introduction to Claude '
         'Cowork',
         'Asimov Academy (set/2026): Construindo sites profissionais com Astro',
         'Asimov Academy (jun/2026): Construindo sites profissionais com IA, Masterclass Claude Code e '
         'Fundamentos do Vibe Design',
         'Asimov Academy (mai/2026): Dominando o OpenClaw, Claude Desktop e Agente com ChatGPT',
-        'Certificação Scrum e conclusão da trilha TIC em Git (out/2024)',
-        'Curso em Vídeo (Gustavo Guanabara): Python 3 - Mundo 1 e Mundo 2 (40 h cada), concluídos',
+        'Certificação Scrum e trilha TIC em Git (out/2024); Curso em Vídeo: Python 3, Mundos 1 e 2 (40 h cada)',
     ]},
 ]

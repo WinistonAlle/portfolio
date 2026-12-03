@@ -177,6 +177,21 @@ function Face({ item }: { item: WallItem }) {
       </span>
     );
   }
+  if (item.issuer === 'OpenAI') {
+    return (
+      <span className="cert-face cert-face--openai">
+        <span className="cf-orb" />
+        <span className="cf-kicker">OpenAI Academy · Badge</span>
+        <span className="cf-small">Awarded to</span>
+        <span className="cf-person">Winiston Alle</span>
+        <span className="cf-course">{item.name.replace('OpenAI Academy: ', '')}</span>
+        <span className="cf-foot">
+          <span>OpenAI</span>
+          <span>{item.faceDate}</span>
+        </span>
+      </span>
+    );
+  }
   if (item.issuer === 'Asimov Academy') {
     return (
       <span className="cert-face cert-face--asimov">

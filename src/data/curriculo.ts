@@ -26,7 +26,7 @@ export type Curriculo = {
 };
 
 /** 'AAAA-MM' da última revisão do PDF. Vira "outubro de 2026" na tela. */
-export const CURRICULO_ATUALIZADO = '2026-11';
+export const CURRICULO_ATUALIZADO = '2026-12';
 export const CURRICULO_PAGINAS = 2;
 
 export const curriculo: Localized<Curriculo> = {
