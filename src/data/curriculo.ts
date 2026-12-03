@@ -162,7 +162,7 @@ export const curriculo: Localized<Curriculo> = {
       },
       {
         nome: 'Portfólio',
-        texto: 'winiston.com.br, bilíngue (português e inglês), com 30 projetos documentados.',
+        texto: 'winiston.com.br, bilíngue (português e inglês), com 31 projetos documentados.',
         stack: 'Next.js, TypeScript, Three.js, Tailwind CSS',
       },
     ],

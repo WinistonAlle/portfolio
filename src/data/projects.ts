@@ -3363,4 +3363,108 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
+  {
+    n: '31',
+    slug: 'meus-estudos',
+    name: 'Meus estudos',
+    status: 'live',
+    context: 'Produto próprio',
+    groups: ['outros'],
+    line: {
+      pt: 'Um painel pessoal que junta 462 cursos, trilhas, provas e plataformas de 31 provedores, separa por tema, mostra o que estou fazendo e monta um plano de um certificado grátis por dia.',
+      en: 'A personal dashboard that gathers 462 courses, tracks, exams and platforms from 31 providers, sorts them by topic, shows what I am taking and builds a plan of one free certificate a day.',
+    },
+    stat: {
+      pt: [
+        '462 itens de 31 provedores em 10 temas, cada um com link oficial, duração e custo do certificado',
+        'Plano de dezembro com 29 certificados grátis confirmados, um por dia, e o resto do catálogo em 6 fases',
+        'Certificado só conta como grátis quando a página oficial confirma; o resto fica marcado como a confirmar',
+        'Um único arquivo HTML, sem framework e sem servidor; o progresso fica no navegador, com cópia de segurança',
+        '79 testes automáticos no navegador, auditoria de acessibilidade limpa e contagens que batem com os filtros',
+      ],
+      en: [
+        '462 items from 31 providers across 10 topics, each with its official link, duration and certificate cost',
+        'A December plan with 29 confirmed free certificates, one a day, and the rest of the catalog in 6 phases',
+        'A certificate only counts as free when the official page confirms it; the rest stays marked as unconfirmed',
+        'A single HTML file, no framework and no server; progress lives in the browser, with a backup copy',
+        '79 automated browser tests, a clean accessibility audit and counts that match the filters',
+      ],
+    },
+    tags: ['Python', 'HTML', 'CSS', 'JavaScript', 'localStorage', 'Playwright', 'axe'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/meus-estudos/capa.webp',
+      video: '/cases/meus-estudos/tour.mp4',
+      poster: '/cases/meus-estudos/poster.webp',
+      alt: {
+        pt: 'Tela inicial do painel Meus estudos com três cursos em Fazendo agora e, embaixo, o bloco azul Hoje no plano com o curso AI Foundations',
+        en: 'Home screen of the Meus estudos dashboard with three courses in Taking now and, below, the blue Today in the plan block with the AI Foundations course',
+      },
+    },
+    nota: {
+      pt: 'Ferramenta de uso pessoal, que roda no meu computador. As telas mostram a pesquisa real, sem o progresso que fica salvo no meu navegador.',
+      en: 'A tool for my own use that runs on my computer. The screens show the real research, without the progress saved in my browser.',
+    },
+    problem: {
+      pt: [
+        'Eu juntava cursos de todo lado: acesso vitalício da Asimov, academias da OpenAI e da Anthropic, Google, Microsoft, AWS, NVIDIA, posts do Instagram prometendo certificação grátis. Ficava tudo em abas, prints e anotações soltas, e eu não sabia o que já tinha feito, o que estava pela metade nem qual certificado servia de verdade para o LinkedIn.',
+        'Pior: muito post chama de certificado o que é só material de estudo, ou esconde que a prova é paga. Sem conferir na página oficial, a lista crescia com promessas que não se cumpriam.',
+      ],
+      en: [
+        'I collected courses from everywhere: lifetime access to Asimov, the OpenAI and Anthropic academies, Google, Microsoft, AWS, NVIDIA, Instagram posts promising free certification. It all lived in tabs, screenshots and loose notes, and I did not know what I had finished, what was half done or which certificate was actually worth putting on LinkedIn.',
+        'Worse: many posts call study material a certificate, or hide that the exam is paid. Without checking the official page, the list kept growing with promises that did not hold up.',
+      ],
+    },
+    solution: {
+      pt: [
+        'Um script em Python lê a pesquisa, classifica cada item por provedor, tema, tipo e custo do certificado e gera um único arquivo HTML com tudo dentro, fontes e logos incluídos. Cada curso novo que chega por um post passa pela página oficial antes de entrar, com a data da conferência e o que ainda falta confirmar.',
+        'O catálogo abre por tema ou por provedor, com busca e filtros de tempo, tipo e certificado. O número em cada tema é exatamente o que aparece ao clicar nele, conferido por teste. A ficha de cada curso mostra duração, custo do certificado e os dados da pesquisa, e o botão Começar abre o curso e já coloca ele em Fazendo agora.',
+        'A aba Plano monta dezembro com um certificado por dia: os 29 cursos com certificado grátis confirmado, do básico de IA até agentes, dados e negócios, cada um com a data. O curso do dia aparece em destaque no início e avança sozinho quando marco o certificado. Depois do mês, o resto do catálogo segue em seis fases, do básico ao avançado dentro de cada tema.',
+        'O progresso fica salvo no navegador, sem conta e sem servidor, com cópia de segurança em arquivo e um link para levar tudo a outro aparelho. Há tema claro e escuro, versão de celular com barra de abas e um tutorial que ilumina uma parte da tela por vez.',
+      ],
+      en: [
+        'A Python script reads the research, classifies each item by provider, topic, type and certificate cost and generates a single HTML file with everything inside, fonts and logos included. Every new course that arrives through a post goes through the official page before it gets in, with the check date and what is still unconfirmed.',
+        'The catalog opens by topic or by provider, with search and filters for time, type and certificate. The number on each topic is exactly what shows up when you click it, checked by a test. Each course sheet shows the duration, the certificate cost and the research data, and the Start button opens the course and puts it in Taking now.',
+        'The Plan tab lays out December with one certificate a day: the 29 courses with a confirmed free certificate, from AI basics to agents, data and business, each with its date. The course of the day stands out on the home screen and moves forward by itself when I mark the certificate. After the month, the rest of the catalog follows in six phases, from basic to advanced within each topic.',
+        'Progress is saved in the browser, with no account and no server, with a backup file and a link to carry everything to another device. There are light and dark themes, a phone layout with a tab bar and a tutorial that lights up one part of the screen at a time.',
+      ],
+    },
+    gallery: [
+      {
+        src: '/cases/meus-estudos/plano.webp',
+        alt: { pt: 'Aba Plano de dezembro com o contador 0 de 29 e a Semana 1, com o dia 1 AI Foundations em destaque azul', en: 'December plan tab with the 0 of 29 counter and Week 1, with day 1 AI Foundations highlighted in blue' },
+        caption: { pt: 'Um certificado grátis por dia, de 3 a 31 de dezembro, em quatro semanas com tema. O dia atual fica em destaque e cada linha já traz a data, o provedor e a duração.', en: 'One free certificate a day, from December 3 to 31, in four themed weeks. The current day stands out and each row already shows the date, the provider and the duration.' },
+      },
+      {
+        src: '/cases/meus-estudos/fases.webp',
+        alt: { pt: 'Fase 2 aberta com 101 cursos da Asimov Academy, começando por Introdução à Lógica de Programação e seguindo para Python', en: 'Phase 2 open with 101 Asimov Academy courses, starting with Introduction to Programming Logic and moving on to Python' },
+        caption: { pt: 'Depois de dezembro, o resto do catálogo em fases. Dentro de cada uma a ordem vai do básico ao avançado: lógica antes de Python, Python básico antes do intermediário.', en: 'After December, the rest of the catalog in phases. Within each one the order goes from basic to advanced: logic before Python, basic Python before intermediate.' },
+      },
+      {
+        src: '/cases/meus-estudos/catalogo.webp',
+        alt: { pt: 'Catálogo com a busca, dez temas com ícone e contagem e a lista de provedores com logo e número de itens', en: 'Catalog with the search box, ten topics with icon and count and the list of providers with logo and number of items' },
+        caption: { pt: 'O catálogo abre por tema ou por provedor. O número de cada bloco é o mesmo que aparece depois do clique, e um teste confere isso a cada mudança.', en: 'The catalog opens by topic or by provider. The number on each tile is the same one that shows after the click, and a test checks it on every change.' },
+      },
+      {
+        src: '/cases/meus-estudos/ficha.webp',
+        alt: { pt: 'Ficha do curso Claude Code in action com duração, tema, tipo, selo de badge gratuito, o botão Começar e as seis opções de situação', en: 'Course sheet for Claude Code in action with duration, topic, type, free badge label, the Start button and the six status options' },
+        caption: { pt: 'A ficha de cada curso: duração, custo do certificado e seis situações, de Ainda não comecei a Tenho o certificado. Salva sozinha e dá para desfazer.', en: 'Each course sheet: duration, certificate cost and six statuses, from Not started yet to I have the certificate. It saves by itself and can be undone.' },
+      },
+      {
+        src: '/cases/meus-estudos/conquistas.webp',
+        alt: { pt: 'Tela Conquistas com 10 certificados registrados, 2 para pegar e a lista do que falta emitir', en: 'Achievements screen with 10 certificates recorded, 2 to collect and the list of what is still to be issued' },
+        caption: { pt: 'Conquistas separa o que já está em mãos do que falta pegar. Emissão liberada pela plataforma não conta como certificado emitido.', en: 'Achievements separates what is already in hand from what is still to collect. A platform unlocking the certificate does not count as an issued one.' },
+      },
+      {
+        src: '/cases/meus-estudos/tutorial.webp',
+        alt: { pt: 'Tutorial com a tela escurecida e o bloco Hoje no plano iluminado ao lado do balão do passo 2 de 6', en: 'Tutorial with the screen dimmed and the Today in the plan block lit next to the step 2 of 6 bubble' },
+        caption: { pt: 'O tutorial ilumina uma parte da tela por vez e volta sempre que uma tela nova entra no painel.', en: 'The tutorial lights up one part of the screen at a time and comes back whenever a new screen joins the dashboard.' },
+      },
+      {
+        src: '/cases/meus-estudos/celular.webp',
+        alt: { pt: 'Três telas de celular: o início com Fazendo agora, o plano de dezembro e o catálogo por tema', en: 'Three phone screens: home with Taking now, the December plan and the catalog by topic' },
+        caption: { pt: 'No celular o menu vira uma barra de abas na base, e o plano e o catálogo descem em uma coluna.', en: 'On a phone the menu becomes a tab bar at the bottom, and the plan and the catalog flow into one column.' },
+      },
+    ],
+  },
 ];
