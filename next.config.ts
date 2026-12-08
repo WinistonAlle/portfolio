@@ -25,23 +25,14 @@ const nextConfig: NextConfig = {
       destination: 'https://winiston.com.br/:caminho*',
       permanent: true,
     }));
-    /* Endereço de planos no idioma errado vai pro certo (ver rewrites). */
-    const planos = [
-      { source: '/en/planos', destination: '/en/plans', permanent: true },
-      { source: '/pt/plans', destination: '/pt/planos', permanent: true },
-    ];
+    /* A página de planos saiu do ar (dez/2026). Link antigo cai no contato.
+       Temporário (307) pra não ficar preso no cache se ela voltar. */
+    const planos = ['/pt/planos', '/pt/plans', '/en/plans', '/en/planos'].map((source) => ({
+      source,
+      destination: `/${source.split('/')[1]}/contato`,
+      permanent: false,
+    }));
     return [...dominio, ...planos];
-  },
-  /* /en/plans é a mesma página de /en/planos (a pasta da rota é a do
-     português, ver SLUGS_TRADUZIDOS). O endereço oficial em inglês é /plans:
-     quem cair no outro é levado pra ele, e quem pede /pt/plans vai pro
-     português. beforeFiles: precisa valer antes da rota dinâmica [lang]. */
-  async rewrites() {
-    return {
-      beforeFiles: [{ source: '/en/plans', destination: '/en/planos' }],
-      afterFiles: [],
-      fallback: [],
-    };
   },
   async headers() {
     return [
