@@ -1081,12 +1081,12 @@ export const PROJECTS: Project[] = [
     },
     stat: {
       pt: [
-        'Trinta cases, cada um com vídeo do sistema rodando de verdade',
+        'Trinta e dois cases, cada um com vídeo do sistema rodando de verdade',
         'Português e inglês na mesma base: tradução faltando quebra o build',
         'A abertura é um MacBook 3D em three.js, guiado pela rolagem; no celular, um iPhone',
       ],
       en: [
-        'Thirty cases, each with video of the system actually running',
+        'Thirty-two cases, each with video of the system actually running',
         'Portuguese and English from one source: a missing translation breaks the build',
         'The opening is a 3D MacBook in three.js, driven by scroll; on phones, an iPhone',
       ],
@@ -3464,6 +3464,110 @@ export const PROJECTS: Project[] = [
         src: '/cases/meus-estudos/celular.webp',
         alt: { pt: 'Três telas de celular: o início com Fazendo agora, o plano de dezembro e o catálogo por tema', en: 'Three phone screens: home with Taking now, the December plan and the catalog by topic' },
         caption: { pt: 'No celular o menu vira uma barra de abas na base, e o plano e o catálogo descem em uma coluna.', en: 'On a phone the menu becomes a tab bar at the bottom, and the plan and the catalog flow into one column.' },
+      },
+    ],
+  },
+  {
+    n: '32',
+    slug: 'duboi',
+    name: 'DUBOI Vendas',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['outros'],
+    line: {
+      pt: 'Sistema de vendas de uma usina de torta de algodão no sertão da Paraíba: o vendedor lança a venda no celular na hora e a gestão vê tudo ao vivo para organizar entrega e produção.',
+      en: 'A sales system for a cottonseed cake mill in the backlands of Paraíba, Brazil: sellers log each sale on their phone on the spot and management sees everything live to plan deliveries and production.',
+    },
+    stat: {
+      pt: [
+        'Substituiu o talão de papel de saída de mercadoria; a venda chega na gestão no segundo em que é enviada',
+        'Vendedor lança a venda numa tela só e vê apenas as próprias vendas; a regra mora no banco, não na tela',
+        'Gestão com resumo ao vivo, entregas por cidade, produção com saldo, vendas, fichas e equipe',
+        'Site instalável no celular (PWA), com layout próprio para computador na gestão',
+        '57 testes automáticos e um teste de segurança do banco com usuários temporários',
+      ],
+      en: [
+        'Replaced the paper goods-out pad; a sale reaches management the second it is sent',
+        'A seller logs a sale on a single screen and sees only their own sales; the rule lives in the database, not the screen',
+        'Management with a live summary, deliveries by city, production with stock balance, sales, records and team',
+        'An installable phone app (PWA), with its own desktop layout for management',
+        '57 automated tests and a database security test with temporary users',
+      ],
+    },
+    tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'Postgres', 'RLS', 'Realtime', 'PWA', 'Vitest'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/duboi/capa.webp',
+      video: '/cases/duboi/tour.mp4',
+      poster: '/cases/duboi/poster.webp',
+      alt: {
+        pt: 'Resumo da gestão da DUBOI no computador: faixa verde com o total de hoje e a marca Ao vivo, o mês de dezembro comparado ao mês passado e o valor a receber',
+        en: 'DUBOI management summary on a computer: green band with today\'s total and the Live mark, December compared with last month and the amount to receive',
+      },
+    },
+    nota: {
+      pt: 'O sistema roda com vendas reais da usina. Todas as telas deste case usam pessoas, clientes e números inventados.',
+      en: 'The system runs with the mill\'s real sales. Every screen in this case uses made-up people, customers and numbers.',
+    },
+    problem: {
+      pt: [
+        'A DUBOI é uma usina de torta de algodão em Sousa, na Paraíba, vendida em sacos para fazendas e sítios da região. Cada venda era anotada num talão de papel pelos vendedores, que passam o dia na estrada, e só chegava ao escritório quando o vendedor voltava.',
+        'Com o papel, a dona não sabia quanto tinha vendido no dia até a noite, o gerente montava a carga do caminhão de cabeça e ninguém sabia ao certo quanto da produção já estava vendido mas ainda não tinha saído da usina.',
+      ],
+      en: [
+        'DUBOI is a cottonseed cake mill in Sousa, Paraíba, selling bags to farms across the region. Each sale was written on a paper pad by sellers who spend the day on the road, and it only reached the office when they got back.',
+        'With paper, the owner did not know the day\'s sales until evening, the manager planned the truck load from memory and nobody knew for sure how much of the production was already sold but had not left the mill yet.',
+      ],
+    },
+    solution: {
+      pt: [
+        'Na tela do vendedor tem só o que ele precisa: cliente, sacos em pasta e moída, preço combinado, frete ou retirada e se já pagou. O total é calculado, nunca digitado. Antes de enviar aparece uma conferência com tudo em letras grandes, e o envio é à prova de sinal ruim: se a internet cair no meio, a venda não sai duplicada.',
+        'A gestão abre num resumo que se atualiza sozinho a cada venda: total de hoje, o mês comparado com o mês passado até o mesmo dia, gráfico dia a dia, pasta contra moída, ticket médio, quanto já foi recebido e o desempenho de cada vendedor.',
+        'Entregas mostra o que precisa sair separado por cidade, com a soma de sacos para carregar o caminhão e um toque para marcar entregue ou retirado. Produção recebe o lançamento diário e mostra o saldo: produzido, vendido e vendido que ainda não saiu. Cada venda, cliente e vendedor tem uma ficha com o histórico.',
+        'As permissões ficam no banco, não só na tela: vendedor enxerga e corrige apenas as próprias vendas e só no mesmo dia, e cancelar é exclusivo da gestão. Equipe, senha padrão no primeiro acesso e tutorial guiado em todas as telas deixam a dona cuidar de tudo sem depender de mim.',
+      ],
+      en: [
+        'The seller\'s screen has only what they need: customer, bags of whole and ground cake, the agreed price, freight or pickup and whether it is paid. The total is calculated, never typed. Before sending, a review shows everything in large type, and sending survives bad signal: if the connection drops halfway, the sale is not duplicated.',
+        'Management opens on a summary that updates itself with every sale: today\'s total, the month compared with last month up to the same day, a day by day chart, whole against ground, average ticket, how much has been received and how each seller is doing.',
+        'Deliveries lists what needs to go out, grouped by city, with the bag count to load the truck and one tap to mark it delivered or picked up. Production takes the daily entry and shows the balance: produced, sold and sold but not yet out. Every sale, customer and seller has a record with its history.',
+        'Permissions live in the database, not just on screen: sellers see and fix only their own sales and only on the same day, and cancelling belongs to management alone. Team management, a default password on first login and a guided tutorial on every screen let the owner run it all without depending on me.',
+      ],
+    },
+    gallery: [
+      {
+        src: '/cases/duboi/celular.webp',
+        alt: { pt: 'Três telas de celular do vendedor: a nova venda preenchida, a conferência antes de enviar e a confirmação Venda enviada', en: 'Three seller phone screens: the filled new sale, the review before sending and the Sale sent confirmation' },
+        caption: { pt: 'O vendedor escolhe o cliente, digita os sacos e o preço, confere e envia. O total vai sendo calculado embaixo, e a confirmação traz o número da venda.', en: 'The seller picks the customer, types the bags and the price, reviews and sends. The total is worked out at the bottom, and the confirmation shows the sale number.' },
+      },
+      {
+        src: '/cases/duboi/entregas.webp',
+        alt: { pt: 'Tela Entregas com as abas A entregar, Retirada e Saíram hoje, o total de sacos para carregar e as vendas separadas por cidade com o botão Entregue', en: 'Deliveries screen with the To deliver, Pickup and Out today tabs, the bag total to load and sales grouped by city with the Delivered button' },
+        caption: { pt: 'O que precisa sair, separado por cidade, com a soma para carregar o caminhão. Venda parada há três dias ou mais ganha um aviso vermelho.', en: 'What needs to go out, grouped by city, with the total to load the truck. A sale waiting three days or more gets a red warning.' },
+      },
+      {
+        src: '/cases/duboi/producao.webp',
+        alt: { pt: 'Tela Produção com o lançamento do dia em pasta e moída, os saldos disponíveis para vender e a lista dos últimos dias lançados', en: 'Production screen with the day\'s entry in whole and ground, the balances available to sell and the list of recent days' },
+        caption: { pt: 'A produção do dia entra em dois números, e o saldo mostra quanto ainda dá para vender e quanto já foi vendido mas não saiu da usina.', en: 'The day\'s production goes in as two numbers, and the balance shows how much is left to sell and how much is sold but still at the mill.' },
+      },
+      {
+        src: '/cases/duboi/vendas.webp',
+        alt: { pt: 'Tela Vendas com filtro de 7 dias, busca por cliente, filtro por vendedor e a lista de vendas com situação de entrega e pagamento', en: 'Sales screen with the 7 days filter, customer search, seller filter and the list of sales with delivery and payment status' },
+        caption: { pt: 'Todas as vendas por período, cliente, vendedor ou situação, com o total do recorte no topo.', en: 'Every sale by period, customer, seller or status, with the total for the selection at the top.' },
+      },
+      {
+        src: '/cases/duboi/ficha.webp',
+        alt: { pt: 'Ficha de uma venda aberta ao lado da lista, com o valor, as ações de marcar retirado, pagamento, corrigir e cancelar, e quem comprou e vendeu', en: 'A sale record open beside the list, with the amount, actions to mark picked up, payment, fix and cancel, and who bought and sold' },
+        caption: { pt: 'A ficha da venda abre ao lado da lista. Dali a gestão marca a saída, o pagamento, corrige ou cancela, e segue para a ficha do cliente ou do vendedor.', en: 'The sale record opens beside the list. From there management marks it out, records payment, fixes or cancels it, and moves on to the customer or seller record.' },
+      },
+      {
+        src: '/cases/duboi/gestao-celular.webp',
+        alt: { pt: 'Três telas da gestão no celular: o resumo ao vivo, o gráfico do mês dia a dia e as entregas por cidade', en: 'Three management phone screens: the live summary, the month\'s day by day chart and deliveries by city' },
+        caption: { pt: 'A gestão também cabe no celular, com o menu embaixo. O gráfico compara pasta e moída em cores que continuam distintas para quem não enxerga cores.', en: 'Management also fits on a phone, with the menu at the bottom. The chart compares whole and ground cake in colours that stay distinct for colour blind users.' },
+      },
+      {
+        src: '/cases/duboi/tutorial.webp',
+        alt: { pt: 'Tutorial de primeiro acesso com a tela escurecida e as abas de Entregas iluminadas ao lado do balão do passo 1 de 4', en: 'First access tutorial with the screen dimmed and the Deliveries tabs lit next to the step 1 of 4 bubble' },
+        caption: { pt: 'No primeiro acesso, cada tela explica a si mesma iluminando uma parte por vez.', en: 'On first access, each screen explains itself by lighting up one part at a time.' },
       },
     ],
   },

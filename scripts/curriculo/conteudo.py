@@ -127,7 +127,7 @@ SECOES = [
         'AgentFlow (em desenvolvimento): terminal para trabalhar com vários agentes de IA de '
         'programação, que mostra a cota de cada um, recomenda qual usar e só executa com '
         'confirmação. Python, TUI, SQLite.',
-        'Portfólio: ' + link('winiston.com.br') + ', bilíngue (português e inglês), com 31 projetos '
+        'Portfólio: ' + link('winiston.com.br') + ', bilíngue (português e inglês), com 32 projetos '
         'documentados. Next.js, TypeScript, Three.js, Tailwind CSS. Repositórios em '
         + link('github.com/WinistonAlle') + '.',
     ]},
