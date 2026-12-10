@@ -1081,12 +1081,12 @@ export const PROJECTS: Project[] = [
     },
     stat: {
       pt: [
-        'Trinta e dois cases, cada um com vídeo do sistema rodando de verdade',
+        'Trinta e sete cases, cada um com vídeo do sistema rodando de verdade',
         'Português e inglês na mesma base: tradução faltando quebra o build',
         'A abertura é um MacBook 3D em three.js, guiado pela rolagem; no celular, um iPhone',
       ],
       en: [
-        'Thirty-two cases, each with video of the system actually running',
+        'Thirty-seven cases, each with video of the system actually running',
         'Portuguese and English from one source: a missing translation breaks the build',
         'The opening is a 3D MacBook in three.js, driven by scroll; on phones, an iPhone',
       ],
@@ -3568,6 +3568,551 @@ export const PROJECTS: Project[] = [
         src: '/cases/duboi/tutorial.webp',
         alt: { pt: 'Tutorial de primeiro acesso com a tela escurecida e as abas de Entregas iluminadas ao lado do balão do passo 1 de 4', en: 'First access tutorial with the screen dimmed and the Deliveries tabs lit next to the step 1 of 4 bubble' },
         caption: { pt: 'No primeiro acesso, cada tela explica a si mesma iluminando uma parte por vez.', en: 'On first access, each screen explains itself by lighting up one part at a time.' },
+      },
+    ],
+  },
+  {
+    n: '33',
+    slug: 'dra-lais-noe',
+    name: 'Dra. Laís Noé',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de uma médica psiquiatra de João Pessoa, nas cores e fontes das artes que ela já posta, com um teste rápido de ansiedade, mitos que viram com um toque e o caminho direto até o WhatsApp.',
+      en: 'Website for a psychiatrist in João Pessoa, in the colours and typefaces of the posts she already publishes, with a quick anxiety check, myths that flip with a tap and a direct path to WhatsApp.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar a ela, e virou reunião marcada pelo próprio site',
+        'Página inicial e páginas de Sobre, Atendimento, Laudos e Consulta online, todas em Astro',
+        'Conteúdo tirado do portfólio oficial dela: carreira, 14 áreas de atendimento, endereço e como funciona a consulta',
+        'Fora dos buscadores até ela aprovar; valores só pelo WhatsApp, por decisão dela',
+      ],
+      en: [
+        'Built as a preview to show her, and it turned into a meeting booked through the site itself',
+        'Home page plus About, Care, Medical reports and Online appointment pages, all in Astro',
+        'Content taken from her official portfolio: career, 14 areas of care, address and how the appointment works',
+        'Kept out of search engines until she approves; prices only on WhatsApp, her decision',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/dra-lais-noe/capa.webp',
+      video: '/cases/dra-lais-noe/tour.mp4',
+      poster: '/cases/dra-lais-noe/poster.webp',
+      alt: {
+        pt: 'Primeira tela do site em tons de areia: o título Como está sua Saúde Mental?, o botão de agendar e a foto da médica numa forma orgânica à direita',
+        en: 'First screen of the site in sand tones: the headline How is your Mental Health?, the booking button and the physician’s photo in an organic shape on the right',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://dra-lais-noe.vercel.app' }],
+    problem: {
+      pt: [
+        'A Dra. Laís atende em consultório em João Pessoa e online para o Brasil e o exterior, e tinha só o Instagram para mostrar isso. Quem chega até uma psiquiatra muitas vezes ainda carrega ideias erradas sobre o tratamento e precisa de um empurrão gentil para mandar a primeira mensagem.',
+        'O site precisava parecer dela, e não um modelo de clínica: as artes que ela posta já têm paleta, fontes e voz próprias.',
+      ],
+      en: [
+        'Dr. Laís sees patients at her office in João Pessoa and online across Brazil and abroad, and only had Instagram to show it. People who reach a psychiatrist often still carry wrong ideas about treatment and need a gentle nudge to send the first message.',
+        'The site had to feel like her, not like a clinic template: the posts she publishes already have their own palette, typefaces and voice.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A paleta e as fontes saíram das artes do Instagram dela: areia, linho, caramelo e café, com o vinho como único destaque, Playfair estreita nos títulos e Poppins no texto. Entre as dobras correm ondas suaves, e o menu só desce quando a pessoa começa a rolar.',
+        'A página conversa antes de vender: quando procurar um psiquiatra, quem é a Dra. Laís, uma frase que acende com a rolagem, mitos e verdades em cartas que viram com um toque e um teste de sete perguntas sobre as últimas duas semanas, com aviso claro de que não é diagnóstico. No fim, um mapa do consultório e o convite para o WhatsApp.',
+        'Depois da reunião, o marido dela mandou o portfólio oficial e o site ganhou o conteúdo de verdade: a história de Rondônia a João Pessoa, a aprovação em 1º lugar no Ministério da Saúde, as 14 áreas de atendimento e páginas próprias para laudos e consulta online, sempre sem prometer laudo, só a avaliação.',
+      ],
+      en: [
+        'The palette and typefaces came from her Instagram posts: sand, linen, caramel and coffee, with wine red as the only accent, a narrow Playfair for headings and Poppins for text. Soft waves run between sections, and the menu only comes down once the person starts scrolling.',
+        'The page talks before it sells: when to see a psychiatrist, who Dr. Laís is, a line that lights up as you scroll, myths and truths on cards that flip with a tap and a seven-question check about the last two weeks, clearly marked as not a diagnosis. At the end, a map of the office and the invitation to WhatsApp.',
+        'After the meeting, her husband sent the official portfolio and the site got the real content: the story from Rondônia to João Pessoa, first place in the Ministry of Health exam, the 14 areas of care and pages of their own for medical reports and online appointments, never promising a report, only the assessment.',
+      ],
+    },
+    gallery: [
+      {
+        src: '/cases/dra-lais-noe/procurar.webp',
+        alt: { pt: 'Dobra Quando procurar um psiquiatra?, com a foto da médica e um cartão café listando ansiedade, depressão, TDAH, burnout, insônia e transtornos de humor', en: 'When to see a psychiatrist? section, with the physician’s photo and a coffee-coloured card listing anxiety, depression, ADHD, burnout, insomnia and mood disorders' },
+        caption: { pt: 'Os sinais mais comuns, em linguagem do dia a dia, para a pessoa se reconhecer antes de pensar em diagnóstico.', en: 'The most common signs, in everyday language, so people recognise themselves before thinking about a diagnosis.' },
+      },
+      {
+        src: '/cases/dra-lais-noe/sobre.webp',
+        alt: { pt: 'Dobra Prazer, eu sou a Laís, com a história dela, a linha do tempo da carreira e a foto de blazer preto', en: 'Nice to meet you, I am Laís section, with her story, the career timeline and the photo in a black blazer' },
+        caption: { pt: 'A história dela e a carreira em linha do tempo, tiradas do portfólio oficial.', en: 'Her story and career as a timeline, taken from the official portfolio.' },
+      },
+      {
+        src: '/cases/dra-lais-noe/manifesto.webp',
+        alt: { pt: 'Dobra escura com a frase Nem sempre quem sorri está bem, com o final em itálico apagado', en: 'Dark section with the line Not everyone who smiles is okay, with the ending in faded italics' },
+        caption: { pt: 'A frase acende enquanto a rolagem passa por ela.', en: 'The line lights up as the scroll moves through it.' },
+      },
+      {
+        src: '/cases/dra-lais-noe/mitos.webp',
+        alt: { pt: 'Grade de seis cartas de Mito ou verdade? com frases como Psiquiatra é só para quem está muito mal', en: 'Grid of six Myth or truth? cards with lines such as Psychiatrists are only for people who are really unwell' },
+        caption: { pt: 'Cada carta vira com um toque e mostra a resposta. É o jeito de desfazer preconceito sem sermão.', en: 'Each card flips with a tap and shows the answer. It is a way to undo prejudice without a lecture.' },
+      },
+      {
+        src: '/cases/dra-lais-noe/teste.webp',
+        alt: { pt: 'Dobra Como anda a sua ansiedade? com o cartão da primeira pergunta e o botão Começar', en: 'How is your anxiety? section with the first question card and the Start button' },
+        caption: { pt: 'Sete perguntas sobre as últimas duas semanas, em cartões. As respostas ficam no aparelho da pessoa.', en: 'Seven questions about the last two weeks, on cards. The answers stay on the person’s device.' },
+      },
+      {
+        src: '/cases/dra-lais-noe/instagram.webp',
+        alt: { pt: 'Mosaico inclinado com as artes do Instagram da médica', en: 'Tilted mosaic of the physician’s Instagram posts' },
+        caption: { pt: 'As artes dela deslizam em fileiras, como uma amostra do que ela já publica.', en: 'Her posts slide by in rows, as a sample of what she already publishes.' },
+      },
+      {
+        src: '/cases/dra-lais-noe/mapa.webp',
+        alt: { pt: 'Dobra Onde me encontrar, com o mapa do consultório em Manaíra e o endereço ao lado', en: 'Where to find me section, with the map of the office in Manaíra and the address beside it' },
+        caption: { pt: 'O consultório no mapa e, logo abaixo, a opção online pelo Google Meet.', en: 'The office on the map and, right below, the online option through Google Meet.' },
+      },
+      {
+        src: '/cases/dra-lais-noe/celular.webp',
+        alt: { pt: 'Três telas de celular: a primeira tela, os sinais de quando procurar e os cartões de como posso ajudar', en: 'Three phone screens: the first screen, the signs of when to seek help and the how I can help cards' },
+        caption: { pt: 'No celular a foto vem primeiro e o menu vira uma gaveta.', en: 'On phones the photo comes first and the menu becomes a drawer.' },
+      },
+      {
+        src: '/cases/dra-lais-noe/celular-2.webp',
+        alt: { pt: 'Três telas de celular: os mitos, o teste de ansiedade e o convite final', en: 'Three phone screens: the myths, the anxiety check and the final invitation' },
+        caption: { pt: 'As cartas e o teste foram pensados primeiro para o dedo.', en: 'The cards and the check were designed for a thumb first.' },
+      },
+    ],
+  },
+  {
+    n: '34',
+    slug: 'dr-diogo-bonifacio',
+    name: 'Dr. Diogo Bonifácio',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de ozonioterapia e medicina regenerativa para dor crônica em Belém, com as terapias em cartas que se empilham, um teste de quatro perguntas sobre a dor e uma área para os profissionais que fazem os cursos dele.',
+      en: 'Website for ozone therapy and regenerative medicine for chronic pain in Belém, with the therapies on stacking cards, a four-question pain check and a section for the professionals who take his courses.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar a ele, publicado fora dos buscadores',
+        'Dois públicos na mesma página: paciente vai para o WhatsApp da clínica, aluno para o WhatsApp dos cursos',
+        'Teste da dor que monta a mensagem do WhatsApp com as respostas da pessoa',
+        'Identidade tirada do perfil dele: títulos estreitos em caixa alta, azul-marinho e o monograma db redesenhado em vetor',
+      ],
+      en: [
+        'Built as a preview to show him, published out of search engines',
+        'Two audiences on the same page: patients go to the clinic’s WhatsApp, students to the courses’ WhatsApp',
+        'Pain check that writes the WhatsApp message with the person’s answers',
+        'Identity taken from his profile: narrow all-caps headings, navy blue and the db monogram redrawn as a vector',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/dr-diogo-bonifacio/capa.webp',
+      video: '/cases/dr-diogo-bonifacio/tour.mp4',
+      poster: '/cases/dr-diogo-bonifacio/poster.webp',
+      alt: {
+        pt: 'Primeira tela em azul claro: o recorte do Dr. Diogo no centro, a palavra OZONIOTERAPIA gigante atrás e um bloco azul de vidro na base com Dor crônica tem tratamento',
+        en: 'First screen in light blue: a cut-out of Dr. Diogo in the centre, the word OZONIOTERAPIA huge behind him and a blue glass block at the bottom with Chronic pain can be treated',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://dr-diogo-bonifacio.vercel.app' }],
+    problem: {
+      pt: [
+        'O Dr. Diogo trata dor crônica com ozonioterapia e terapias regenerativas guiadas por ultrassom, e também forma outros profissionais. Paciente e aluno chegavam pelo mesmo Instagram, e cada um precisava de um caminho diferente até o WhatsApp certo.',
+        'Terapia injetável assusta quem nunca fez, e o site não podia prometer cura nem exagerar no tom.',
+      ],
+      en: [
+        'Dr. Diogo treats chronic pain with ozone therapy and ultrasound-guided regenerative therapies, and also trains other professionals. Patients and students arrived through the same Instagram, and each needed a different path to the right WhatsApp.',
+        'Injectable therapy scares people who have never had it, and the site could not promise a cure or overdo the tone.',
+      ],
+    },
+    solution: {
+      pt: [
+        'O topo segue uma referência que ele escolheu: o recorte dele no centro, OZONIOTERAPIA enorme atrás e um bloco de vidro azul na base, tudo com paralaxe na rolagem e no mouse. Logo depois vem a frase que resume o trabalho dele: a dor crônica não se resume a queixas e sintomas, ela é a própria doença.',
+        'O ozônio tem dobra própria, com os três efeitos (anti-inflamatório, analgésico, oxigenação). As outras terapias se empilham como cartas enquanto a pessoa rola, cada uma com a foto, para que serve e quando é indicada. O caminho do tratamento corre num trilho lateral preso na tela, da avaliação ao acompanhamento.',
+        'Para quem ainda está em dúvida, um teste de quatro perguntas sobre a dor: onde dói, há quanto tempo, o que já tentou e quanto atrapalha. As respostas vão prontas para o WhatsApp, e a conversa começa do ponto certo. Mais abaixo, a área dos cursos leva o profissional para outro número.',
+      ],
+      en: [
+        'The top follows a reference he picked: his cut-out in the centre, OZONIOTERAPIA huge behind him and a blue glass block at the bottom, all with parallax on scroll and mouse. Right after comes the line that sums up his work: chronic pain is not just complaints and symptoms, it is the disease itself.',
+        'Ozone has a section of its own, with the three effects (anti-inflammatory, pain relief, oxygenation). The other therapies stack like cards as people scroll, each with its photo, what it is for and when it is indicated. The treatment path runs along a side rail pinned on screen, from assessment to follow-up.',
+        'For those still unsure, a four-question pain check: where it hurts, for how long, what they have tried and how much it gets in the way. The answers go ready to WhatsApp, and the conversation starts at the right point. Further down, the courses section sends professionals to a different number.',
+      ],
+    },
+    gallery: [
+      {
+        src: '/cases/dr-diogo-bonifacio/ozonio.webp',
+        alt: { pt: 'Dobra azul Ozonioterapia, o centro do tratamento, com a foto da aplicação e os três efeitos embaixo', en: 'Blue section Ozone therapy, the heart of the treatment, with the photo of the procedure and the three effects below' },
+        caption: { pt: 'O ozônio explicado em três efeitos, sem jargão.', en: 'Ozone explained in three effects, without jargon.' },
+      },
+      {
+        src: '/cases/dr-diogo-bonifacio/terapias.webp',
+        alt: { pt: 'Carta da Proloterapia em cima da pilha de terapias, com a foto da seringa e para que serve', en: 'The Prolotherapy card on top of the therapy stack, with the syringe photo and what it is for' },
+        caption: { pt: 'As terapias se empilham com a rolagem. Cada carta diz para que serve e quando é indicada.', en: 'The therapies stack as you scroll. Each card says what it is for and when it is indicated.' },
+      },
+      {
+        src: '/cases/dr-diogo-bonifacio/tratamento.webp',
+        alt: { pt: 'Dobra Como é o tratamento, com os passos em fotos lado a lado e o cartão Comece pela avaliação no fim', en: 'How the treatment works section, with the steps as photos side by side and the Start with an assessment card at the end' },
+        caption: { pt: 'Os passos correm para o lado enquanto a página fica presa, e terminam no convite para a avaliação.', en: 'The steps move sideways while the page stays pinned, ending with the invitation to an assessment.' },
+      },
+      {
+        src: '/cases/dr-diogo-bonifacio/quiz.webp',
+        alt: { pt: 'Dobra Vamos entender a sua dor?, com o cartão das quatro perguntas e o botão Começar', en: 'Let’s understand your pain? section, with the four-question card and the Start button' },
+        caption: { pt: 'Quatro perguntas, menos de um minuto. No fim, as respostas já vão escritas na mensagem do WhatsApp.', en: 'Four questions, under a minute. At the end, the answers are already written into the WhatsApp message.' },
+      },
+      {
+        src: '/cases/dr-diogo-bonifacio/sobre.webp',
+        alt: { pt: 'Dobra Dr. Diogo Bonifácio, com a foto dele dando aula, os números de carreira e a lista de títulos', en: 'Dr. Diogo Bonifácio section, with a photo of him teaching, career numbers and the list of credentials' },
+        caption: { pt: 'Vinte e cinco anos de carreira e mais de mil profissionais formados, com as fotos das aulas dele.', en: 'Twenty-five years of career and more than a thousand professionals trained, with photos of his classes.' },
+      },
+      {
+        src: '/cases/dr-diogo-bonifacio/cursos.webp',
+        alt: { pt: 'Dobra Para profissionais de saúde, com a lista de cursos do instituto e a foto de uma aula prática', en: 'For health professionals section, with the institute’s course list and a photo of a hands-on class' },
+        caption: { pt: 'Os cursos do instituto ficam numa dobra só deles, com um botão para outro WhatsApp.', en: 'The institute’s courses sit in a section of their own, with a button to a different WhatsApp.' },
+      },
+      {
+        src: '/cases/dr-diogo-bonifacio/celular.webp',
+        alt: { pt: 'Três telas de celular: a primeira tela, a dobra do ozônio e as cartas das terapias', en: 'Three phone screens: the first screen, the ozone section and the therapy cards' },
+        caption: { pt: 'No celular o bloco de vidro fica na base da foto e as cartas ocupam a largura toda.', en: 'On phones the glass block sits at the bottom of the photo and the cards take the full width.' },
+      },
+      {
+        src: '/cases/dr-diogo-bonifacio/celular-2.webp',
+        alt: { pt: 'Três telas de celular: os passos do tratamento, o teste da dor e as dúvidas', en: 'Three phone screens: the treatment steps, the pain check and the questions' },
+        caption: { pt: 'O trilho e o teste também funcionam no dedo.', en: 'The rail and the check work with a thumb too.' },
+      },
+    ],
+  },
+  {
+    n: '35',
+    slug: 'dr-cristiano-sampaio',
+    name: 'Dr. Cristiano Sampaio',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de um nutricionista especialista em emagrecimento, com comida de verdade voando pela tela, um método que troca de cor conforme a rolagem e um prato que se monta sozinho.',
+      en: 'Website for a nutritionist who specialises in weight loss, with real food flying across the screen, a method that changes colour as you scroll and a plate that builds itself.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar a ele, publicado fora dos buscadores',
+        'Atende em Brasília e em Crateús por datas de agenda aberta: o site manda perguntar a próxima pelo WhatsApp',
+        'Mais de 20 alimentos recortados, parte em fotos livres de direitos e parte gerada por IA',
+        'Teste de quatro perguntas sobre o que trava o emagrecimento, sem diagnóstico',
+      ],
+      en: [
+        'Built as a preview to show him, published out of search engines',
+        'He sees patients in Brasília and Crateús on open-schedule dates: the site sends people to ask for the next one on WhatsApp',
+        'More than 20 cut-out foods, some from royalty-free photos and some generated by AI',
+        'Four-question check on what is holding weight loss back, with no diagnosis',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/dr-cristiano-sampaio/capa.webp',
+      video: '/cases/dr-cristiano-sampaio/tour.mp4',
+      poster: '/cases/dr-cristiano-sampaio/poster.webp',
+      alt: {
+        pt: 'Primeira tela em branco esverdeado: o nutricionista de terno sentado à esquerda sobre um cartão verde e o título Já tentou de tudo e não consegue emagrecer? à direita',
+        en: 'First screen in green-tinted white: the nutritionist in a suit sitting on the left over a green card and the headline Tried everything and still can’t lose weight? on the right',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://dr-cristiano-sampaio.vercel.app' }],
+    problem: {
+      pt: [
+        'O Dr. Cristiano trabalha emagrecimento pelo intestino, com nutrição ortomolecular, e atende presencialmente em duas cidades, Brasília e Crateús, só em datas de agenda aberta. Quem chegava pelo Instagram não entendia o método nem sabia quando ele estaria na cidade.',
+        'A primeira versão ficou com cara de consultório médico, e ele pediu o contrário: cara de nutrição, comida de verdade e nada de promessa de resultado.',
+      ],
+      en: [
+        'Dr. Cristiano works on weight loss through the gut, with orthomolecular nutrition, and sees patients in person in two cities, Brasília and Crateús, only on open-schedule dates. People coming from Instagram did not understand the method or know when he would be in town.',
+        'The first version looked like a doctor’s office, and he asked for the opposite: a nutrition feel, real food and no promise of results.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A paleta virou verde profundo com verde folha, e a comida entrou como protagonista: abacate, morangos, salmão, ovos, grão-de-bico, cada um recortado e balançando de leve. No método, a tela fica presa e cada um dos quatro pilares troca a mancha de cor, o título e os alimentos que voam ao redor.',
+        'Depois vem um teste de quatro perguntas sobre o que trava o emagrecimento e uma pilha de cartas com quem ele atende, de emagrecimento a saúde da mulher, com fotos geradas para cada caso. Mais abaixo, os alimentos se juntam num prato feito enquanto a pessoa rola, ao lado de uma frase dele: emagrecer com saúde é fazer o corpo voltar a trabalhar a seu favor.',
+        'O fim do site responde a dúvida da agenda: Brasília e Crateús em dois cartões, cada um levando ao WhatsApp para saber a próxima data.',
+      ],
+      en: [
+        'The palette became deep green with leaf green, and food took the lead: avocado, strawberries, salmon, eggs, chickpeas, each one cut out and gently swaying. In the method, the screen stays pinned and each of the four pillars changes the colour blob, the headline and the food flying around it.',
+        'Then comes a four-question check on what is holding weight loss back and a stack of cards with who he sees, from weight loss to women’s health, with photos generated for each case. Further down, the foods come together on a plate as people scroll, next to a line of his: losing weight healthily is getting the body to work in your favour again.',
+        'The end of the site answers the schedule question: Brasília and Crateús on two cards, each leading to WhatsApp to find out the next date.',
+      ],
+    },
+    gallery: [
+      {
+        src: '/cases/dr-cristiano-sampaio/metodo.webp',
+        alt: { pt: 'Método do Dr. Cristiano no pilar Saúde intestinal, com uma mancha verde e alimentos ao redor', en: 'Dr. Cristiano’s method on the Gut health pillar, with a green blob and foods around it' },
+        caption: { pt: 'A dobra fica presa e a rolagem passa pelos quatro pilares do método.', en: 'The section stays pinned and scrolling moves through the four pillars of the method.' },
+      },
+      {
+        src: '/cases/dr-cristiano-sampaio/metodo-2.webp',
+        alt: { pt: 'O mesmo método no pilar Abordagem ortomolecular, com o fundo pêssego e a mancha laranja', en: 'The same method on the Orthomolecular approach pillar, with a peach background and an orange blob' },
+        caption: { pt: 'A cada pilar mudam a cor, a forma da mancha e a comida que voa.', en: 'With each pillar the colour, the blob shape and the flying food change.' },
+      },
+      {
+        src: '/cases/dr-cristiano-sampaio/teste.webp',
+        alt: { pt: 'Dobra verde-escura O que está travando o seu emagrecimento?, com a primeira pergunta e os botões Sim e Não', en: 'Dark green section What is holding your weight loss back?, with the first question and the Yes and No buttons' },
+        caption: { pt: 'Quatro perguntas de sim ou não, e as respostas vão para o WhatsApp.', en: 'Four yes or no questions, and the answers go to WhatsApp.' },
+      },
+      {
+        src: '/cases/dr-cristiano-sampaio/pilha.webp',
+        alt: { pt: 'Pilha de cartas com Composição corporal e Saúde intestinal, cada uma com uma foto de comida', en: 'Stack of cards with Body composition and Gut health, each with a food photo' },
+        caption: { pt: 'Quem ele atende, em cartas que se empilham com a rolagem.', en: 'Who he sees, on cards that stack as you scroll.' },
+      },
+      {
+        src: '/cases/dr-cristiano-sampaio/prato.webp',
+        alt: { pt: 'Prato branco com arroz, feijão, salada e frango ao lado da frase Emagrecer com saúde é fazer o corpo voltar a trabalhar a seu favor', en: 'White plate with rice, beans, salad and chicken next to the line Losing weight healthily is getting the body to work in your favour again' },
+        caption: { pt: 'Os alimentos chegam um a um e montam um prato feito. Comida do dia a dia, nada de dieta da moda.', en: 'The foods arrive one by one and make an everyday plate. Ordinary food, no fad diet.' },
+      },
+      {
+        src: '/cases/dr-cristiano-sampaio/funciona.webp',
+        alt: { pt: 'Dobra Do primeiro contato ao plano no prato, com um cartão verde alto e um abacate atravessando a borda', en: 'From first contact to the plan on your plate section, with a tall green card and an avocado crossing its edge' },
+        caption: { pt: 'Três passos até o plano, com o cartão de agendar ao lado.', en: 'Three steps to the plan, with the booking card beside them.' },
+      },
+      {
+        src: '/cases/dr-cristiano-sampaio/sobre.webp',
+        alt: { pt: 'Dobra sobre o Dr. Cristiano Sampaio, com a foto de gola alta e a lista de especialidades', en: 'About Dr. Cristiano Sampaio section, with the turtleneck photo and the list of specialities' },
+        caption: { pt: 'Quem é ele, com fotos do ensaio de estúdio que ele já tinha.', en: 'Who he is, with photos from a studio shoot he already had.' },
+      },
+      {
+        src: '/cases/dr-cristiano-sampaio/onde.webp',
+        alt: { pt: 'Dobra Onde ele atende, com os cartões Brasília e Crateús', en: 'Where he sees patients section, with the Brasília and Crateús cards' },
+        caption: { pt: 'Duas cidades e agenda por datas: cada cartão leva ao WhatsApp para saber a próxima.', en: 'Two cities and a date-based schedule: each card leads to WhatsApp to find out the next one.' },
+      },
+      {
+        src: '/cases/dr-cristiano-sampaio/celular.webp',
+        alt: { pt: 'Três telas de celular: a primeira tela, o método e a primeira carta de quem ele atende', en: 'Three phone screens: the first screen, the method and the first who he sees card' },
+        caption: { pt: 'No celular a foto desce para baixo do título e o método empilha mancha e texto.', en: 'On phones the photo moves below the headline and the method stacks the blob and the text.' },
+      },
+      {
+        src: '/cases/dr-cristiano-sampaio/celular-2.webp',
+        alt: { pt: 'Três telas de celular: as cartas de quem ele atende, o prato e as cidades', en: 'Three phone screens: the who he sees cards, the plate and the cities' },
+        caption: { pt: 'Ele pediu o celular perfeito, e cada rodada foi conferida nele.', en: 'He asked for a perfect phone version, and every round was checked on it.' },
+      },
+    ],
+  },
+  {
+    n: '36',
+    slug: 'dra-elisangela-avallone',
+    name: 'Elisangela Avallone',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de uma psicanalista que atende online mulheres brasileiras no Brasil e no exterior, em azul-marinho e dourado, com cartas que viram para a pessoa dizer como está e mandar o tema pelo WhatsApp.',
+      en: 'Website for a psychoanalyst who sees Brazilian women online in Brazil and abroad, in navy and gold, with cards that flip so people can say how they feel and send the topic on WhatsApp.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar a ela, publicado fora dos buscadores',
+        'Paleta e fontes tiradas das artes do Instagram dela: marinho, dourado e marfim',
+        'Cinco cartas de Como você está hoje? que abrem o WhatsApp com o tema escolhido, sem nenhum diagnóstico',
+        'Página única em Astro, com versão de celular conferida em cada rodada',
+      ],
+      en: [
+        'Built as a preview to show her, published out of search engines',
+        'Palette and typefaces taken from her Instagram posts: navy, gold and ivory',
+        'Five How are you today? cards that open WhatsApp with the chosen topic, with no diagnosis at all',
+        'Single page in Astro, with the phone version checked every round',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/dra-elisangela-avallone/capa.webp',
+      video: '/cases/dra-elisangela-avallone/tour.mp4',
+      poster: '/cases/dra-elisangela-avallone/poster.webp',
+      alt: {
+        pt: 'Primeira tela: o título Algumas coisas só cabem em português, com o final em dourado, à esquerda, e a psicanalista sentada numa poltrona azul com uma xícara à direita',
+        en: 'First screen: the headline Some things only fit in Portuguese, ending in gold, on the left, and the psychoanalyst sitting in a blue armchair with a cup on the right',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://dra-elisangela-avallone.vercel.app' }],
+    problem: {
+      pt: [
+        'A Elisangela atende por videochamada mulheres brasileiras que vivem fora do país e também quem está no Brasil. O que ela oferece é simples de dizer e difícil de mostrar: um lugar para falar em português sobre saudade, cansaço, sono e cuidado de si.',
+        'Para muitas dessas mulheres, mandar a primeira mensagem já é o passo mais difícil. O site precisava baixar essa barreira sem parecer teste nem diagnóstico.',
+      ],
+      en: [
+        'Elisangela sees, by video call, Brazilian women living abroad and also those in Brazil. What she offers is simple to say and hard to show: a place to talk in Portuguese about homesickness, tiredness, sleep and self-care.',
+        'For many of these women, sending the first message is already the hardest step. The site had to lower that barrier without looking like a test or a diagnosis.',
+      ],
+    },
+    solution: {
+      pt: [
+        'O título saiu de um carrossel dela: algumas coisas só cabem em português. As cores e fontes também vieram das artes que ela posta, com faixas marfim e marinho separadas por ondas e o dourado guardado para os destaques.',
+        'A dobra principal é um baralho de cartas: saudade, cansaço, sono, cuidado de si e viver fora. A pessoa arrasta, toca na que mais parece com o momento dela e a carta vira com uma frase e o botão que abre o WhatsApp já com o tema escrito. Logo depois, quem ela atende aparece numa pilha de cartões com fotos e frases tiradas dos posts dela.',
+        'O resto da página responde as dúvidas de quem mora longe: como funciona em três passos, quem é ela, os conteúdos do Instagram em fileiras que deslizam e as perguntas mais comuns, uma aberta por vez. O fecho diz o que o site inteiro promete: aqui, você não precisa traduzir nada.',
+      ],
+      en: [
+        'The headline came from one of her carousels: some things only fit in Portuguese. The colours and typefaces also came from the posts she publishes, with ivory and navy bands separated by waves and gold kept for highlights.',
+        'The main section is a deck of cards: homesickness, tiredness, sleep, self-care and living abroad. People drag, tap the one closest to how they feel and the card flips to a line and a button that opens WhatsApp with the topic already written. Right after, who she sees appears in a stack of cards with photos and lines taken from her posts.',
+        'The rest of the page answers the questions of people who live far away: how it works in three steps, who she is, her Instagram content in sliding rows and the most common questions, one open at a time. The ending says what the whole site promises: here, you do not need to translate anything.',
+      ],
+    },
+    gallery: [
+      {
+        src: '/cases/dra-elisangela-avallone/frase.webp',
+        alt: { pt: 'Faixa marinho com a frase Você acorda, trabalha, resolve tudo em outra língua, com o final em itálico dourado', en: 'Navy band with the line You wake up, work, sort everything out in another language, ending in gold italics' },
+        caption: { pt: 'Uma frase dos posts dela acende palavra por palavra com a rolagem.', en: 'A line from her posts lights up word by word as you scroll.' },
+      },
+      {
+        src: '/cases/dra-elisangela-avallone/cartas.webp',
+        alt: { pt: 'Carrossel de cartas Como você está hoje?, com Saudade no centro e Viver fora e Cansaço dos lados', en: 'How are you today? card carousel, with Homesickness in the centre and Living abroad and Tiredness on the sides' },
+        caption: { pt: 'Arraste, setas ou toque. A carta do meio vira e leva ao WhatsApp com o tema escolhido.', en: 'Drag, arrows or tap. The middle card flips and leads to WhatsApp with the chosen topic.' },
+      },
+      {
+        src: '/cases/dra-elisangela-avallone/pilha.webp',
+        alt: { pt: 'Pilha de cartões com Andam dormindo mal e Cuidam de todo mundo, cada um com foto e uma frase dela', en: 'Stack of cards with Sleeping badly and Taking care of everyone, each with a photo and a line of hers' },
+        caption: { pt: 'Quem ela atende, em cartões que se empilham com a rolagem, cada um com uma frase dela no Instagram.', en: 'Who she sees, on cards that stack as you scroll, each with a line of hers from Instagram.' },
+      },
+      {
+        src: '/cases/dra-elisangela-avallone/funciona.webp',
+        alt: { pt: 'Três cartões de Como funciona: Você chama no WhatsApp, Vocês combinam o horário e A conversa acontece', en: 'Three How it works cards: You message on WhatsApp, You agree on a time and The conversation happens' },
+        caption: { pt: 'Do primeiro oi até a sessão em três passos, pensando em quem está em outro fuso.', en: 'From the first hello to the session in three steps, with other time zones in mind.' },
+      },
+      {
+        src: '/cases/dra-elisangela-avallone/sobre.webp',
+        alt: { pt: 'Faixa marinho Olá, eu sou a Elisangela, com a foto dela no escritório', en: 'Navy band Hello, I am Elisangela, with her photo in the office' },
+        caption: { pt: 'Quem ela é e como trabalha, em poucas linhas.', en: 'Who she is and how she works, in a few lines.' },
+      },
+      {
+        src: '/cases/dra-elisangela-avallone/instagram.webp',
+        alt: { pt: 'Fileiras inclinadas com as artes do Instagram dela, incluindo a aula 2027 Planejamento com Propósito', en: 'Tilted rows of her Instagram posts, including the 2027 Planning with Purpose class' },
+        caption: { pt: 'Os conteúdos dela deslizam em fileiras, com as lives e aulas que ela já divulga.', en: 'Her content slides by in rows, with the live sessions and classes she already promotes.' },
+      },
+      {
+        src: '/cases/dra-elisangela-avallone/duvidas.webp',
+        alt: { pt: 'Dúvidas comuns com a pergunta A sessão é por videochamada? aberta em marinho e o cartão Ficou alguma dúvida?', en: 'Common questions with A sessão é por videochamada? open in navy and the Still have a question? card' },
+        caption: { pt: 'A pergunta aberta vira marinho, e o cartão do lado leva direto ao WhatsApp.', en: 'The open question turns navy, and the card beside it goes straight to WhatsApp.' },
+      },
+      {
+        src: '/cases/dra-elisangela-avallone/celular.webp',
+        alt: { pt: 'Três telas de celular: a primeira tela, as cartas e a pilha de cartões', en: 'Three phone screens: the first screen, the cards and the card stack' },
+        caption: { pt: 'No celular as cartas se arrastam com o dedo e a pilha ocupa a tela toda.', en: 'On phones the cards are dragged with a thumb and the stack fills the screen.' },
+      },
+      {
+        src: '/cases/dra-elisangela-avallone/celular-2.webp',
+        alt: { pt: 'Três telas de celular: mais cartões da pilha, quem ela é e o convite final', en: 'Three phone screens: more stack cards, who she is and the final invitation' },
+        caption: { pt: 'O resto da página no celular, até o botão final do WhatsApp.', en: 'The rest of the page on a phone, down to the final WhatsApp button.' },
+      },
+    ],
+  },
+  {
+    n: '37',
+    slug: 'dra-jordana-lopes',
+    name: 'Dra. Jordana Lopes',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de saúde mental feminina para uma médica pós-graduada em psiquiatria, com logo própria que se desenha na abertura, a abordagem que troca de cor com a rolagem e quatro páginas no mesmo tom.',
+      en: 'Women’s mental health website for a physician with a postgraduate degree in psychiatry, with a logo of her own that draws itself in the opening, an approach section that changes colour as you scroll and four pages in the same tone.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar a ela, publicado fora dos buscadores',
+        'Início, Como posso ajudar, Sobre mim e Dúvidas, em Astro',
+        'Monograma JL desenhado do zero, usado na abertura, no topo, no rodapé e no ícone da aba',
+        'Fundo animado em WebGL só no fecho, desenhado em resolução 1x e parado fora da tela',
+      ],
+      en: [
+        'Built as a preview to show her, published out of search engines',
+        'Home, How I can help, About me and Questions, in Astro',
+        'JL monogram drawn from scratch, used in the opening, the header, the footer and the tab icon',
+        'WebGL animated background only in the closing section, drawn at 1x resolution and paused off screen',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'WebGL', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/dra-jordana-lopes/capa.webp',
+      video: '/cases/dra-jordana-lopes/tour.mp4',
+      poster: '/cases/dra-jordana-lopes/poster.webp',
+      alt: {
+        pt: 'Primeira tela em tom papel: a frase Minha missão é te ajudar a viver de verdade, não sobreviver, à esquerda, e a foto da médica sorrindo no campo à direita',
+        en: 'First screen in a paper tone: the line My mission is to help you truly live, not survive, on the left, and the physician’s photo smiling in a field on the right',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://dra-jordana-lopes.vercel.app' }],
+    problem: {
+      pt: [
+        'A Dra. Jordana cuida da saúde mental de mulheres por consulta online e olha para além do sintoma: sono, inflamação, nutrição, intestino e hormônios. No Instagram ela já tinha voz e quase cinco mil seguidoras, mas nenhum lugar que explicasse esse jeito de cuidar e levasse à consulta.',
+        'Havia regras firmes: nada de título de especialista, nada de prometer cura, nada de preço ou depoimento inventado.',
+      ],
+      en: [
+        'Dr. Jordana looks after women’s mental health through online appointments and looks beyond the symptom: sleep, inflammation, nutrition, gut and hormones. On Instagram she already had a voice and almost five thousand followers, but no place that explained this way of caring and led to an appointment.',
+        'There were firm rules: no specialist title, no promise of a cure, no made-up prices or testimonials.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A marca nasceu aqui: as iniciais J e L em traço fino dentro de uma órbita inclinada, com um ponto cor de argila. Na primeira visita, a órbita se desenha, depois as letras e o nome, e a tela sobe como uma cortina. O título é a frase de missão que ela usa nos posts, em serifa leve, ao lado da foto dela.',
+        'O centro da página é a abordagem: a tela fica presa e a rolagem passa por sono, inflamação, nutrição, microbiota e hormônios, trocando o fundo e a cor de destaque a cada fator, sempre dentro da paleta de areia, argila e sálvia. As crenças dela giram num anel, os posts do Instagram enchem um painel inclinado, e o fecho e o rodapé dividem um único fundo animado.',
+        'As páginas internas aprofundam: em Como posso ajudar cada tema tem sinais, uma foto de clima numa forma orgânica que respira e um título que fica preso enquanto a pessoa lê; em Sobre mim os fatos correm num trilho lateral; em Dúvidas os cartões escurecem ao abrir. Para ficar leve, nada de desfoque animado nem vidro fosco, e quem pede menos movimento vê tudo parado.',
+      ],
+      en: [
+        'The brand was born here: the initials J and L in a thin stroke inside a tilted orbit, with a clay-coloured dot. On the first visit, the orbit draws itself, then the letters and the name, and the screen lifts like a curtain. The headline is the mission line she uses in her posts, in a light serif, next to her photo.',
+        'The heart of the page is the approach: the screen stays pinned and scrolling moves through sleep, inflammation, nutrition, microbiota and hormones, changing the background and the accent colour with each factor, always within the sand, clay and sage palette. Her beliefs turn on a ring, her Instagram posts fill a tilted panel, and the closing section and footer share a single animated background.',
+        'The inner pages go deeper: in How I can help each topic has its signs, a mood photo in a breathing organic shape and a heading that stays pinned while people read; in About me the facts run along a side rail; in Questions the cards turn dark when opened. To keep it light, there is no animated blur or frosted glass, and whoever asks for less motion sees everything still.',
+      ],
+    },
+    gallery: [
+      {
+        src: '/cases/dra-jordana-lopes/abertura.webp',
+        alt: { pt: 'Tela clara com o monograma JL dentro de uma órbita, o nome Jordana Lopes e Saúde mental feminina embaixo', en: 'Light screen with the JL monogram inside an orbit, the name Jordana Lopes and Saúde mental feminina below' },
+        caption: { pt: 'A abertura: a órbita se desenha, depois o J, o L e o ponto, e o nome sobe letra por letra. Só na primeira visita.', en: 'The opening: the orbit draws itself, then the J, the L and the dot, and the name rises letter by letter. Only on the first visit.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/crencas.webp',
+        alt: { pt: 'Dobra Eu acredito em uma medicina humana e de confiança, com quatro crenças ao longo de um anel', en: 'I believe in humane and trustworthy medicine section, with four beliefs along a ring' },
+        caption: { pt: 'As crenças dela, tiradas de um post, se acendem uma a uma enquanto o anel gira.', en: 'Her beliefs, taken from a post, light up one by one as the ring turns.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/abordagem.webp',
+        alt: { pt: 'Dobra O que está por trás do sintoma no fator Sono, com o diagrama de cinco fatores ao redor de Sua mente', en: 'What lies behind the symptom section on the Sleep factor, with the five-factor diagram around Your mind' },
+        caption: { pt: 'A abordagem fica presa na tela e a rolagem passa de um fator para o outro.', en: 'The approach stays pinned on screen and scrolling moves from one factor to the next.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/abordagem-cores.webp',
+        alt: { pt: 'A mesma dobra no fator Nutrição, com o fundo e o destaque em verde sálvia', en: 'The same section on the Nutrition factor, with the background and accent in sage green' },
+        caption: { pt: 'Cada fator tem seu tom: areia, rosado, sálvia, mel e cacau.', en: 'Each factor has its own tone: sand, blush, sage, honey and cocoa.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/temas.webp',
+        alt: { pt: 'Página Como posso ajudar no tema Ansiedade, com três sinais e uma foto de clima numa forma orgânica', en: 'How I can help page on the Anxiety topic, with three signs and a mood photo in an organic shape' },
+        caption: { pt: 'Cada tema com seus sinais e uma foto numa forma que respira devagar. O título fica preso enquanto a pessoa lê.', en: 'Each topic with its signs and a photo in a slowly breathing shape. The heading stays pinned while people read.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/trilho.webp',
+        alt: { pt: 'Dobra Algumas coisas sobre mim que não cabem em uma bio, com fatos numerados correndo para o lado', en: 'Some things about me that do not fit in a bio section, with numbered facts moving sideways' },
+        caption: { pt: 'Em Sobre mim, os fatos correm para o lado enquanto a página fica presa, até a foto dela no campo.', en: 'In About me, the facts move sideways while the page stays pinned, ending at her photo in a field.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/duvidas.webp',
+        alt: { pt: 'Página de dúvidas com a primeira pergunta aberta em cacau e o cartão Não encontrou a sua pergunta? com a foto dela', en: 'Questions page with the first question open in cocoa and the Did not find your question? card with her photo' },
+        caption: { pt: 'Os cartões sobem ao passar o mouse e escurecem ao abrir. A última dúvida traz os números do CVV e do SAMU.', en: 'The cards lift on hover and turn dark when opened. The last question gives the crisis hotline numbers.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/instagram.webp',
+        alt: { pt: 'Painel inclinado com as capas dos posts e reels dela', en: 'Tilted panel with the covers of her posts and reels' },
+        caption: { pt: 'Os posts e reels dela enchem um painel inclinado que se mexe com a rolagem.', en: 'Her posts and reels fill a tilted panel that moves with the scroll.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/fecho.webp',
+        alt: { pt: 'Fecho em fundo cacau animado com a frase Alguns dias, seu corpo vai precisar de mais apoio e suporte, e não de mais disciplina', en: 'Closing section on an animated cocoa background with the line Some days, your body will need more support, not more discipline' },
+        caption: { pt: 'Uma frase dela acende com a rolagem, e o fecho e o rodapé dividem o mesmo fundo animado, sem divisão.', en: 'A line of hers lights up with the scroll, and the closing and the footer share the same animated background, with no seam.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/celular.webp',
+        alt: { pt: 'Três telas de celular: a primeira tela com a foto em cima, as crenças no anel e a abordagem no fator Sono', en: 'Three phone screens: the first screen with the photo on top, the beliefs on the ring and the approach on the Sleep factor' },
+        caption: { pt: 'No celular a foto vem primeiro e o diagrama da abordagem sobe para cima do texto.', en: 'On phones the photo comes first and the approach diagram moves above the text.' },
+      },
+      {
+        src: '/cases/dra-jordana-lopes/celular-2.webp',
+        alt: { pt: 'Três telas de celular: a lista de temas, a abordagem em Nutrição e a frase do fecho', en: 'Three phone screens: the topic list, the approach on Nutrition and the closing line' },
+        caption: { pt: 'O resto da página no celular, com as cores da abordagem mudando a cada fator.', en: 'The rest of the page on a phone, with the approach colours changing with each factor.' },
       },
     ],
   },
