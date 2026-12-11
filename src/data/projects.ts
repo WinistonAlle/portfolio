@@ -4116,4 +4116,77 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
+  {
+    n: '38',
+    slug: 'clinica-mais-amor',
+    name: 'Clínica Mais Amor',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de uma clínica médica e odontológica em Patos, PB, com o coração da logo em 3D viajando pela página, vidro líquido sobre fotos e uma escolha guiada que já deixa a mensagem do WhatsApp pronta.',
+      en: 'Website for a medical and dental clinic in Patos, Brazil, with the logo’s heart in 3D travelling down the page, liquid glass over photos and a guided choice that leaves the WhatsApp message ready to send.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar à clínica, publicado fora dos buscadores',
+        'Página única em Astro, com Lenis na rolagem',
+        'Coração da logo redesenhado em vetor e montado em 3D com three.js, carregado só no computador e depois que a página abre',
+        '28 botões de WhatsApp, cada um com a mensagem certa para o que a pessoa escolheu',
+      ],
+      en: [
+        'Built as a preview to show the clinic, published out of search engines',
+        'Single page in Astro, with Lenis scrolling',
+        'Logo heart redrawn as a vector and built in 3D with three.js, loaded only on desktop and after the page opens',
+        '28 WhatsApp buttons, each with the right message for what the visitor picked',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'three.js', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/clinica-mais-amor/capa.webp',
+      video: '/cases/clinica-mais-amor/tour.mp4',
+      poster: '/cases/clinica-mais-amor/poster.webp',
+      alt: {
+        pt: 'Primeira tela em azul: o título Cuidar da sua saúde é um ato de amor sobre a foto de uma médica conversando com mãe e filha, o coração da logo em 3D e uma barra de vidro com 6h30, 12 áreas e 9 exames',
+        en: 'First screen in blue: the headline Cuidar da sua saúde é um ato de amor over a photo of a doctor talking with a mother and daughter, the logo heart in 3D and a glass bar with 6:30, 12 areas and 9 tests',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://clinica-mais-amor.vercel.app' }],
+    problem: {
+      pt: [
+        'A Clínica Mais Amor atende consulta médica, dentista, exames e várias especialidades no Centro de Patos, abrindo às 6h30. Tudo isso só aparecia no Instagram, em artes semanais, e o único link da bio levava direto para o WhatsApp, sem explicar nada.',
+        'O site precisava mostrar quanta coisa cabe num endereço só e encurtar o caminho até o agendamento, sem inventar preço, convênio, CRM ou depoimento.',
+      ],
+      en: [
+        'Clínica Mais Amor offers medical appointments, dentistry, tests and several specialties in central Patos, opening at 6:30 am. All of it lived only on Instagram, in weekly posts, and the only link in the bio went straight to WhatsApp without explaining anything.',
+        'The site had to show how much fits in a single address and shorten the path to booking, without making up prices, insurance, medical registration numbers or testimonials.',
+      ],
+    },
+    solution: {
+      pt: [
+        'O coração com cruz da logo virou o fio da página: redesenhado em vetor e montado em 3D, ele pousa no hero, acompanha a rolagem pela margem e para em pontos escolhidos de cada dobra, sem nunca passar por cima de texto ou do botão do WhatsApp. O hero usa foto inteira com vidro líquido nos números; o cabeçalho só aparece depois que a pessoa sai dele.',
+        'Em O que você precisa hoje?, a caixa fica presa na tela e a rolagem passa por consulta, dentista, exame, psicólogo, nutrição, fisioterapia e o Cartão +Vida. Cada opção mostra o que a clínica faz ali e monta a mensagem do WhatsApp com o que a pessoa marcou.',
+        'As especialidades viraram cartões que se empilham com fotos fundidas na cor de cada um; os exames ganharam um bloco azul com cartões de vidro; o dentista tem foto que se aproxima com a rolagem; e o Cartão +Vida é só o cartão, grande, flutuando e virando com o mouse. Tudo o que está no site saiu dos posts da clínica.',
+      ],
+      en: [
+        'The logo’s heart with a cross became the thread of the page: redrawn as a vector and built in 3D, it lands in the hero, follows the scroll along the margin and stops at chosen spots in each section, never passing over text or the WhatsApp button. The hero uses a full photo with liquid glass on the numbers; the header only appears once you leave it.',
+        'In What do you need today?, the box stays pinned and scrolling moves through appointment, dentist, test, psychologist, nutrition, physiotherapy and the Cartão +Vida health card. Each option shows what the clinic does there and builds the WhatsApp message from what the visitor ticked.',
+        'The specialties became stacking cards with photos blended into each card’s colour; the tests got a blue block with glass cards; the dentist section has a photo that moves closer as you scroll; and the Cartão +Vida is just the card, large, floating and turning with the mouse. Everything on the site came from the clinic’s own posts.',
+      ],
+    },
+    gallery: [
+      { src: '/cases/clinica-mais-amor/sobre.webp', alt: { pt: 'Dobra Uma clínica de família no Centro de Patos, com foto da recepção, um cartão azul de 6h30 e o coração 3D no espaço entre as colunas', en: 'A family clinic in central Patos section, with a reception photo, a blue 6:30 card and the 3D heart in the gap between columns' }, caption: { pt: 'Na dobra Sobre, o coração para no vão entre a foto e o texto.', en: 'In the About section, the heart stops in the gap between photo and text.' } },
+      { src: '/cases/clinica-mais-amor/precisa.webp', alt: { pt: 'Dobra O que você precisa hoje? na opção Dentista, com a lista de opções à esquerda e o painel com foto, serviços e a mensagem pronta', en: 'What do you need today? section on the Dentist option, with the options on the left and the panel with photo, services and the ready message' }, caption: { pt: 'A caixa ocupa a tela e troca de opção com a rolagem. A mensagem do WhatsApp se monta com o que a pessoa marca.', en: 'The box fills the screen and changes option with the scroll. The WhatsApp message builds itself from what the visitor ticks.' } },
+      { src: '/cases/clinica-mais-amor/especialidades.webp', alt: { pt: 'Cartões de especialidades empilhados, com o cartão Especialistas do corpo todo em cima e a foto se fundindo no fundo', en: 'Stacked specialty cards, with the Specialists for the whole body card on top and the photo blending into the background' }, caption: { pt: 'Quatro grupos de especialidades que se empilham. Cada linha tem seu botão de agendar.', en: 'Four specialty groups that stack up. Each row has its own booking button.' } },
+      { src: '/cases/clinica-mais-amor/exames.webp', alt: { pt: 'Bloco azul de exames com cartões de vidro: laboratoriais, ultrassonografia, ecocardiograma, eletrocardiograma, MAPA, Holter, EEG, raio-X e exame de vista', en: 'Blue tests block with glass cards: lab tests, ultrasound, echocardiogram, ECG, ambulatory blood pressure, Holter, EEG, X-ray and eye test' }, caption: { pt: 'Os nove exames que a clínica divulga, num bloco azul com cartões de vidro.', en: 'The nine tests the clinic advertises, in a blue block with glass cards.' } },
+      { src: '/cases/clinica-mais-amor/odonto.webp', alt: { pt: 'Dobra de odontologia com a foto de uma dentista sob o título E o sorriso também se cuida aqui e os serviços em cartões', en: 'Dentistry section with a photo of a dentist under the headline E o sorriso também se cuida aqui and the services in cards' }, caption: { pt: 'A foto se aproxima com a rolagem e os cartões entram pelo lado.', en: 'The photo moves closer with the scroll and the cards slide in from the side.' } },
+      { src: '/cases/clinica-mais-amor/equipe.webp', alt: { pt: 'Dobra Quem cuida de você com quatro profissionais e o coração 3D no canto', en: 'Who takes care of you section with four professionals and the 3D heart in the corner' }, caption: { pt: 'Profissionais citados nos posts da clínica, com o coração descansando no canto.', en: 'Professionals named in the clinic’s posts, with the heart resting in the corner.' } },
+      { src: '/cases/clinica-mais-amor/cartao.webp', alt: { pt: 'O Cartão +Vida grande, azul com chip dourado, flutuando sobre o fundo claro, com o botão Quero saber do Cartão +Vida', en: 'The large Cartão +Vida, blue with a gold chip, floating over the light background, with the Quero saber do Cartão +Vida button' }, caption: { pt: 'O Cartão +Vida é só o cartão: flutua, um brilho passa pela face e ele vira seguindo o mouse.', en: 'The Cartão +Vida is just the card: it floats, a sheen runs across it and it turns with the mouse.' } },
+      { src: '/cases/clinica-mais-amor/onde.webp', alt: { pt: 'Dobra Onde fica com endereço, horários com o dia de hoje marcado e o mapa', en: 'Where we are section with the address, opening hours with today highlighted and the map' }, caption: { pt: 'Endereço, horários com o dia de hoje marcado e o mapa.', en: 'Address, opening hours with today highlighted and the map.' } },
+      { src: '/cases/clinica-mais-amor/fecho.webp', alt: { pt: 'Fecho com foto de uma família inteira e o título Cuidar de você é nossa missão', en: 'Closing section with a photo of a whole family and the headline Cuidar de você é nossa missão' }, caption: { pt: 'O fecho usa a frase de missão da clínica sobre uma foto inteira, e o coração termina a viagem ali.', en: 'The closing uses the clinic’s mission line over a full photo, and the heart ends its journey there.' } },
+      { src: '/cases/clinica-mais-amor/celular.webp', alt: { pt: 'Três telas de celular: o hero com a foto em cima, a escolha O que você precisa hoje? e o cartão Clínica e família', en: 'Three phone screens: the hero with the photo on top, the What do you need today? choice and the Clinic and family card' }, caption: { pt: 'No celular o 3D fica de fora para a página abrir leve, e as abas viram uma faixa que desliza.', en: 'On phones the 3D is left out so the page opens light, and the tabs become a sliding strip.' } },
+      { src: '/cases/clinica-mais-amor/celular-2.webp', alt: { pt: 'Três telas de celular: os exames, o Cartão +Vida e o fecho', en: 'Three phone screens: the tests, the Cartão +Vida and the closing section' }, caption: { pt: 'O resto da página no celular, até o botão final do WhatsApp.', en: 'The rest of the page on a phone, down to the final WhatsApp button.' } },
+    ],
+  },
 ];
