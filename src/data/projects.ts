@@ -4189,4 +4189,79 @@ export const PROJECTS: Project[] = [
       { src: '/cases/clinica-mais-amor/celular-2.webp', alt: { pt: 'Três telas de celular: os exames, o Cartão +Vida e o fecho', en: 'Three phone screens: the tests, the Cartão +Vida and the closing section' }, caption: { pt: 'O resto da página no celular, até o botão final do WhatsApp.', en: 'The rest of the page on a phone, down to the final WhatsApp button.' } },
     ],
   },
+  {
+    n: '39',
+    slug: 'clinica-aurea',
+    name: 'Clínica Áurea',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de uma clínica de odontologia e harmonização orofacial em Queimadas, PB, em creme e dourado, com água dourada animada no topo, uma pérola em 3D, um filme de marca feito do zero e um carrossel que já deixa a mensagem do WhatsApp pronta.',
+      en: 'Website for a dental and orofacial harmonization clinic in Queimadas, Brazil, in cream and gold, with animated golden water at the top, a 3D pearl, a brand film made from scratch and a carousel that leaves the WhatsApp message ready to send.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar à clínica, publicado fora dos buscadores',
+        'Página única em Astro, com GSAP e Lenis na rolagem',
+        'Dois shaders WebGL próprios: cáusticas douradas no hero e a pérola da harmonização',
+        'Filme de marca de 16 segundos feito em HTML animado, nas versões 16:9 e 4:5',
+        'Medido em celular com CPU 4x mais lenta: a pior tarefa caiu de 579 ms para 24 ms',
+      ],
+      en: [
+        'Built as a preview to show the clinic, published out of search engines',
+        'Single page in Astro, with GSAP and Lenis scrolling',
+        'Two custom WebGL shaders: golden caustics in the hero and the harmonization pearl',
+        '16-second brand film made in animated HTML, in 16:9 and 4:5',
+        'Measured on a phone with a 4x slower CPU: the worst task dropped from 579 ms to 24 ms',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'GSAP', 'WebGL', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/clinica-aurea/capa.webp',
+      video: '/cases/clinica-aurea/tour.mp4',
+      poster: '/cases/clinica-aurea/poster.webp',
+      alt: {
+        pt: 'Primeira tela em creme: o título Saúde, estética e excelência no seu sorriso, com excelência em dourado fino, e reflexos de água dourada à direita',
+        en: 'First screen in cream: the headline Saúde, estética e excelência no seu sorriso, with excelência in thin gold, and golden water reflections on the right',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://clinica-aurea-queimadas.vercel.app' }],
+    problem: {
+      pt: [
+        'A Clínica Áurea é nova no Centro de Queimadas e atende odontologia, estética do sorriso e harmonização orofacial. Tudo o que existia dela estava no Instagram, e o caminho até agendar era procurar o número na bio.',
+        'O site precisava passar o cuidado e o acabamento que a marca promete, em creme e dourado, sem inventar preço, depoimento, resultado ou antes e depois, e abrir leve em qualquer celular.',
+      ],
+      en: [
+        'Clínica Áurea is new in central Queimadas and offers dentistry, smile aesthetics and orofacial harmonization. Everything about it lived on Instagram, and booking meant hunting for the number in the bio.',
+        'The site had to carry the care and finish the brand promises, in cream and gold, without making up prices, testimonials, results or before and after photos, and still open light on any phone.',
+      ],
+    },
+    solution: {
+      pt: [
+        'O topo tem água dourada desenhada num shader próprio, que mexe com o mouse e faz onda no clique. A tipografia é uma família só: títulos firmes e o destaque em dourado no peso fino, sem serifa. A logo foi redesenhada em traço para abrir a página.',
+        'Cada dobra tem um movimento diferente: as especialidades viram linhas que enchem de dourado com uma foto seguindo o cursor, a harmonização ganha uma pérola em 3D, o Como funciona anda para o lado com a rolagem e o carrossel curva nas pontas e monta a mensagem do WhatsApp com o que a pessoa marcou.',
+        'O vídeo da vitrine é um filme de marca que eu mesmo fiz em HTML animado, com a logo se desenhando, frases da clínica e fotos dela. Depois veio uma rodada só de desempenho: sem máscara nem camada à toa nos cartões, vídeos virando imagem no celular e o shader compilando antes de ser preciso.',
+      ],
+      en: [
+        'The top has golden water drawn in a custom shader that moves with the mouse and ripples on click. The type is a single family: firm headings and the gold accent in a thin weight, no serif. The logo was redrawn as a line mark to open the page.',
+        'Each section moves its own way: the specialties become rows that fill with gold with a photo following the cursor, harmonization gets a 3D pearl, How it works slides sideways with the scroll, and the carousel bends at the edges and builds the WhatsApp message from what the visitor ticked.',
+        'The showcase video is a brand film I made in animated HTML, with the logo drawing itself, the clinic’s lines and its photos. Then came a pass just for performance: no masks or needless layers on the cards, videos turning into images on phones and the shader compiling before it is needed.',
+      ],
+    },
+    gallery: [
+      { src: '/cases/clinica-aurea/umbrella.webp', alt: { pt: 'Dobra Todas as especialidades com três linhas grandes, Odontologia, Estética do sorriso e Harmonização orofacial, uma delas preenchida de dourado', en: 'All specialties section with three large rows, Dentistry, Smile aesthetics and Orofacial harmonization, one of them filled with gold' }, caption: { pt: 'Três linhas grandes no lugar de uma grade de cartões. Ao passar o mouse, a linha enche de dourado e uma foto segue o cursor.', en: 'Three large rows instead of a card grid. On hover the row fills with gold and a photo follows the cursor.' } },
+      { src: '/cases/clinica-aurea/casos.webp', alt: { pt: 'Dobra Três cuidados em destaque com o cartão Restaurações dentárias ao lado da fachada da clínica', en: 'Three highlighted treatments section with the Dental restorations card next to the clinic front' }, caption: { pt: 'Os três tratamentos que a clínica escolheu mostrar primeiro, em cartões que se empilham com a rolagem.', en: 'The three treatments the clinic chose to show first, in cards that stack as you scroll.' } },
+      { src: '/cases/clinica-aurea/vitrine.webp', alt: { pt: 'Quadro do filme de marca com a frase Saúde e estética do seu sorriso e uma foto da Dra. no consultório', en: 'Frame from the brand film with the line Saúde e estética do seu sorriso and a photo of the dentist at work' }, caption: { pt: 'O filme da vitrine foi feito do zero, em HTML animado, com a logo, frases da clínica e fotos dela. Roda em loop, sem som.', en: 'The showcase film was made from scratch in animated HTML, with the logo, the clinic’s lines and its photos. It loops with no sound.' } },
+      { src: '/cases/clinica-aurea/dra.webp', alt: { pt: 'Dobra Quem cuida de você com a Dra. Rebeka Sousa, o número do CRO em destaque e a foto dela no consultório', en: 'Who takes care of you section with Dra. Rebeka Sousa, her registration number set large and her photo at the clinic' }, caption: { pt: 'A dentista responsável, com o CRO grande como peça de design e só o que dá para confirmar sobre a formação.', en: 'The dentist in charge, with her registration number set large as a design element and only what can be confirmed about her training.' } },
+      { src: '/cases/clinica-aurea/harmonia.webp', alt: { pt: 'Dobra de harmonização orofacial com a palavra gigante e uma pérola dourada em 3D por trás', en: 'Orofacial harmonization section with the giant word and a gold 3D pearl behind it' }, caption: { pt: 'A pérola dourada é um shader próprio. Compila quando o navegador está ocioso, para não travar a rolagem quando chega a vez dela.', en: 'The gold pearl is a custom shader. It compiles while the browser is idle, so it never stalls the scroll when its turn comes.' } },
+      { src: '/cases/clinica-aurea/cuidar.webp', alt: { pt: 'Carrossel Do sorriso à harmonia com cartões grandes de foto e vídeo que se curvam nas pontas', en: 'From smile to harmony carousel with large photo and video cards that bend at the edges' }, caption: { pt: 'Um carrossel infinito de arrastar, que curva nas pontas. Cada cartão tem Quero cuidar disso, e a mensagem do WhatsApp se monta com o que a pessoa marcou.', en: 'An endless drag carousel that bends at the edges. Each card has an I want this button, and the WhatsApp message builds from what the visitor ticked.' } },
+      { src: '/cases/clinica-aurea/como.webp', alt: { pt: 'Dobra Como funciona com os passos em cartões que andam para o lado, com a agenda do passo 02 no centro', en: 'How it works section with the steps in cards moving sideways, with the step 02 calendar in the middle' }, caption: { pt: 'A página para e os três passos passam para o lado com a rolagem, com uma barra que mostra o progresso.', en: 'The page holds still and the three steps slide sideways with the scroll, with a bar showing progress.' } },
+      { src: '/cases/clinica-aurea/duvidas.webp', alt: { pt: 'Dobra Dúvidas frequentes com as perguntas numeradas em lista', en: 'Frequently asked questions section with the numbered questions in a list' }, caption: { pt: 'Dúvidas numeradas que abrem no lugar, só com respostas que a clínica confirmou.', en: 'Numbered questions that open in place, only with answers the clinic confirmed.' } },
+      { src: '/cases/clinica-aurea/contato.webp', alt: { pt: 'Fecho Vamos conversar com o botão do WhatsApp e o cartão Onde fica a Clínica Áurea com mapa', en: 'Closing Vamos conversar section with the WhatsApp button and the Where is Clínica Áurea card with a map' }, caption: { pt: 'Fecho com endereço, estacionamento, Instagram e o mapa.', en: 'Closing with the address, parking, Instagram and the map.' } },
+      { src: '/cases/clinica-aurea/celular.webp', alt: { pt: 'Três telas de celular: o hero, as especialidades com miniaturas e o carrossel', en: 'Three phone screens: the hero, the specialties with thumbnails and the carousel' }, caption: { pt: 'No celular as linhas ganham miniatura no lugar da foto que segue o mouse, e os vídeos viram imagem para a página rolar lisa.', en: 'On phones the rows get thumbnails instead of the cursor photo, and the videos become still images so the page scrolls smoothly.' } },
+      { src: '/cases/clinica-aurea/celular-2.webp', alt: { pt: 'Três telas de celular: a Dra., as dúvidas e o fecho', en: 'Three phone screens: the dentist, the questions and the closing' }, caption: { pt: 'O resto da página no celular, até o mapa.', en: 'The rest of the page on a phone, down to the map.' } },
+    ],
+  },
 ];
