@@ -4298,30 +4298,30 @@ export const PROJECTS: Project[] = [
       video: '/cases/dra-ianka-duda/tour.mp4',
       poster: '/cases/dra-ianka-duda/poster.webp',
       alt: {
-        pt: 'Primeira tela em porcelana: o título Cuidado e saúde para o seu sorriso, um dente 3D, um celular com a tela da dentista e uma faixa rosé inclinada embaixo',
-        en: 'First screen in porcelain: the headline Cuidado e saúde para o seu sorriso, a 3D tooth, a phone with the dentist screen and a tilted rose band below',
+        pt: 'Primeira tela em porcelana: o nome IANKA DUDA gigante em letra fina, a dentista recortada dentro de um dente rosé, o título Cuidado e saúde para o seu sorriso e um cartão de tratamentos',
+        en: 'First screen in porcelain: the name IANKA DUDA set huge in a thin weight, the dentist cut out inside a rose tooth, the headline Cuidado e saúde para o seu sorriso and a treatments card',
       },
     },
     links: [{ kind: 'site', href: 'https://dra-ianka-duda.vercel.app' }],
     problem: {
       pt: [
         'A Dra. Ianka atende clínica geral e endodontia em Santa Luzia, PB. Tudo dela estava no Instagram, e para agendar a pessoa precisava mandar direct.',
-        'Não havia foto dela nem do consultório para usar, e o site não podia inventar CRO, endereço, horário, preço, depoimento ou resultado. Tinha que ser bonito e bem animado só com o que dava para confirmar.',
+        'As únicas fotos dela estavam nos posts, em baixa resolução, e o site não podia inventar CRO, endereço, horário, preço, depoimento ou resultado. Tinha que ser bonito e bem animado só com o que dava para confirmar.',
       ],
       en: [
         'Dra. Ianka offers general dentistry and root canal treatment in Santa Luzia, Brazil. Everything about her lived on Instagram, and booking meant sending a direct message.',
-        'There were no photos of her or of the office to use, and the site could not make up a registration number, address, hours, prices, testimonials or results. It had to look good and move a lot with only what could be confirmed.',
+        'The only photos of her were in her posts, at low resolution, and the site could not make up a registration number, address, hours, prices, testimonials or results. It had to look good and move a lot with only what could be confirmed.',
       ],
     },
     solution: {
       pt: [
         'O personagem do site é um dente em 3D. Ele foi esculpido em código, com esmalte branco na coroa e marfim nas raízes, e voa de dobra em dobra com a rolagem: sai da abertura, pousa nos tratamentos, no centro da roda da estética, ao lado da conversa e no fecho.',
-        'As dobras seguem uma referência de aplicativo: celular com a tela da dentista, faixa rosé inclinada, lista grande que enche de cor, cartões que se empilham com foto se fundindo na cor de cada um e uma escolha que monta a mensagem do WhatsApp. As imagens foram geradas sem rosto e sem ambiente, de propósito.',
+        'A abertura tem o nome dela gigante em letra fina e ela recortada da foto de apresentação do Instagram, dentro de um dente rosé, com um cartão que passa pelos tratamentos. Depois vêm a lista grande que enche de cor, cartões que se empilham com foto se fundindo na cor de cada um e uma escolha que monta a mensagem do WhatsApp. As outras imagens foram geradas sem rosto e sem ambiente, de propósito.',
         'Depois veio uma rodada de acabamento: abertura com a marca, cursor líquido que vira Agendar, menu que só aparece fora da abertura, e uma rodada só de fluidez, em que o dente parou de medir a página a cada quadro.',
       ],
       en: [
         'The site’s character is a 3D tooth. It was sculpted in code, with white enamel on the crown and ivory on the roots, and it flies from section to section as you scroll: out of the opening, onto the treatments, into the aesthetics wheel, next to the chat and onto the closing.',
-        'The sections follow an app-like reference: a phone with the dentist screen, a tilted rose band, a large list that fills with colour, stacking cards with photos blending into each colour and a choice that builds the WhatsApp message. The images were generated with no faces and no rooms, on purpose.',
+        'The opening has her name set huge in a thin weight and her, cut out from her Instagram intro photo, inside a rose tooth, with a card that cycles through the treatments. Then come a large list that fills with colour, stacking cards with photos blending into each colour and a choice that builds the WhatsApp message. The other images were generated with no faces and no rooms, on purpose.',
         'Then came a finishing pass: an opening with the brand, a liquid cursor that turns into Agendar, a menu that only shows past the opening, and a pass just for smoothness, where the tooth stopped measuring the page every frame.',
       ],
     },
@@ -4332,9 +4332,9 @@ export const PROJECTS: Project[] = [
       { src: '/cases/dra-ianka-duda/cuidados.webp', alt: { pt: 'Cartões que se empilham, com Limpeza dentária por cima de Clínica geral e as fotos se fundindo na cor de cada cartão', en: 'Stacking cards, with Cleaning over General dentistry and the photos blending into each card colour' }, caption: { pt: 'Um cartão por tratamento, presos com a rolagem. A foto some num degradê e se funde na cor do cartão, e o de baixo encolhe e escurece.', en: 'One card per treatment, pinned as you scroll. The photo fades into the card colour, and the one underneath shrinks and darkens.' } },
       { src: '/cases/dra-ianka-duda/escolha.webp', alt: { pt: 'Dobra O que você precisa hoje com a opção Quero clarear os dentes marcada e um celular mostrando a mensagem pronta', en: 'What do you need today section with I want whiter teeth selected and a phone showing the ready message' }, caption: { pt: 'A pessoa marca o motivo e a conversa ao lado mostra digitando e monta a mensagem do WhatsApp na hora.', en: 'The visitor picks a reason and the chat next to it shows typing and builds the WhatsApp message on the spot.' } },
       { src: '/cases/dra-ianka-duda/como.webp', alt: { pt: 'Faixa rosé Como funciona com um celular inclinado saindo do painel e três passos numerados', en: 'Rose How it works band with a tilted phone breaking out of the panel and three numbered steps' }, caption: { pt: 'Os três passos para agendar, com um celular inclinado que sai de dentro do painel.', en: 'The three steps to book, with a tilted phone breaking out of the panel.' } },
-      { src: '/cases/dra-ianka-duda/sobre.webp', alt: { pt: 'Dobra Sobre com a foto de um sorriso com espelho odontológico e a frase Mais do que cuidar de dentes, cuidar de pessoas', en: 'About section with a photo of a smile and a dental mirror and the line Mais do que cuidar de dentes, cuidar de pessoas' }, caption: { pt: 'As frases são dela, tiradas dos posts. Sem CRO, formação ou endereço até ela confirmar.', en: 'The lines are hers, taken from her posts. No registration number, degree or address until she confirms them.' } },
+      { src: '/cases/dra-ianka-duda/sobre.webp', alt: { pt: 'Dobra Sobre com a foto da dentista de máscara atendendo e a frase Mais do que cuidar de dentes, cuidar de pessoas', en: 'About section with a photo of the dentist in a mask at work and the line Mais do que cuidar de dentes, cuidar de pessoas' }, caption: { pt: 'Foto e frases dela, tiradas dos posts. Sem CRO, formação ou endereço até ela confirmar.', en: 'Her photo and lines, taken from her posts. No registration number, degree or address until she confirms them.' } },
       { src: '/cases/dra-ianka-duda/fecho.webp', alt: { pt: 'Fecho rosé Seu sorriso merece ser mimado com o dente 3D pousado em cima e o botão do WhatsApp', en: 'Rose closing Seu sorriso merece ser mimado with the 3D tooth resting on top and the WhatsApp button' }, caption: { pt: 'O dente termina a viagem no fecho, em cima da frase que ela usa no Instagram.', en: 'The tooth ends its trip at the closing, above the line she uses on Instagram.' } },
-      { src: '/cases/dra-ianka-duda/celular.webp', alt: { pt: 'Três telas de celular: a abertura com o dente 3D, a lista de tratamentos com miniaturas e os cartões', en: 'Three phone screens: the opening with the 3D tooth, the treatment list with thumbnails and the cards' }, caption: { pt: 'No celular o dente fica parado na abertura, as linhas ganham miniatura e os cartões viram uma pilha simples.', en: 'On phones the tooth stays in the opening, the rows get thumbnails and the cards become a simple stack.' } },
+      { src: '/cases/dra-ianka-duda/celular.webp', alt: { pt: 'Três telas de celular: a abertura com a dentista dentro do dente, a lista de tratamentos com miniaturas e os cartões', en: 'Three phone screens: the opening with the dentist inside the tooth, the treatment list with thumbnails and the cards' }, caption: { pt: 'No celular o dente 3D fica parado ao lado dela, as linhas ganham miniatura e os cartões viram uma pilha simples.', en: 'On phones the 3D tooth stays still beside her, the rows get thumbnails and the cards become a simple stack.' } },
       { src: '/cases/dra-ianka-duda/celular-2.webp', alt: { pt: 'Três telas de celular: a conversa do WhatsApp, a dobra Sobre e o fecho', en: 'Three phone screens: the WhatsApp chat, the About section and the closing' }, caption: { pt: 'O resto da página no celular, até o rodapé.', en: 'The rest of the page on a phone, down to the footer.' } },
     ],
   },
