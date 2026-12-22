@@ -4338,4 +4338,77 @@ export const PROJECTS: Project[] = [
       { src: '/cases/dra-ianka-duda/celular-2.webp', alt: { pt: 'Três telas de celular: a conversa do WhatsApp, a dobra Sobre e o fecho', en: 'Three phone screens: the WhatsApp chat, the About section and the closing' }, caption: { pt: 'O resto da página no celular, até o rodapé.', en: 'The rest of the page on a phone, down to the footer.' } },
     ],
   },
+  {
+    n: '41',
+    slug: 'dra-monica-lorena',
+    name: 'Dra. Mônica Lorena',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de uma cirurgiã-dentista em Paracatu, MG, em rosa bebê e vinho, com uma cortina que abre a página, letras que entram em onda, botões que se enchem de cor de onde o mouse entra e uma lista de sinais do sono que já escreve a mensagem do WhatsApp.',
+      en: 'Website for a dentist in Paracatu, Brazil, in baby pink and wine, with a curtain that opens the page, letters that come in as a wave, buttons that fill with colour from where the mouse comes in and a list of sleep signs that writes the WhatsApp message for you.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar à dentista, publicado fora dos buscadores',
+        'Página única em Astro, com Lenis na rolagem e nenhum framework de interface',
+        'Nota 100 de desempenho, acessibilidade e boas práticas no Lighthouse do celular, com 373 KB no total',
+        'Rolagem medida a 60 quadros por segundo e página inteira navegável pelo teclado',
+        'Fotos do Instagram tratadas e ampliadas no próprio Mac, sem enviar para nenhum serviço',
+      ],
+      en: [
+        'Built as a preview to show the dentist, published out of search engines',
+        'Single page in Astro, with Lenis scrolling and no UI framework',
+        'Score of 100 for performance, accessibility and best practices in mobile Lighthouse, 373 KB in total',
+        'Scroll measured at 60 frames per second and the whole page usable from the keyboard',
+        'Instagram photos cleaned up and upscaled on the Mac itself, without sending them to any service',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'Lenis', 'Web Animations', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/dra-monica-lorena/capa.webp',
+      video: '/cases/dra-monica-lorena/tour.mp4',
+      poster: '/cases/dra-monica-lorena/poster.webp',
+      alt: {
+        pt: 'Primeira tela em rosa bebê com a dentista sorrindo de mão no queixo, o título Cuidar do seu sorriso é a nossa especialidade em vinho e um selo redondo de Dentista Destaque',
+        en: 'First screen in baby pink with the dentist smiling, hand on her chin, the headline Cuidar do seu sorriso é a nossa especialidade in wine and a round Dentista Destaque seal',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://dra-monica-lorena.vercel.app' }],
+    problem: {
+      pt: [
+        'A Dra. Mônica atende em Paracatu, MG, e tem dois diferenciais que pouca gente na cidade oferece: tratamento de canal e aparelho para apneia do sono. Tudo isso estava só no Instagram, e quem procurava dentista no Google não achava.',
+        'A referência era um site de clínica do Dribbble, cheio de movimento. O desafio foi chegar naquele nível com identidade própria e só com fatos confirmados: sem preço, horário, depoimento, especialização ou promessa de cura da apneia.',
+      ],
+      en: [
+        'Dra. Mônica works in Paracatu, Brazil, and offers two things few people in town do: root canal treatment and an oral appliance for sleep apnea. All of it lived only on Instagram, and people searching for a dentist on Google could not find her.',
+        'The reference was a clinic site on Dribbble, full of motion. The challenge was to reach that level with its own identity and only confirmed facts: no prices, hours, testimonials, specialist titles or promises to cure apnea.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A paleta passou por roxo, café e azul bebê até fechar em rosa bebê, vinho, bege e branco. A abertura tem uma cortina com uma bolinha que cresce, a foto dela recortada e o título entrando letra por letra. Um letreiro de Tratamentos corre mais rápido conforme a rolagem e muda de lado quando a pessoa sobe.',
+        'Os tratamentos viram uma lista grande que abre a foto ao passar o mouse. Na dobra da apneia, a pessoa marca o que sente, como Eu ronco ou Durmo mal, e isso já vai escrito na mensagem do WhatsApp, com o aviso de que só a avaliação confirma. Crianças, adolescentes e adultos aparecem dentro de formas de coração, trevo e arco, cada um com o próprio link de agendamento.',
+        'Depois veio uma rodada só de reação: botões que se enchem de cor a partir do ponto onde o mouse entra, estrelinhas e corações saltando do toque, cartões que inclinam, retratos para arrastar e um selo que gira mais rápido quando tocado. As fotos de ilustração foram geradas no ChatGPT na paleta do site, e as dela vieram do Instagram, limpas e ampliadas.',
+      ],
+      en: [
+        'The palette went through purple, coffee and baby blue before settling on baby pink, wine, beige and white. The opening has a curtain with a growing dot, her cut-out photo and the headline arriving letter by letter. A Tratamentos marquee speeds up with the scroll and changes direction when you scroll back up.',
+        'Treatments become a large list that opens the photo on hover. In the apnea section, visitors tick what they feel, like Eu ronco or Durmo mal, and it is written into the WhatsApp message, with a note that only an assessment can confirm it. Children, teenagers and adults appear inside heart, clover and arch shapes, each with its own booking link.',
+        'Then came a pass just for reactions: buttons that fill with colour from where the mouse comes in, little stars and hearts bursting from a tap, tilting cards, portraits you can drag and a seal that spins faster when touched. The illustration photos were generated in ChatGPT in the site palette, and hers came from Instagram, cleaned up and upscaled.',
+      ],
+    },
+    gallery: [
+      { src: '/cases/dra-monica-lorena/tratamentos.webp', alt: { pt: 'Lista de tratamentos com o letreiro Tratamentos gigante em cima e a linha Aparelho para apneia aberta com a foto de um homem dormindo', en: 'Treatments list with a huge Tratamentos marquee above and the Aparelho para apneia row open with a photo of a man sleeping' }, caption: { pt: 'A lista abre a foto e o texto do tratamento ao passar o mouse. O letreiro de cima acelera com a rolagem.', en: 'The list opens the treatment photo and text on hover. The marquee above speeds up with the scroll.' } },
+      { src: '/cases/dra-monica-lorena/apneia.webp', alt: { pt: 'Dobra vinho Ronca e acorda cansado com Eu ronco e Durmo mal marcados, o aparelho intraoral dentro de uma moldura oval e o selo', en: 'Wine Ronca e acorda cansado section with Eu ronco and Durmo mal ticked, the oral appliance inside an oval frame and the seal' }, caption: { pt: 'A pessoa marca o que sente e a mensagem do WhatsApp sai escrita, sempre com o aviso de que só a avaliação confirma.', en: 'Visitors tick what they feel and the WhatsApp message comes out written, always with the note that only an assessment confirms it.' } },
+      { src: '/cases/dra-monica-lorena/sobre.webp', alt: { pt: 'Dobra Quem cuida de você com quatro retratos da dentista em círculos e setas para passar', en: 'Quem cuida de você section with four portraits of the dentist in circles and arrows to browse' }, caption: { pt: 'Quatro retratos dela, do Instagram, limpos e ampliados. Dá para arrastar com o mouse ou passar pelas setas.', en: 'Four portraits of her from Instagram, cleaned up and upscaled. You can drag them with the mouse or use the arrows.' } },
+      { src: '/cases/dra-monica-lorena/quem.webp', alt: { pt: 'Dobra Para todas as fases com uma criança dentro de um trevo, um adolescente dentro de um coração e uma adulta dentro de um arco', en: 'Para todas as fases section with a child inside a clover, a teenager inside a heart and an adult inside an arch' }, caption: { pt: 'Uma forma para cada fase da vida, com fotos geradas por IA. Cada cartão inclina com o mouse e tem o próprio link de agendamento.', en: 'A shape for each stage of life, with AI generated photos. Each card tilts with the mouse and has its own booking link.' } },
+      { src: '/cases/dra-monica-lorena/passos.webp', alt: { pt: 'Dobra Como funciona com três cartões rosados numerados e o começo das dúvidas', en: 'Como funciona section with three numbered pink cards and the start of the questions' }, caption: { pt: 'Três passos até o agendamento, sem prometer prazo de resposta nem resultado.', en: 'Three steps to booking, with no promised reply time or result.' } },
+      { src: '/cases/dra-monica-lorena/duvidas.webp', alt: { pt: 'Dúvidas com Tratamento de canal dói aberto e outras três perguntas fechadas', en: 'Questions with Tratamento de canal dói open and three other questions closed' }, caption: { pt: 'As dúvidas abrem deslizando, com respostas tranquilas e sem promessa.', en: 'The questions slide open, with calm answers and no promises.' } },
+      { src: '/cases/dra-monica-lorena/fecho.webp', alt: { pt: 'Fecho rosa Agende sua avaliação com botão do WhatsApp, rodapé com menu, tratamentos, contato e endereço', en: 'Pink Agende sua avaliação closing with WhatsApp button, footer with menu, treatments, contact and address' }, caption: { pt: 'O fecho abre em círculo com a rolagem e termina com o endereço e o link do mapa.', en: 'The closing opens in a circle as you scroll and ends with the address and the map link.' } },
+      { src: '/cases/dra-monica-lorena/celular.webp', alt: { pt: 'Três telas de celular: a abertura com a dentista, a lista de tratamentos com miniaturas e a dobra da apneia com dois sinais marcados', en: 'Three phone screens: the opening with the dentist, the treatment list with thumbnails and the apnea section with two signs ticked' }, caption: { pt: 'No celular, a lista ganha miniaturas e a escolha dos sinais funciona com o dedo.', en: 'On phones the list gets thumbnails and the sign picker works with a finger.' } },
+      { src: '/cases/dra-monica-lorena/celular-2.webp', alt: { pt: 'Três telas de celular: os retratos, o cartão das crianças e o rodapé com o endereço', en: 'Three phone screens: the portraits, the children card and the footer with the address' }, caption: { pt: 'O resto da página no celular, até o rodapé.', en: 'The rest of the page on a phone, down to the footer.' } },
+    ],
+  },
 ];
