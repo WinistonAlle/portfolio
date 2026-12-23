@@ -1081,12 +1081,12 @@ export const PROJECTS: Project[] = [
     },
     stat: {
       pt: [
-        'Quarenta cases, cada um com vídeo do sistema rodando de verdade',
+        'Quarenta e dois cases, cada um com vídeo do sistema rodando de verdade',
         'Português e inglês na mesma base: tradução faltando quebra o build',
         'A abertura é um MacBook 3D em three.js, guiado pela rolagem; no celular, um iPhone',
       ],
       en: [
-        'Forty cases, each with video of the system actually running',
+        'Forty-two cases, each with video of the system actually running',
         'Portuguese and English from one source: a missing translation breaks the build',
         'The opening is a 3D MacBook in three.js, driven by scroll; on phones, an iPhone',
       ],
@@ -4409,6 +4409,80 @@ export const PROJECTS: Project[] = [
       { src: '/cases/dra-monica-lorena/fecho.webp', alt: { pt: 'Fecho rosa Agende sua avaliação com botão do WhatsApp, rodapé com menu, tratamentos, contato e endereço', en: 'Pink Agende sua avaliação closing with WhatsApp button, footer with menu, treatments, contact and address' }, caption: { pt: 'O fecho abre em círculo com a rolagem e termina com o endereço e o link do mapa.', en: 'The closing opens in a circle as you scroll and ends with the address and the map link.' } },
       { src: '/cases/dra-monica-lorena/celular.webp', alt: { pt: 'Três telas de celular: a abertura com a dentista, a lista de tratamentos com miniaturas e a dobra da apneia com dois sinais marcados', en: 'Three phone screens: the opening with the dentist, the treatment list with thumbnails and the apnea section with two signs ticked' }, caption: { pt: 'No celular, a lista ganha miniaturas e a escolha dos sinais funciona com o dedo.', en: 'On phones the list gets thumbnails and the sign picker works with a finger.' } },
       { src: '/cases/dra-monica-lorena/celular-2.webp', alt: { pt: 'Três telas de celular: os retratos, o cartão das crianças e o rodapé com o endereço', en: 'Three phone screens: the portraits, the children card and the footer with the address' }, caption: { pt: 'O resto da página no celular, até o rodapé.', en: 'The rest of the page on a phone, down to the footer.' } },
+    ],
+  },
+  {
+    n: '42',
+    slug: 'inoface',
+    name: 'INOFACE',
+    status: 'live',
+    context: 'Projeto de portfólio',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de uma clínica de odontologia e harmonização facial em Sousa, PB, em que a estrela da logo conduz a página: abre como uma janela para a fachada, pousa numa escultura 3D que ganha folha de ouro onde cada tratamento age e ainda esconde surpresas para quem mexe.',
+      en: 'Website for a dental and facial aesthetics clinic in Sousa, Brazil, where the star from the logo leads the page: it opens as a window onto the building, lands on a 3D sculpture that turns to gold leaf where each treatment works and hides surprises for anyone who plays with it.',
+    },
+    stat: {
+      pt: [
+        'Projeto de portfólio sobre uma clínica real, publicado fora dos buscadores',
+        'Nota 100 de desempenho, acessibilidade e boas práticas no Lighthouse do celular',
+        'Escultura 3D em WebGL2 puro, sem biblioteca, que baixa a própria resolução se o aparelho não acompanhar',
+        'Rolagem medida a 60 quadros por segundo, inclusive com o processador simulado 8 vezes mais lento',
+        'Página única em Astro, conferida em cinco tamanhos de tela, do celular pequeno ao tablet',
+      ],
+      en: [
+        'Portfolio project about a real clinic, published out of search engines',
+        'Score of 100 for performance, accessibility and best practices in mobile Lighthouse',
+        '3D sculpture in plain WebGL2, with no library, that lowers its own resolution if the device cannot keep up',
+        'Scroll measured at 60 frames per second, even with the processor simulated 8 times slower',
+        'Single page in Astro, checked at five screen sizes, from a small phone to a tablet',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'WebGL2', 'GSAP', 'Lenis', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/inoface/capa.webp',
+      video: '/cases/inoface/tour.mp4',
+      poster: '/cases/inoface/poster.webp',
+      alt: {
+        pt: 'Primeira tela quase preta com uma grande estrela dourada pendurada por um fio, mostrando a escada iluminada da clínica por dentro, e o título O seu rosto por inteiro',
+        en: 'Almost black first screen with a large golden star hanging from a thread, showing the lit staircase of the clinic inside it, and the headline O seu rosto por inteiro',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://inoface.vercel.app' }],
+    problem: {
+      pt: [
+        'A INOFACE reúne implantes, cirurgia, lentes e harmonização facial numa casa nova no Centro de Sousa, na Paraíba. A história de 20 anos, o prédio e a formação dos dois profissionais estavam espalhados em três perfis do Instagram.',
+        'O foco precisava ser a clínica, com os dois doutores aparecendo depois. E a página tinha que explicar tratamento de rosto sem cair no de sempre: nada de antes e depois, rosto de paciente, preço ou promessa de resultado.',
+      ],
+      en: [
+        'INOFACE brings implants, surgery, veneers and facial aesthetics together in a new building in downtown Sousa, Brazil. Its 20-year story, the building and the training of its two professionals were scattered across three Instagram profiles.',
+        'The focus had to be the clinic, with the two doctors coming in later. And the page had to explain facial treatments without the usual shortcuts: no before and after, no patient faces, no prices and no promised results.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A estrela da logo virou a protagonista. Ela se desenha na abertura, desce por um fio e vira uma janela com o filme da fachada, que cresce com a rolagem até tomar a tela inteira. A logo, os dourados, o bronze e a textura de estrelas saíram direto do manual da marca, em vetor.',
+        'Para explicar os tratamentos sem usar o rosto de ninguém, entra uma escultura de Afrodite em 3D. A estrela pousa no olhar, na pele, no sorriso, na mordida e no contorno, e o mármore ganha folha de ouro só naquela região. Depois vêm os dois doutores lado a lado, a trajetória de cada um e a história da casa, do projeto à inauguração.',
+        'Quem mexe encontra mais: puxar a estrela apaga a luz, tocar a escultura cobre tudo de ouro, o letreiro do rodapé liga e desliga e há cinco estrelas escondidas. As fotos e os vídeos vieram do Instagram e foram ampliados no próprio Mac.',
+      ],
+      en: [
+        'The star from the logo became the lead. It draws itself in the opening, comes down on a thread and becomes a window with footage of the building, which grows with the scroll until it fills the screen. The logo, the golds, the bronze and the star texture came straight from the brand manual, as vectors.',
+        'To explain treatments without using anyone\'s face, a 3D sculpture of Aphrodite comes in. The star lands on the eyes, skin, smile, bite and contour, and the marble turns to gold leaf only in that area. Then come the two doctors side by side, each one\'s path and the story of the building, from the project to opening night.',
+        'Anyone who plays with it finds more: pulling the star turns off the light, tapping the sculpture covers it in gold, the footer sign switches on and off and there are five hidden stars. Photos and videos came from Instagram and were upscaled on the Mac itself.',
+      ],
+    },
+    gallery: [
+      { src: '/cases/inoface/tratamentos.webp', alt: { pt: 'Escultura de mármore com os lábios em folha de ouro e a lista Olhar, Pele, Sorriso, Mordida e Contorno, com Sorriso aceso', en: 'Marble sculpture with gold leaf lips and the list Olhar, Pele, Sorriso, Mordida and Contorno, with Sorriso active' }, caption: { pt: 'A estrela pousa na região e o ouro aparece só ali. Dá para girar a escultura arrastando.', en: 'The star lands on an area and the gold shows up only there. You can drag to turn the sculpture.' } },
+      { src: '/cases/inoface/ouro.webp', alt: { pt: 'A mesma escultura inteira coberta de ouro polido', en: 'The same sculpture fully covered in polished gold' }, caption: { pt: 'Uma das surpresas: um toque na escultura espalha o ouro a partir do ponto tocado.', en: 'One of the surprises: a tap on the sculpture spreads the gold from the point you touched.' } },
+      { src: '/cases/inoface/fachada.webp', alt: { pt: 'Filme da fachada à noite, escurecido, com a frase Agora, em uma clínica feita para cuidar do rosto inteiro', en: 'Darkened night footage of the building with the line Agora, em uma clínica feita para cuidar do rosto inteiro' }, caption: { pt: 'A estrela cresce até virar a tela toda, com o filme da inauguração atrás das frases.', en: 'The star grows until it becomes the whole screen, with opening night footage behind the lines.' } },
+      { src: '/cases/inoface/dois.webp', alt: { pt: 'Dr. Ramon e Dra. Anacely lado a lado, com uma estrela dourada na emenda e a frase Dois olhares, um só rosto', en: 'Dr. Ramon and Dra. Anacely side by side, with a golden star on the seam and the line Dois olhares, um só rosto' }, caption: { pt: 'Os dois entram depois da clínica, cada um na sua luz, unidos pela estrela.', en: 'The two come in after the clinic, each in their own light, joined by the star.' } },
+      { src: '/cases/inoface/doutor.webp', alt: { pt: 'Retrato do Dr. Ramon ao lado do nome na assinatura da marca e da trajetória dele em tópicos', en: 'Portrait of Dr. Ramon next to his name in the brand lettering and his path in short entries' }, caption: { pt: 'O nome usa a assinatura do manual da marca, e a estrela desce pela trajetória com a rolagem.', en: 'The name uses the lettering from the brand manual, and the star moves down the path as you scroll.' } },
+      { src: '/cases/inoface/casa.webp', alt: { pt: 'Imagem do projeto da clínica com uma árvore no jardim interno e o título Primeiro, no papel', en: 'Render of the clinic with a tree in the indoor garden and the headline Primeiro, no papel' }, caption: { pt: 'A história da casa em três tempos: o projeto, a obra e a clínica aberta.', en: 'The story of the building in three stages: the project, the construction and the open clinic.' } },
+      { src: '/cases/inoface/hipro.webp', alt: { pt: 'Dra. Anacely ao lado do aparelho HIPRO e o título O HIPRO agora mora em Sousa', en: 'Dra. Anacely next to the HIPRO device and the headline O HIPRO agora mora em Sousa' }, caption: { pt: 'A tecnologia nova da clínica, com a textura de estrelas da papelaria desenhada ao fundo.', en: 'The clinic\'s new technology, with the star texture from its stationery drawn in the background.' } },
+      { src: '/cases/inoface/fecho.webp', alt: { pt: 'Fim da dobra dourada e rodapé cinza com o endereço e o letreiro INOFACE aceso', en: 'End of the golden section and grey footer with the address and the INOFACE sign lit' }, caption: { pt: 'O letreiro do rodapé acende e apaga com um toque, como o da fachada.', en: 'The footer sign turns on and off with a tap, like the one on the building.' } },
+      { src: '/cases/inoface/celular.webp', alt: { pt: 'Três telas de celular: a abertura com a estrela, a escultura com os lábios dourados e os dois doutores um acima do outro', en: 'Three phone screens: the opening with the star, the sculpture with golden lips and the two doctors stacked' }, caption: { pt: 'No celular, a estrela e a escultura medem o espaço livre e se encaixam acima do texto.', en: 'On phones, the star and the sculpture measure the free space and fit above the text.' } },
+      { src: '/cases/inoface/celular-2.webp', alt: { pt: 'Três telas de celular: a clínica aberta com os dois na frente do letreiro, o HIPRO e o rodapé', en: 'Three phone screens: the open clinic with both doctors in front of the sign, the HIPRO and the footer' }, caption: { pt: 'O resto da página no celular, até o letreiro do rodapé.', en: 'The rest of the page on a phone, down to the footer sign.' } },
     ],
   },
 ];
