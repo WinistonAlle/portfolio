@@ -13,6 +13,7 @@ import TituloAcento from '@/components/text/TituloAcento';
 import TransitionLink from '@/components/transition/TransitionLink';
 import type { Locale } from '@/i18n/config';
 import { useAgora } from './relogio';
+import { abrirSegredo } from './segredos/abrir';
 import { Maca } from './icones';
 import {
   AppEmail, AppExplorador, BateriaWin, Energia, Lixeira, LogoWindows, LupaWin, SomWin, WifiWin,
@@ -62,6 +63,10 @@ function Iniciar({
     return [...fixados, ...projetos].filter((a) => semAcento(a.nome).includes(q)).slice(0, 7);
   }, [busca, fixados, projetos]);
 
+  /* Quem digita "cmd" sabe o que está procurando. */
+  const querTerminal = /^(cmd|term|power|bash)/.test(semAcento(busca.trim()));
+  const abrirTerminal = () => { onFechar(); abrirSegredo('terminal'); };
+
   const clicar = (a: Atalho) => (e: MouseEvent<HTMLElement>) => {
     abrir(e, { ...a, titulo: a.titulo ?? a.nome, modo: 'janela' });
     onFechar();
@@ -74,7 +79,8 @@ function Iniciar({
         role="search"
         onSubmit={(e) => {
           e.preventDefault();
-          primeiro.current?.click();
+          if (querTerminal) abrirTerminal();
+          else primeiro.current?.click();
         }}
       >
         <LupaWin />
@@ -90,6 +96,14 @@ function Iniciar({
 
       {achados ? (
         <ul className="iniciar__achados" aria-live="polite">
+          {querTerminal && (
+            <li>
+              <button type="button" className="iniciar__linha" onClick={abrirTerminal}>
+                <span className="iniciar__mini iniciar__cmd" aria-hidden="true">&gt;_</span>
+                Terminal
+              </button>
+            </li>
+          )}
           {achados.map((a, i) => (
             <li key={a.id}>
               <a ref={i === 0 ? primeiro : undefined} href={a.href} {...externo(a)} className="iniciar__linha" onClick={clicar(a)}>
@@ -98,7 +112,7 @@ function Iniciar({
               </a>
             </li>
           ))}
-          {!achados.length && <li className="iniciar__vazio">{t.semResultado}</li>}
+          {!achados.length && !querTerminal && <li className="iniciar__vazio">{t.semResultado}</li>}
         </ul>
       ) : (
         <>
@@ -245,11 +259,11 @@ export default function MesaWindows({
             </a>
           </li>
         ))}
-        <li style={{ '--i': arquivos.length } as React.CSSProperties} aria-hidden="true">
-          <span className="win-arquivo">
+        <li style={{ '--i': arquivos.length } as React.CSSProperties}>
+          <button type="button" className="win-arquivo" onClick={() => abrirSegredo('lixeira')}>
             <span className="win-arquivo__icone"><Lixeira /></span>
             <span className="win-arquivo__nome">{t.lixeira}</span>
-          </span>
+          </button>
         </li>
       </ul>
 

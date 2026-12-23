@@ -1,0 +1,356 @@
+/* Segredos da mesa. Movimento: curva única (0.2, 0, 0, 1), como na mesa do
+   Windows; só o céu é mais lento, porque é para olhar. */
+
+@keyframes seg-entra {
+  from { opacity: 0; scale: 0.94; }
+}
+
+@keyframes seg-acende {
+  from { opacity: 0; }
+}
+
+/* ---------- Janela (lixeira e terminal) ---------- */
+
+.seg-janela {
+  position: absolute;
+  z-index: 40;
+  top: 46%;
+  left: 50%;
+  width: min(620px, calc(100% - 28px));
+  overflow: hidden;
+  border-radius: 10px;
+  background: #171c2c;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 30px 80px rgb(0 0 0 / 0.6);
+  animation: seg-entra 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.seg-janela__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding-left: 16px;
+  background: #1f2538;
+  font-size: 13px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.seg-janela__barra:active {
+  cursor: grabbing;
+}
+
+.seg-janela__barra button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.seg-janela__barra button:hover {
+  background: #c42b1c;
+}
+
+.seg-janela__barra svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+.seg-janela--mac .seg-janela__barra {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-left: 6px;
+  font-weight: 600;
+}
+
+.seg-janela--mac .seg-janela__barra button {
+  position: relative;
+  width: 32px;
+  color: transparent;
+  background: none;
+}
+
+.seg-janela--mac .seg-janela__barra button::before {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.seg-janela--mac .seg-janela__barra button svg {
+  position: relative;
+  width: 6px;
+}
+
+.seg-janela--mac .seg-janela__barra button:is(:hover, :focus-visible) {
+  color: #5c0a06;
+}
+
+.seg-janela :focus-visible,
+.seg-ceu button:focus-visible {
+  outline: 2px solid #7fb0ff;
+  outline-offset: -2px;
+}
+
+.seg-lixo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  max-height: 52svh;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.seg-lixo button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.seg-lixo button:hover {
+  background: rgb(255 255 255 / 0.07);
+}
+
+.seg-lixo .seg-lixo__sel {
+  border-color: rgb(127 176 255 / 0.5);
+  background: rgb(91 156 255 / 0.18);
+}
+
+.seg-lixo svg {
+  width: 48px;
+  height: 48px;
+}
+
+.seg-lixo small {
+  color: #a9b3c9;
+  font-size: 11.5px;
+}
+
+.seg-lixo__recado {
+  min-height: 42px;
+  padding: 11px 18px;
+  border-top: 1px solid rgb(255 255 255 / 0.09);
+  color: #c6cfe2;
+  font-size: 13px;
+}
+
+.seg-term {
+  height: min(360px, 52svh);
+  padding: 14px 16px;
+  overflow-y: auto;
+  background: #0a0d17;
+  color: #d5def0;
+  font: 13.5px/1.65 var(--font-mono), ui-monospace, monospace;
+  cursor: text;
+}
+
+.seg-term__eco,
+.seg-term label {
+  color: #7fb0ff;
+}
+
+.seg-term a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.seg-term__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0 14px;
+}
+
+.seg-term form {
+  display: flex;
+  gap: 8px;
+}
+
+.seg-term input,
+.seg-term input:focus-visible {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  caret-color: #7fb0ff;
+}
+
+/* ---------- Constelação ---------- */
+
+.seg-ceu {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  outline: 0;
+  background: radial-gradient(120% 90% at 50% 110%, #12275e 0%, #070d22 48%, #03050d 100%);
+  animation: seg-acende 520ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.seg-ceu canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seg-estrela {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.seg-estrela:focus-visible {
+  outline: 1.5px solid #7fb0ff;
+}
+
+.seg-ceu__nome {
+  position: absolute;
+  right: 20px;
+  bottom: 84px;
+  left: 20px;
+  color: #b9c6e2;
+  font-size: 15px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.seg-ceu__nome strong {
+  display: inline-block;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  animation: seg-entra 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.seg-ceu__fechar {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  translate: -50% 0;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.seg-ceu__fechar:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+/* ---------- Tela de erro ---------- */
+
+.seg-erro {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  align-items: center;
+  overflow-y: auto;
+  padding: 24px clamp(24px, 11vw, 200px);
+  background: #0a5fc4;
+}
+
+.seg-erro--mac {
+  background: #17181b;
+}
+
+.seg-erro__miolo {
+  max-width: 720px;
+}
+
+.seg-erro__cara {
+  margin-bottom: 18px;
+  font-size: clamp(72px, 15svh, 150px);
+  line-height: 1;
+}
+
+.seg-erro__energia svg {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 26px;
+}
+
+.seg-erro h2 {
+  font-family: inherit;
+  font-size: clamp(20px, 2.3vw, 29px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.seg-erro__conta {
+  margin-top: 16px;
+  font-size: clamp(17px, 1.7vw, 22px);
+  font-variant-numeric: tabular-nums;
+}
+
+.seg-erro__qr {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 26px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.seg-erro__qr a {
+  flex: none;
+}
+
+.seg-erro button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: #0a2f66;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg-erro :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg-janela,
+  .seg-ceu,
+  .seg-ceu__nome strong {
+    animation: none;
+  }
+}

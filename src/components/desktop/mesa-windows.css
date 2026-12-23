@@ -721,3 +721,29 @@ button.tarefas__item {
     animation: none;
   }
 }
+
+/* Botões que ficam no lugar de links: lixeira e o terminal da busca. */
+button.win-arquivo,
+button.iniciar__linha {
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+button.win-arquivo {
+  text-align: center;
+}
+
+button.iniciar__linha {
+  width: 100%;
+  border: 0;
+  color: inherit;
+}
+
+.iniciar__cmd {
+  border-radius: 4px;
+  background: #0a0d17;
+  color: #7fb0ff;
+  font: 700 12px/1 var(--font-mono), ui-monospace, monospace;
+}

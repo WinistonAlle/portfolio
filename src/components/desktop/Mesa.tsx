@@ -49,6 +49,8 @@ import { BotoesDaJanela, LogoWindowsLinha, PastaWin } from './icones-windows';
 import MesaAndroid from './MesaAndroid';
 import MesaWindows, { type Atalho } from './MesaWindows';
 import { useAgora } from './relogio';
+import { abrirSegredo } from './segredos/abrir';
+import Segredos from './segredos/Segredos';
 import { trocarSistema, useSistema } from '@/lib/sistema';
 import './mesa.css';
 
@@ -448,9 +450,9 @@ function Dock({
         </a>
       ))}
       <span className="dock__divisor" aria-hidden="true" />
-      <span className="dock__item dock__item--lixo" aria-hidden="true">
+      <button type="button" className="dock__item dock__item--lixo" aria-label={lixo.rotulo} onClick={() => abrirSegredo('lixeira')}>
         {icone(lixo)}
-      </span>
+      </button>
     </nav>
   );
 }
@@ -811,9 +813,14 @@ export default function Mesa({
             <span className="mesa-menu__extra" aria-hidden="true">
               <Wifi />
             </span>
-            <span className="mesa-menu__extra" aria-hidden="true">
+            <button
+              type="button"
+              className="mesa-menu__item mesa-menu__troca"
+              aria-label="Terminal"
+              onClick={() => abrirSegredo('terminal')}
+            >
               <Lupa />
-            </span>
+            </button>
             <span className="mesa-menu__extra" aria-hidden="true">
               <CentroDeControle />
             </span>
@@ -931,6 +938,8 @@ export default function Mesa({
 
         </>
       )}
+
+      <Segredos mesa={secaoRef} locale={locale} projetos={dados.projetos} />
 
       {abertura && (
         <CamadaDeAbertura abertura={abertura} onFim={() => router.push(abertura.href)} />
