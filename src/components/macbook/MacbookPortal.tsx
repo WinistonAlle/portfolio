@@ -27,6 +27,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MacbookPro } from './MacbookPro';
 import { alturaVh } from './altura-estavel';
 import { canRun3D } from './can-run-3d';
+import { useNivel } from '@/lib/nivel';
 import Salvaguarda3D from '@/components/3d/Salvaguarda3D';
 import AneisDaAbertura from '@/components/background/AneisDaAbertura';
 import { definirAbertura, marcarCenaPronta } from '@/components/background/abertura';
@@ -160,6 +161,15 @@ export default function MacbookPortal({
       setAspectoTela(document.documentElement.clientWidth / h);
     }
   }, []);
+
+  /* A máquina se mostrou fraca demais ainda no loading: troca a cena pela
+     moldura leve antes de a pessoa começar a rolar. Com a rolagem em curso não
+     troca, porque o percurso mudaria de tamanho debaixo do dedo; aí só os
+     anéis saem. */
+  const nivel = useNivel();
+  useEffect(() => {
+    if (nivel === 'leve' && window.scrollY < 8) setFailed3D(true);
+  }, [nivel]);
 
   const on3D = use3D === true && !failed3D;
   const introVh = celular ? PHONE_INTRO_VH : INTRO_VH;
@@ -375,8 +385,8 @@ export default function MacbookPortal({
       {/* No celular os anéis só entram depois do boot e da cortina de pixels:
           rodando junto com a cortina, eram um shader de tela cheia disputando
           a GPU justo na hora em que o loading termina. */}
-      {on3D && !entered && (!celular || (!bootActive && !isTransitioning)) && (
-        <AneisDaAbertura leve={celular} />
+      {on3D && !entered && nivel !== 'leve' && (!celular || (!bootActive && !isTransitioning)) && (
+        <AneisDaAbertura leve={celular || nivel !== 'alto'} />
       )}
 
       {/* `canRun3D` já reprova a maioria das máquinas sem condição, mas ele

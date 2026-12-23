@@ -21,6 +21,7 @@
  * outro lugar.
  */
 
+import { assinarNivel, nivelAtual } from '@/lib/nivel';
 import { useEffect, useRef, useState } from 'react';
 
 /* A configuração da stack (pilares, nós e ligações) mora em stack-dados.ts:
@@ -86,6 +87,9 @@ const rgba = (hex, a) => {
     Math.min(1, a),
   ).toFixed(3)})`;
 };
+
+const ocioso = (fn) =>
+  window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 900 }) : setTimeout(fn, 0);
 
 export default function StackGraph({
   rotationSeconds = 60,
@@ -248,7 +252,9 @@ export default function StackGraph({
             return;
           }
           const img = new Image();
-          img.onload = () => {
+          /* Um ícone por intervalo livre: todos chegam da rede juntos, e
+             assar trinta no mesmo quadro travava a rolagem por 130ms. */
+          img.onload = () => ocioso(() => {
             const S = 96;
             const cv = document.createElement('canvas');
             cv.width = S;
@@ -296,7 +302,7 @@ export default function StackGraph({
             n.baked = cv;
             loadedLogos += 1;
             dirty = true;
-          };
+          });
           img.onerror = () => tryExt(i + 1);
           img.src = `${n.iconSrc}.${exts[i]}`;
         };
@@ -530,7 +536,7 @@ export default function StackGraph({
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, nivelAtual() === 'alto' ? 2 : 1);
       w = box.clientWidth;
       h = box.clientHeight;
       if (!w || !h) return;
@@ -615,22 +621,26 @@ export default function StackGraph({
     }
 
     const ro = new ResizeObserver(resize);
+    const soltarNivel = assinarNivel(resize);
     ro.observe(box);
     /* fora da tela o loop não desenha: a página tem outras cenas pesadas */
     const io = new IntersectionObserver(
       (entries) => {
         visible = entries[0].isIntersecting;
       },
-      { threshold: 0.05 },
+      { threshold: 0.2 },
     );
     io.observe(canvas);
 
     const loop = (t) => {
       raf = requestAnimationFrame(loop);
+      const nivel = nivelAtual();
+      if (nivel === 'medio' && t - last < 29) return;
       const dt = Math.min(2.4, (t - last) / 16.67);
       last = t;
       if (!visible || document.hidden) return;
-      if (!reduced) {
+      /* No nível leve o grafo só se mexe enquanto o cursor está nele. */
+      if (!reduced && (nivel !== 'leve' || pointer)) {
         /* Balanço lento em vez de giro: poucos graus para cada lado, em dois
            ritmos diferentes para o movimento não parecer um pêndulo. */
         const fase = (t / (rotationSeconds * 250)) * Math.PI * 2;
@@ -645,7 +655,7 @@ export default function StackGraph({
         dirty = true;
       }
       if (!dirty) return;
-      dirty = !reduced;
+      dirty = false;
       draw();
     };
 
@@ -659,6 +669,7 @@ export default function StackGraph({
       cancelAnimationFrame(raf);
       window.clearTimeout(iconTimer);
       ro.disconnect();
+      soltarNivel();
       io.disconnect();
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);

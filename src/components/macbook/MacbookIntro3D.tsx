@@ -42,6 +42,7 @@ import {
   colarNaTela, medirCaixa, opacidadeDeFrente, projetarCantos, soltarTela, type Caixa,
 } from './tela-viva';
 import { alturaVh } from './altura-estavel';
+import { assinarNivel, nivelAtual } from '@/lib/nivel';
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const range = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
@@ -83,7 +84,9 @@ export default function MacbookIntro3D({
     });
     /* Teto de 1.75: em telas 3x o custo de fragmento triplica sem ganho
        visível numa cena de superfícies lisas. */
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    const definicao = () =>
+      Math.min(window.devicePixelRatio, { alto: 1.75, medio: 1, leve: 0.75 }[nivelAtual()]);
+    renderer.setPixelRatio(definicao());
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.5;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -241,6 +244,7 @@ export default function MacbookIntro3D({
     const ro = new ResizeObserver(() => { resize(); dirty = true; tick(); });
     window.addEventListener('resize', resize);
     window.addEventListener('scroll', onScroll, { passive: true });
+    const soltarNivel = assinarNivel(() => { renderer.setPixelRatio(definicao()); resize(); });
     resize();
     ro.observe(document.documentElement);
     /* Observador só da caixa do portal, separado do de cima: durante o zoom
@@ -264,6 +268,7 @@ export default function MacbookIntro3D({
 
     return () => {
       disposed = true;
+      soltarNivel();
       soltarTela(telaHtml);
       cancelAnimationFrame(raf);
       canvas.removeEventListener('webglcontextlost', onLost);

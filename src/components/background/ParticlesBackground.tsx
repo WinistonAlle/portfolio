@@ -1,9 +1,11 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Salvaguarda3D from '@/components/3d/Salvaguarda3D';
 import { temWebGL } from '@/lib/tem-webgl';
+import { useNivel, vigiarFluidez } from '@/lib/nivel';
 import { aberturaAtiva, aoCenaPronta, assinarAbertura } from './abertura';
 
 const Particles = dynamic(() => import('./Particles'), { ssr: false });
@@ -67,19 +69,35 @@ export default function ParticlesBackground() {
     };
   }, []);
 
+  /* A mesa da home cobre a tela inteira com o papel de parede dela, e as
+     partículas ficavam desenhando atrás, onde ninguém vê: num PC fraco era um
+     terço dos quadros. Só acordam quando a mesa começa a sair. */
+  const pathname = usePathname();
+  const [coberto, setCoberto] = useState(false);
+  useEffect(() => {
+    const mesa = document.querySelector('.mesa');
+    if (!mesa) {
+      setCoberto(false);
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => setCoberto(e.intersectionRatio > 0.97), {
+      threshold: [0.9, 0.97, 1],
+    });
+    io.observe(mesa);
+    return () => io.disconnect();
+  }, [pathname]);
+
+  const nivel = useNivel();
+  useEffect(vigiarFluidez, []);
+
   if (!podeWebGL || !liberado) return null;
 
   return (
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0"
-      style={{
-        visibility: naAbertura ? 'hidden' : 'visible',
-        // The layer is fixed, so this fade is viewport-relative: the field is
-        // always densest near the top of the screen and quiets toward the fold.
-        maskImage:
-          'linear-gradient(to bottom, #000 0%, #000 55%, rgba(0,0,0,0.25) 100%)',
-      }}
+      /* O apagar em direção ao pé da tela é feito no shader (Particles.jsx). */
+      style={{ visibility: naAbertura ? 'hidden' : 'visible' }}
     >
       {/* scrollParallaxCap: uncapped, 2.4 units of drift per viewport walked
           the field clean out of frame within three screens, so the bottom of a
@@ -107,7 +125,9 @@ export default function ParticlesBackground() {
           scrollParallax={2.4}
           scrollParallaxCap={2.6}
           scrollRoll={0.06}
-          paused={naAbertura}
+          paused={naAbertura || coberto}
+          fpsMax={nivel === 'medio' ? 30 : 0}
+          parado={nivel === 'leve'}
         />
       </Salvaguarda3D>
     </div>

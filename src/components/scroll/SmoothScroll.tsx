@@ -19,6 +19,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
+import { useNivel } from '@/lib/nivel';
 import { usePixelTransition } from '@/components/transition/PixelTransition';
 
 /* Singleton em módulo: quem precisa pular a rolagem não é componente React
@@ -75,6 +76,22 @@ export function rolarAte(top: number, duracao = 1.1, uniforme = false) {
 export function ancorarNoTopo() {
   if (!lenis) {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    /* Rolagem nativa (nível leve): engole a inércia que sobrou da roda, pelo
+       mesmo motivo do trecho de baixo. */
+    let ocioso = 0;
+    const engolir = (e: WheelEvent) => {
+      e.preventDefault();
+      window.clearTimeout(ocioso);
+      ocioso = window.setTimeout(soltar, 180);
+    };
+    const soltar = () => {
+      window.clearTimeout(ocioso);
+      window.clearTimeout(limite);
+      window.removeEventListener('wheel', engolir);
+    };
+    const limite = window.setTimeout(soltar, 1500);
+    ocioso = window.setTimeout(soltar, 180);
+    window.addEventListener('wheel', engolir, { passive: false });
     return;
   }
 
@@ -129,10 +146,13 @@ export function setScrollLocked(locked: boolean) {
 export default function SmoothScroll() {
   const pathname = usePathname();
   const { bootActive } = usePixelTransition();
+  /* No nível leve a rolagem é a do navegador: ela roda fora da thread
+     principal, e o Lenis deixaria a página inteira esperando por cada quadro. */
+  const nativa = useNivel() === 'leve';
 
   useEffect(() => {
     /* Quem pediu menos movimento fica com a rolagem nativa do sistema. */
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || nativa) return;
 
     lenis = new Lenis({
       /* O padrão é observar o <html>, e aqui o <html> tem h-full: a caixa
@@ -159,7 +179,7 @@ export default function SmoothScroll() {
       lenis?.destroy();
       lenis = null;
     };
-  }, []);
+  }, [nativa]);
 
   /* O boot trava a rolagem no CSS (body.boot-intro-active). O Lenis precisa
      parar junto: parado, ele ignora a roda em vez de acumular destino e dar

@@ -80,7 +80,7 @@ export default function AneisDaAbertura({
              mais que o primeiro plano rouba o olho. */
           speed={0.55}
           attenuation={leve ? 15 : 26}
-          lineThickness={leve ? 12 : 8}
+          lineThickness={leve ? 12 : 3}
           baseRadius={0.3}
           radiusStep={0.14}
           scaleRate={0.22}
@@ -102,9 +102,11 @@ export default function AneisDaAbertura({
           /* O fundo do site é escuro, então o alfa por luminância é o modo
              certo: as linhas acendem em vez de recortar uma forma. */
           alphaMode="luminance"
-          /* 1.5 e não 2: é fragmento puro em tela cheia, dividindo GPU com a
-             cena 3D do notebook no momento mais pesado da home. */
-          dprMax={leve ? 0.5 : 1.5}
+          /* Meia resolução sempre: por baixo de 14px de desfoque ninguém
+             distingue, e são nove vezes menos pixels que em 1.5. A espessura
+             da linha é em pixels do buffer, por isso caiu junto. */
+          dprMax={0.5}
+          fpsMax={leve ? 30 : 0}
         />
       </Salvaguarda3D>
     </div>

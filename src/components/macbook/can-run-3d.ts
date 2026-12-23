@@ -14,8 +14,18 @@
  * Detecção por CAPACIDADE, não por largura: um iPad Pro roda isto melhor que
  * um notebook de escritório com GPU integrada antiga.
  */
+import { descerPara, nivelAtual, sugerirNivel } from '@/lib/nivel';
+
 export function canRun3D(): boolean {
   if (typeof window === 'undefined') return false;
+  if (nivelAtual() === 'leve') return false;
+  const pode = sondar();
+  /* Quem não roda a cena também não deve pagar pelo resto dos efeitos. */
+  if (!pode) descerPara('leve');
+  return pode;
+}
+
+function sondar(): boolean {
   const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
   if (nav.connection?.saveData) return false;
   const cores = nav.hardwareConcurrency ?? 4;
@@ -30,6 +40,7 @@ export function canRun3D(): boolean {
     gl.getExtension('WEBGL_lose_context')?.loseContext();
     /* Renderizadores de software: rodam, mas a 5fps. Melhor o SVG. */
     if (/swiftshader|llvmpipe|software|basic render/i.test(name)) return false;
+    sugerirNivel(name);
     return true;
   } catch {
     return false;

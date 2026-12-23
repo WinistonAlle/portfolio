@@ -2424,3 +2424,22 @@ a.cert-piece:focus-visible .cert-frame {
     opacity: 0;
   }
 }
+
+/* ---------- Nível de efeitos (lib/nivel.ts) ----------
+   Desfoque ao vivo obriga o navegador a reler o que está atrás a cada quadro.
+   Fora do nível alto o vidro vira cor quase cheia: mesma leitura, custo zero. */
+:root:is([data-nivel='medio'], [data-nivel='leve']) .site-header,
+:root:is([data-nivel='medio'], [data-nivel='leve']) .aviso-cookies {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--background) 95%, transparent);
+}
+
+:root:is([data-nivel='medio'], [data-nivel='leve']) .specular-button {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:root[data-nivel='leve'] :is(.timeline *, .timeline *::before, .timeline *::after, .widget__ponto) {
+  animation: none !important;
+}

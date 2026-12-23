@@ -121,6 +121,7 @@ export default function MagicRings({
   clickBurst = false,
   alphaMode = 'luminance',
   dprMax = 2,
+  fpsMax = 0,
 }) {
   const mountRef = useRef(null);
   const propsRef = useRef(null);
@@ -134,7 +135,7 @@ export default function MagicRings({
     color, colorTwo, speed, ringCount, attenuation, lineThickness,
     baseRadius, radiusStep, scaleRate, opacity, noiseAmount,
     rotation, ringGap, fadeIn, fadeOut, followMouse, mouseInfluence,
-    hoverScale, parallax, clickBurst, alphaMode,
+    hoverScale, parallax, clickBurst, alphaMode, fpsMax,
   };
 
   /* `interativo` decide se o contêiner chega a escutar o ponteiro. Fora dele,
@@ -257,6 +258,7 @@ export default function MagicRings({
     const animate = (t) => {
       frameId = requestAnimationFrame(animate);
       const p = propsRef.current;
+      if (p.fpsMax && lastT && t - lastT < 1000 / p.fpsMax - 4) return;
 
       const dt = lastT === 0 ? 0 : Math.min(t - lastT, 100);
       lastT = t;

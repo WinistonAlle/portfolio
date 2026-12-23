@@ -66,6 +66,7 @@ const fragment = /* glsl */ `
 
   uniform float uTime;
   uniform float uAlphaParticles;
+  uniform float uAltura;
   varying vec4 vRandom;
   varying vec3 vColor;
 
@@ -82,6 +83,10 @@ const fragment = /* glsl */ `
       float circle = smoothstep(0.5, 0.4, d) * 0.8;
       gl_FragColor = vec4(vColor + 0.2 * sin(uv.yxx + uTime + vRandom.y * 6.28), circle);
     }
+    /* O campo se apaga em direção ao pé da tela. Era um mask-image no CSS, que
+       obrigava o navegador a recompor uma camada do tamanho da tela a cada
+       quadro; aqui sai de graça. */
+    gl_FragColor.a *= mix(0.25, 1.0, clamp(gl_FragCoord.y / uAltura / 0.45, 0.0, 1.0));
   }
 `;
 
@@ -113,10 +118,15 @@ const Particles = ({
   scrollRoll = 0,
   /** Pausado: o contexto e os shaders continuam vivos, mas nada é desenhado. */
   paused = false,
+  /** Teto de quadros por segundo. 0 acompanha a tela. */
+  fpsMax = 0,
+  /** Desenha um quadro e para: o campo fica como imagem. */
+  parado = false,
   className = '',
 }) => {
   const containerRef = useRef(null);
   const pausedRef = useRef(paused);
+  const fpsRef = useRef(fpsMax);
   const resumeRef = useRef(() => {});
   const mouseRef = useRef({ x: 0, y: 0 });
   const scrollRef = useRef(0);
@@ -144,7 +154,6 @@ const Particles = ({
       renderer.setSize(width, height);
       camera.perspective({ aspect: gl.canvas.width / gl.canvas.height });
     };
-    window.addEventListener('resize', resize, false);
     resize();
 
     // The field is a fixed, pointer-events:none layer, so the pointer never
@@ -209,6 +218,7 @@ const Particles = ({
       fragment,
       uniforms: {
         uTime: { value: 0 },
+        uAltura: { value: gl.canvas.height },
         uSpread: { value: particleSpread },
         uBaseSize: { value: particleBaseSize * dpr },
         uSizeRandomness: { value: sizeRandomness },
@@ -220,20 +230,28 @@ const Particles = ({
 
     const particles = new Mesh(gl, { mode: gl.POINTS, geometry, program });
 
+    const aoRedimensionar = () => {
+      resize();
+      program.uniforms.uAltura.value = gl.canvas.height;
+      if (!animationFrameId) renderer.render({ scene: particles, camera });
+    };
+    let animationFrameId = 0;
+    window.addEventListener('resize', aoRedimensionar, false);
+
     // Someone who asked for less motion still gets the field, just still.
     const stillQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (stillQuery.matches) {
+    if (stillQuery.matches || parado) {
       renderer.render({ scene: particles, camera });
       return () => {
-        window.removeEventListener('resize', resize);
+        window.removeEventListener('resize', aoRedimensionar);
         if (moveParticlesOnHover)
           window.removeEventListener('mousemove', handleMouseMove);
         if (scrollDriven) window.removeEventListener('scroll', handleScroll);
         if (container.contains(gl.canvas)) container.removeChild(gl.canvas);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
       };
     }
 
-    let animationFrameId;
     let lastTime = performance.now();
     let elapsed = 0;
     // Eased so a flick of the wheel glides instead of snapping.
@@ -249,6 +267,7 @@ const Particles = ({
       }
       animationFrameId = requestAnimationFrame(update);
       const delta = t - lastTime;
+      if (fpsRef.current && delta < 1000 / fpsRef.current - 4) return;
       lastTime = t;
       elapsed += delta * speed;
 
@@ -295,12 +314,13 @@ const Particles = ({
 
     return () => {
       resumeRef.current = () => {};
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', aoRedimensionar);
       if (moveParticlesOnHover)
         window.removeEventListener('mousemove', handleMouseMove);
       if (scrollDriven) window.removeEventListener('scroll', handleScroll);
       cancelAnimationFrame(animationFrameId);
       if (container.contains(gl.canvas)) container.removeChild(gl.canvas);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [
     particleCount,
@@ -318,7 +338,12 @@ const Particles = ({
     scrollParallax,
     scrollParallaxCap,
     scrollRoll,
+    parado,
   ]);
+
+  useEffect(() => {
+    fpsRef.current = fpsMax;
+  }, [fpsMax]);
 
   useEffect(() => {
     pausedRef.current = paused;

@@ -21,6 +21,8 @@ export interface ParticlesProps {
   scrollRoll?: number;
   /** Pausado: contexto e shaders vivos, nada desenhado. */
   paused?: boolean;
+  fpsMax?: number;
+  parado?: boolean;
   className?: string;
 }
 

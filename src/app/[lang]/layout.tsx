@@ -114,6 +114,10 @@ export async function generateMetadata(): Promise<Metadata> {
    (sessionStorage), e o tema do aparelho não decide nada. */
 const TEMA_INICIAL = `try{document.documentElement.dataset.tema=sessionStorage.getItem('tema')==='claro'?'claro':'escuro'}catch(e){}`;
 
+/* Quanto efeito rodar (lib/nivel.ts): o que a visita já descobriu, ou o que
+   veio forçado no endereço. Sem nada, fica em branco e vale 'alto'. */
+const NIVEL_INICIAL = `try{var n=new URLSearchParams(location.search).get('nivel')||sessionStorage.getItem('nivel');if(/^(alto|medio|leve)$/.test(n))document.documentElement.dataset.nivel=n}catch(e){}`;
+
 /* Microsoft Clarity (mapa de calor e gravação de sessão). Entra com
    lazyOnload, no tempo ocioso do navegador: a visita fria já disputa CPU com
    o shader da abertura, e analytics não pode custar quadro.
@@ -138,7 +142,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: TEMA_INICIAL }} />
+        <script dangerouslySetInnerHTML={{ __html: TEMA_INICIAL + ';' + NIVEL_INICIAL }} />
       </head>
       <body className="min-h-full flex flex-col">
         <ParticlesBackground />
