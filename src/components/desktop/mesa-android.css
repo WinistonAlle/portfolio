@@ -1,0 +1,142 @@
+/* Tela inicial do Android (MesaAndroid.tsx). O display:none de fora do
+   celular está em mesa-windows.css, junto do da mesa do Windows. */
+@media (max-width: 640px) {
+  :root[data-so='windows'] .mesa-ios {
+    display: none;
+  }
+
+  :root[data-so='windows'] .mesa-android {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 10px);
+    font-family: 'Google Sans', 'Google Sans Text', Roboto, system-ui, sans-serif;
+  }
+
+  .mesa .mesa__papel--android {
+    background: #070f26 url('/mesa/papel-android.webp') center bottom / cover no-repeat;
+  }
+
+  .and-relance {
+    margin: 0;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.84);
+  }
+
+  .and-relance::first-letter {
+    text-transform: uppercase;
+  }
+
+  .and-titulo {
+    margin: 8px 0 0;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: clamp(1.6rem, 8vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .and-widgets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .mesa-android .widget {
+    width: 100%;
+    height: clamp(126px, 21svh, 176px);
+    border-radius: 28px;
+    box-shadow: none;
+  }
+
+  /* Tom claro da cor do papel, como o Material tira do papel de parede. */
+  .mesa-android .widget--producao {
+    background: #b9d2ff;
+    color: #0a1c47;
+  }
+
+  .mesa-android .widget--producao :is(.widget__rotulo, .widget__sub) {
+    color: #1f3a78;
+  }
+
+  .mesa-android .widget__ponto {
+    background: #1b62e0;
+    box-shadow: none;
+  }
+
+  .and-grade,
+  .and-dock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    row-gap: 14px;
+  }
+
+  .and-grade {
+    margin-top: 24px;
+  }
+
+  /* Ícone redondo: o desenho é o mesmo do iPhone (80,5 de 100), recortado em
+     círculo. */
+  .mesa-android .ios-app__icone {
+    clip-path: circle(40%);
+  }
+
+  .and-pe {
+    margin-top: auto;
+    padding-top: 18px;
+  }
+
+  .and-barra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 50px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #14224a;
+    font: inherit;
+    font-size: 15px;
+    color: #dbe7ff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .and-barra:active {
+    background: #1d2f63;
+  }
+
+  .and-gesto {
+    display: block;
+    width: 112px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  @media (max-height: 700px) {
+    :root[data-so='windows'] .mesa-android {
+      padding-top: calc(env(safe-area-inset-top) + 12px);
+    }
+
+    .and-widgets {
+      margin-top: 12px;
+    }
+
+    .and-grade {
+      margin-top: 14px;
+      row-gap: 8px;
+    }
+
+    .and-barra {
+      height: 44px;
+      margin-top: 10px;
+    }
+  }
+}

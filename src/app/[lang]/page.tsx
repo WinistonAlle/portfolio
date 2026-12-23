@@ -24,7 +24,7 @@ export default async function Home(props: PageProps<'/[lang]'>) {
 
   const dados = {
     total: PROJECTS.length,
-    nomes: PROJECTS.map((p) => p.name),
+    projetos: PROJECTS.map((p) => ({ slug: p.slug, nome: p.name })),
   };
 
   return (

@@ -2443,3 +2443,51 @@ a.cert-piece:focus-visible .cert-frame {
 :root[data-nivel='leve'] :is(.timeline *, .timeline *::before, .timeline *::after, .widget__ponto) {
   animation: none !important;
 }
+
+/* Moldura do monitor sem 3D (MacbookPortal, Windows). Divide a célula da grade
+   com a tela e repete a conta dela, então as duas crescem juntas. */
+.portal__screen,
+.portal__monitor {
+  grid-area: 1 / 1;
+}
+
+.portal__monitor {
+  --b: calc(var(--vw, 100vw) * var(--s) * 0.0085);
+  width: calc(var(--vw, 100vw) * var(--s) + var(--b) * 2);
+  height: calc(100svh * var(--s) + var(--b) * 3.2);
+  translate: 0 calc(var(--b) * 0.6);
+  border-radius: calc(var(--b) * 0.9);
+  background: #0a0c12;
+  box-shadow: 0 0 0 1px #4b5364, 0 calc(var(--b) * 3) calc(var(--b) * 8) rgba(0, 0, 0, 0.55);
+  opacity: calc((0.96 - var(--p)) / 0.06);
+}
+
+.portal__monitor::before,
+.portal__monitor::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.portal__monitor::before {
+  top: 100%;
+  width: 11%;
+  height: calc(var(--b) * 7);
+  background: linear-gradient(#5a6270, #a3a9b4);
+}
+
+.portal__monitor::after {
+  top: calc(100% + var(--b) * 7);
+  width: 31%;
+  height: calc(var(--b) * 1.1);
+  border-radius: calc(var(--b) * 0.6);
+  background: linear-gradient(#d3d7de, #868d99);
+}
+
+/* Nível leve: o zoom da abertura amplia a mesa já desenhada em vez de
+   redesenhá-la a cada passo da rolagem. Ao entrar a regra sai e ela volta
+   nítida. */
+:root[data-nivel='leve'] .portal:not(.portal--entered) .portal__content {
+  will-change: transform;
+}

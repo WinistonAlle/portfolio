@@ -364,3 +364,24 @@ export function AppArquivos() {
     </Squircle>
   );
 }
+
+/* Os dois ícones que trocam o celular da tela inicial. */
+export function AppAndroid() {
+  return (
+    <Squircle id="android" de="#eafff2" para="#bdf0d1">
+      <path d="M26 62a24 24 0 0 1 48 0Z" fill="#1fa463" />
+      <path d="m35 34 6 9M65 34l-6 9" stroke="#1fa463" strokeWidth="3.4" strokeLinecap="round" />
+      <circle cx="40.5" cy="53" r="2.6" fill="#eafff2" />
+      <circle cx="59.5" cy="53" r="2.6" fill="#eafff2" />
+    </Squircle>
+  );
+}
+
+export function AppIphone() {
+  return (
+    <Squircle id="iphone" de="#4a4e58" para="#17191f">
+      <rect x="37" y="25" width="26" height="50" rx="6.5" fill="none" stroke="#fff" strokeWidth="3" />
+      <rect x="45" y="30" width="10" height="3" rx="1.5" fill="#fff" />
+    </Squircle>
+  );
+}

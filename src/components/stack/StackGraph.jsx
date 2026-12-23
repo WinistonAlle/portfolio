@@ -626,7 +626,7 @@ export default function StackGraph({
     /* fora da tela o loop não desenha: a página tem outras cenas pesadas */
     const io = new IntersectionObserver(
       (entries) => {
-        visible = entries[0].isIntersecting;
+        visible = entries.at(-1).isIntersecting;
       },
       { threshold: 0.2 },
     );

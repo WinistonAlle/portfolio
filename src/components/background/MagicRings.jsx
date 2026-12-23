@@ -313,8 +313,8 @@ export default function MagicRings({
     };
 
     const io = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
+      (avisos) => {
+        isVisible = avisos.at(-1).isIntersecting;
         isVisible ? tryStart() : tryStop();
       },
       { threshold: 0 }

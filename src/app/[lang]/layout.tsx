@@ -14,6 +14,7 @@ import Header from '@/components/Header';
 import AvisoCookies from '@/components/ui/AvisoCookies';
 import { PixelTransitionProvider } from '@/components/transition/PixelTransition';
 import SmoothScroll from '@/components/scroll/SmoothScroll';
+import { SISTEMA_INICIAL } from '@/lib/sistema-inicial';
 import { SITE_URL } from '@/config/site';
 import { getDictionary } from '@/i18n';
 import { HTML_LANG, LOCALES, isLocale } from '@/i18n/config';
@@ -142,7 +143,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: TEMA_INICIAL + ';' + NIVEL_INICIAL }} />
+        <script dangerouslySetInnerHTML={{ __html: `${TEMA_INICIAL};${NIVEL_INICIAL};${SISTEMA_INICIAL}` }} />
       </head>
       <body className="min-h-full flex flex-col">
         <ParticlesBackground />

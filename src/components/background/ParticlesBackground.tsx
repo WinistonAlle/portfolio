@@ -80,7 +80,7 @@ export default function ParticlesBackground() {
       setCoberto(false);
       return;
     }
-    const io = new IntersectionObserver(([e]) => setCoberto(e.intersectionRatio > 0.97), {
+    const io = new IntersectionObserver((avisos) => setCoberto(avisos.at(-1)!.intersectionRatio > 0.97), {
       threshold: [0.9, 0.97, 1],
     });
     io.observe(mesa);

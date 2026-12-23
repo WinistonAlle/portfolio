@@ -28,6 +28,7 @@ import { MacbookPro } from './MacbookPro';
 import { alturaVh } from './altura-estavel';
 import { canRun3D } from './can-run-3d';
 import { useNivel } from '@/lib/nivel';
+import { sistemaAtual } from '@/lib/sistema';
 import Salvaguarda3D from '@/components/3d/Salvaguarda3D';
 import AneisDaAbertura from '@/components/background/AneisDaAbertura';
 import { definirAbertura, marcarCenaPronta } from '@/components/background/abertura';
@@ -48,6 +49,11 @@ const MacbookIntro3D = dynamic(() => import('./MacbookIntro3D'), {
 /* No celular a abertura é outra: um iPhone girando, e o zoom entra na tela
    dele. Mesmo motivo do ssr:false de cima. */
 const PhoneIntro3D = dynamic(() => import('@/components/iphone/PhoneIntro3D'), {
+  ssr: false,
+});
+
+/* No Windows, um monitor na proporção da janela de quem olha. */
+const MonitorIntro3D = dynamic(() => import('@/components/monitor/MonitorIntro3D'), {
   ssr: false,
 });
 
@@ -127,6 +133,10 @@ export default function MacbookPortal({
   const [skipPortal, setSkipPortal] = useState(false);
   /* Celular: a abertura é o iPhone, não o notebook. */
   const [celular, setCelular] = useState(false);
+  /* Lado da mesa (lib/sistema.ts), lido uma vez ao montar: trocar no botão
+     depois de entrar não pode refazer a abertura. */
+  const [windows, setWindows] = useState(false);
+  const monitor = windows && !celular;
   /* Aspecto da viewport (largura / 100svh): no celular a tela 3D tem a
      proporção da própria tela de quem olha. */
   const [aspectoTela, setAspectoTela] = useState(0.46);
@@ -150,6 +160,7 @@ export default function MacbookPortal({
     const telaPequena = window.matchMedia(CELULAR).matches;
     const pode3D = !reduced && canRun3D();
     setCelular(telaPequena);
+    setWindows(sistemaAtual() === 'windows');
     setSkipPortal(telaPequena && !pode3D);
     setUse3D(pode3D);
     if (telaPequena) {
@@ -170,6 +181,16 @@ export default function MacbookPortal({
   useEffect(() => {
     if (nivel === 'leve' && window.scrollY < 8) setFailed3D(true);
   }, [nivel]);
+
+  /* Monitor: a tela acompanha a janela, inclusive se ela for redimensionada no
+     meio da abertura. */
+  useEffect(() => {
+    if (!monitor || entered) return;
+    const medir = () => setAspectoTela(document.documentElement.clientWidth / window.innerHeight);
+    medir();
+    window.addEventListener('resize', medir);
+    return () => window.removeEventListener('resize', medir);
+  }, [monitor, entered]);
 
   const on3D = use3D === true && !failed3D;
   const introVh = celular ? PHONE_INTRO_VH : INTRO_VH;
@@ -340,8 +361,8 @@ export default function MacbookPortal({
              canto escuro em navegador nenhum. */
           '--inv-s0': 1 / escala0,
           '--screen-ratio': SCREEN_W_RATIO,
-          '--screen-aspect': celular ? aspectoTela : SCREEN_ASPECT,
-          '--screen-round': celular ? PHONE_SCREEN_ROUND : 0.012,
+          '--screen-aspect': celular || monitor ? aspectoTela : SCREEN_ASPECT,
+          '--screen-round': celular ? PHONE_SCREEN_ROUND : monitor ? 0 : 0.012,
           '--svg-aspect': SVG_ASPECT,
           '--screen-offset': SCREEN_Y_OFFSET,
           /* Não é cross-fade: o canvas continua atrás. É a tela do laptop
@@ -372,7 +393,7 @@ export default function MacbookPortal({
 
           Com o 3D, ela sai assim que o primeiro quadro pinta: quem faz papel
           de moldura passa a ser o laptop da cena. */}
-      {!skipPortal && (use3D === false || failed3D) ? (
+      {!skipPortal && !monitor && (use3D === false || failed3D) ? (
         <MacbookPro className="portal__frame text-transparent" />
       ) : null}
 
@@ -399,8 +420,16 @@ export default function MacbookPortal({
         <Salvaguarda3D alternativa={null} ativo>
           {celular ? (
             <PhoneIntro3D
+              android={windows}
               startScale={escala0}
               introVh={introVh}
+              onHandoff={setBoot}
+              onReady={() => { setReady3D(true); marcarCenaPronta(); }}
+            />
+          ) : monitor ? (
+            <MonitorIntro3D
+              startScale={startScale}
+              introVh={INTRO_VH}
               onHandoff={setBoot}
               onReady={() => { setReady3D(true); marcarCenaPronta(); }}
             />
@@ -436,6 +465,10 @@ export default function MacbookPortal({
       )}
 
       <div className="portal__viewport">
+        {/* Sem 3D no Windows: o mesmo monitor em CSS, em volta da tela. */}
+        {!skipPortal && monitor && !entered && (use3D === false || failed3D) && (
+          <div className="portal__monitor" aria-hidden="true" />
+        )}
         <div className="portal__screen">
           <div className="portal__content">
             {/* Antes de entrar, o header mora aqui dentro, como se fosse o

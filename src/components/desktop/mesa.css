@@ -1076,3 +1076,12 @@ body.mesa-passou:has(.mesa) .site-header:not(.site-header--hidden) {
   text-align: center;
   color: rgba(255, 255, 255, 0.9);
 }
+
+/* Botões que trocam a mesa de sistema (lib/sistema.ts). */
+.mesa-menu__troca,
+.ios-app {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}

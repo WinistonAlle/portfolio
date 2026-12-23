@@ -1,0 +1,723 @@
+/* Mesa do Windows 11 (MesaWindows.tsx). Nada de backdrop-filter: o acrílico é
+   cor quase cheia, porque quem vê esta mesa é justamente quem mais costuma ter
+   placa integrada. */
+
+.mesa-win,
+.mesa-android {
+  display: none;
+}
+
+@media (min-width: 641px) {
+  :root[data-so='windows'] .mesa-mac {
+    display: none;
+  }
+
+  :root[data-so='windows'] .mesa-win {
+    display: block;
+  }
+}
+
+.mesa-win {
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+  --acrilico: rgba(24, 31, 50, 0.94);
+  --fio: rgba(255, 255, 255, 0.1);
+  --passe: rgba(255, 255, 255, 0.09);
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+}
+
+.mesa .mesa__papel--win {
+  /* O escurecido segura a leitura do título quando ele passa por cima das
+     pétalas (o texto em inglês é mais largo). */
+  background:
+    linear-gradient(90deg, rgb(3 7 20 / 0.86) 0 24%, rgb(3 7 20 / 0.62) 44%, transparent 62%),
+    #050a18 url('/mesa/papel-windows.webp') right bottom / cover no-repeat;
+}
+
+/* ---------- Arquivos: coluna que enche de cima para baixo e vira ---------- */
+
+.win-arquivos {
+  position: absolute;
+  top: 14px;
+  left: 10px;
+  bottom: 62px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 100px);
+  align-content: start;
+  gap: 6px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.win-arquivo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 98px;
+  height: 100px;
+  padding: 8px 4px 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #fff;
+  outline: none;
+}
+
+a.win-arquivo:hover {
+  background: rgba(150, 195, 255, 0.14);
+  border-color: rgba(170, 205, 255, 0.18);
+}
+
+.win-arquivo--sel,
+a.win-arquivo:focus-visible {
+  background: rgba(120, 178, 255, 0.26);
+  border-color: rgba(170, 205, 255, 0.42);
+}
+
+.win-arquivo__icone {
+  display: grid;
+  place-items: center;
+  height: 54px;
+}
+
+.win-arquivo__icone svg {
+  max-width: 58px;
+  max-height: 54px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.win-arquivo__nome {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px #000, 0 0 4px rgba(0, 0, 0, 0.6);
+}
+
+.mesa-win--pronta .win-arquivos li {
+  animation: win-icone 0.26s var(--curva) both;
+  animation-delay: calc(0.15s + var(--i) * 45ms);
+}
+
+@keyframes win-icone {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* ---------- Título e widgets ---------- */
+
+.mesa-win .win-titulo {
+  left: 138px;
+  bottom: calc(48px + 8svh);
+  max-width: min(52vw, 820px);
+}
+
+.win-rolar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 6px 8px 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+}
+
+.win-rolar:hover {
+  color: #fff;
+}
+
+.win-rolar:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.win-rolar .hero-rolar {
+  background: linear-gradient(to bottom, transparent, #fff);
+}
+
+.win-widgets {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 12px;
+}
+
+.mesa-win .widget {
+  width: 184px;
+  height: 184px;
+  border-radius: 8px;
+  background: var(--acrilico);
+  box-shadow: inset 0 0 0 1px var(--fio), 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Barra de tarefas ---------- */
+
+.tarefas {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 30;
+  height: 48px;
+  background: var(--acrilico);
+  border-top: 1px solid var(--fio);
+}
+
+.tarefas__centro {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 47px;
+  transform: translateX(-50%);
+}
+
+.tarefas__app,
+.tarefas__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.09s;
+}
+
+.tarefas__app {
+  width: 42px;
+}
+
+.tarefas__app:hover,
+.tarefas__app--ativo,
+a.tarefas__item:hover,
+button.tarefas__item:hover {
+  background: var(--passe);
+}
+
+.mesa-win :is(.tarefas__app, .tarefas__item, .tarefas__busca, .iniciar a, .iniciar button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.tarefas__icone {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  transition: transform 0.14s var(--curva);
+}
+
+/* O ícone afunda no clique, que é o gesto da barra do Windows 11. */
+.tarefas__app:active .tarefas__icone {
+  transform: scale(0.8);
+}
+
+/* Os ícones de marca trazem a margem da grade do macOS; aqui ela sai. */
+.mesa-win .icone-marca {
+  display: block;
+  width: 124%;
+  height: 124%;
+  margin: -12%;
+}
+
+.app-foto-win {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  background: #2e5fd1;
+}
+
+/* O risquinho de app aberto cresce ao passar o mouse. */
+a.tarefas__app::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  width: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: #76b9ff;
+  transform: scaleX(0);
+  transition: transform 0.16s var(--curva);
+}
+
+a.tarefas__app:hover::after {
+  transform: scaleX(2.4);
+}
+
+.tarefas__busca {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 188px;
+  height: 34px;
+  margin: 0 4px;
+  padding: 0 13px;
+  border: 1px solid var(--fio);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font: inherit;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.76);
+  cursor: text;
+}
+
+.tarefas__busca:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.tarefas__dica {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #29314a;
+  box-shadow: 0 0 0 1px var(--fio), 0 6px 16px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:is(.tarefas__app, .tarefas__item):is(:hover, :focus-visible) .tarefas__dica {
+  opacity: 1;
+}
+
+.tarefas__bandeja {
+  position: absolute;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  height: 47px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.tarefas__item {
+  padding: 0 9px;
+  cursor: default;
+}
+
+a.tarefas__item,
+button.tarefas__item {
+  cursor: pointer;
+}
+
+.tarefas__idioma {
+  align-content: center;
+  text-align: center;
+}
+
+.tarefas__estado {
+  display: flex;
+  gap: 8px;
+}
+
+.tarefas__hora {
+  display: flex;
+  flex-direction: column;
+  min-width: 62px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1180px) {
+  .tarefas__centro {
+    left: 8px;
+    transform: none;
+  }
+
+  .tarefas__busca {
+    width: 40px;
+    padding: 0 12px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .tarefas__busca svg {
+    flex: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .tarefas__estado,
+  .win-widgets .widget--producao {
+    display: none;
+  }
+}
+
+/* Tela baixa: a segunda coluna de ícones passaria por baixo do título. */
+@media (max-height: 605px) {
+  .mesa-win .win-titulo {
+    left: 232px;
+  }
+}
+
+/* ---------- Iniciar ---------- */
+
+.iniciar {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  width: min(600px, calc(100% - 24px));
+  max-height: calc(100% - 76px);
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1a2137;
+  box-shadow: 0 0 0 1px var(--fio), 0 24px 60px rgba(0, 0, 0, 0.5);
+  font-size: 13px;
+  translate: -50% 0;
+  animation: iniciar-entra 0.24s var(--curva);
+}
+
+@keyframes iniciar-entra {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+
+.iniciar__busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 28px 18px;
+  padding: 0 13px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 0 0 1px var(--fio);
+}
+
+.iniciar__busca:focus-within {
+  box-shadow: inset 0 0 0 1.5px #76b9ff;
+}
+
+.iniciar__busca input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  color: #fff;
+}
+
+.iniciar__busca input::placeholder {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.iniciar__secao {
+  margin: 0;
+  font-family: inherit;
+  letter-spacing: 0;
+  padding: 6px 32px 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.iniciar ul {
+  margin: 0;
+  padding: 0 22px 14px;
+  list-style: none;
+}
+
+.iniciar__fixados {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.iniciar__fixados a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.iniciar__icone {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+}
+
+.iniciar a:hover {
+  background: var(--passe);
+}
+
+.iniciar__recentes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.iniciar__achados {
+  min-height: 268px;
+}
+
+.iniciar__linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 11px;
+  border-radius: 4px;
+}
+
+.iniciar__achados li:first-child .iniciar__linha {
+  background: var(--passe);
+}
+
+.iniciar__mini {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+.iniciar__mini svg {
+  max-width: 28px;
+  max-height: 28px;
+}
+
+.iniciar__vazio {
+  padding: 40px 11px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.iniciar__pe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 12px 28px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid var(--fio);
+}
+
+.iniciar__usuario {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.iniciar__usuario img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  background: #2e5fd1;
+}
+
+.iniciar__energia {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.iniciar__energia:hover {
+  background: var(--passe);
+}
+
+/* ---------- Notificação, acima do relógio ---------- */
+
+.win-aviso {
+  position: absolute;
+  right: 12px;
+  bottom: 60px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 364px;
+  padding: 12px 16px 16px;
+  border-radius: 8px;
+  background: #1e2640;
+  box-shadow: 0 0 0 1px var(--fio), 0 12px 32px rgba(0, 0, 0, 0.42);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  animation: win-aviso 0.32s var(--curva) both;
+}
+
+.win-aviso--saindo {
+  animation: win-aviso-sai 0.2s cubic-bezier(0.3, 0, 1, 1) both;
+}
+
+.win-aviso strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.win-aviso__app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.win-aviso button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -6px -8px -6px auto;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.win-aviso button:hover {
+  background: var(--passe);
+}
+
+.win-aviso button path {
+  stroke: currentColor;
+}
+
+@keyframes win-aviso {
+  from {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+}
+
+@keyframes win-aviso-sai {
+  to {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+}
+
+/* ---------- Janela ---------- */
+
+.janela-win {
+  height: 100%;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  color: #fff;
+  background: var(--background);
+}
+
+.janela-win__barra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding-left: 14px;
+  background: #1b2238;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 1, 1), transform 0.3s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.janela-win__barra > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.janela-win__barra > span:first-child svg {
+  width: 18px;
+  height: 18px;
+}
+
+.janela-win__botoes {
+  display: flex;
+  height: 100%;
+  margin-left: auto;
+}
+
+.janela-win__botoes svg {
+  width: 46px;
+  height: 100%;
+  padding: 15px 18px;
+  fill: none;
+  stroke: currentColor;
+}
+
+.janela-win__endereco {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 46px;
+  padding: 0 16px;
+  background: #202842;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.janela-win__endereco span {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.janela-win__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 20px 8px;
+  padding: 22px;
+}
+
+.janela-win__grade > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.janela-win__grade,
+.janela-win__endereco {
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.abertura--cheia .janela-win__barra {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.abertura--cheia :is(.janela-win__grade, .janela-win__endereco) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesa-win--pronta .win-arquivos li,
+  .iniciar,
+  .win-aviso {
+    animation: none;
+  }
+}

@@ -26,7 +26,9 @@ import { SOCIALS } from '@/data/socials';
 import { CURRICULO_PDF } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import {
+  AppAndroid,
   AppArquivos,
+  AppIphone,
   AppCurriculo,
   AppFinder,
   AppFoto,
@@ -43,6 +45,11 @@ import {
   Pasta,
   Wifi,
 } from './icones';
+import { BotoesDaJanela, LogoWindowsLinha, PastaWin } from './icones-windows';
+import MesaAndroid from './MesaAndroid';
+import MesaWindows, { type Atalho } from './MesaWindows';
+import { useAgora } from './relogio';
+import { trocarSistema, useSistema } from '@/lib/sistema';
 import './mesa.css';
 
 const FOTO = '/winiston-hero.webp';
@@ -66,11 +73,23 @@ export type TextoMesa = {
   lixo: string;
   idioma: string;
   dica: string;
+  lixeira: string;
+  pesquisar: string;
+  iniciar: string;
+  barra: string;
+  fixados: string;
+  recentes: string;
+  semResultado: string;
+  reiniciar: string;
+  verWindows: string;
+  verApple: string;
+  verAndroid: string;
+  verIphone: string;
 };
 
 export type DadosMesa = {
   total: number;
-  nomes: string[];
+  projetos: { slug: string; nome: string }[];
 };
 
 type Abertura = {
@@ -82,6 +101,8 @@ type Abertura = {
   origem: DOMRect;
   /* Ícone que o app do iPhone leva junto enquanto cresce. */
   icone?: ReactNode;
+  /* Android: o ícone é um círculo, e a tela cresce a partir dele. */
+  redondo?: boolean;
 };
 
 const social = (id: string) => SOCIALS.find((s) => s.id === id)!;
@@ -101,17 +122,7 @@ function Cursor() {
    de montar: a hora do servidor não é a de quem está vendo, e renderizar ela
    no HTML daria erro de hidratação. */
 function Relogio({ locale }: { locale: Locale }) {
-  const [agora, setAgora] = useState<Date | null>(null);
-
-  useEffect(() => {
-    const tique = () => setAgora(new Date());
-    const primeiro = window.setTimeout(tique, 0);
-    const timer = window.setInterval(tique, 15_000);
-    return () => {
-      window.clearTimeout(primeiro);
-      window.clearInterval(timer);
-    };
-  }, []);
+  const agora = useAgora();
 
   if (!agora) return <span className="mesa-menu__hora" />;
 
@@ -182,6 +193,42 @@ function JanelaFinder({ titulo, nomes, lateral }: { titulo: string; nomes: strin
   );
 }
 
+/* A mesma janela no Windows: título à esquerda, botões à direita e, nos
+   projetos, o Explorador com a barra de endereço. */
+function JanelaWin({ titulo, icone, nomes }: { titulo: string; icone?: ReactNode; nomes?: string[] }) {
+  return (
+    <div className="janela-win">
+      <div className="janela-win__barra">
+        <span>{icone}</span>
+        {titulo}
+        <BotoesDaJanela />
+      </div>
+      {nomes ? (
+        <>
+          <div className="janela-win__endereco">
+            ‹ ›<span>Winiston › {titulo}</span>
+          </div>
+          <div className="janela-win__grade">
+            {nomes.map((n) => (
+              <span key={n}>
+                <PastaWin />
+                {n}
+              </span>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="abertura__doc">
+          <span>{titulo}</span>
+          <i />
+          <i />
+          <i />
+        </div>
+      )}
+    </div>
+  );
+}
+
 function CamadaDeAbertura({
   abertura,
   onFim,
@@ -212,7 +259,7 @@ function CamadaDeAbertura({
         /* iOS: do ícone direto pra tela inteira, num movimento só. */
         await el.animate(
           [
-            { ...de, borderRadius: `${origem.width * 0.225}px` },
+            { ...de, borderRadius: `${origem.width * (abertura.redondo ? 0.5 : 0.225)}px` },
             { ...tela, borderRadius: '0px' },
           ],
           { duration: 460, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' },
@@ -450,7 +497,9 @@ export default function Mesa({
     const secao = secaoRef.current;
     if (!secao) return;
     const io = new IntersectionObserver(
-      ([e]) => document.body.classList.toggle('mesa-passou', !e.isIntersecting),
+      /* O último aviso, não o primeiro: em máquina lenta a saída e a volta
+         chegam juntas, e ler a mais antiga prendia o header sobre a mesa. */
+      (avisos) => document.body.classList.toggle('mesa-passou', !avisos.at(-1)!.isIntersecting),
       { rootMargin: '-73px 0px 0px 0px' },
     );
     io.observe(secao);
@@ -470,6 +519,12 @@ export default function Mesa({
     };
   }, [pronta]);
   const [selecionado, setSelecionado] = useState<string | null>(null);
+
+  /* As quatro mesas vão no HTML e o CSS mostra uma. Depois de hidratar, sai do
+     DOM o lado que esta pessoa não usa. */
+  const so = useSistema();
+  const windows = so === 'windows';
+  const nomes = dados.projetos.map((p) => p.nome);
 
   const outro: Locale = locale === 'pt' ? 'en' : 'pt';
   const rotas = {
@@ -502,11 +557,18 @@ export default function Mesa({
       modo: alvo.modo,
       origem: alvoEl.getBoundingClientRect(),
       icone: alvo.icone,
+      redondo: windows,
       conteudo:
-        alvo.href === rotas.projetos ? (
+        windows ? (
+          <JanelaWin
+            titulo={alvo.titulo}
+            icone={alvo.icone}
+            nomes={alvo.href === rotas.projetos ? nomes : undefined}
+          />
+        ) : alvo.href === rotas.projetos ? (
           <JanelaFinder
             titulo={nav.projects}
-            nomes={dados.nomes}
+            nomes={nomes}
             lateral={[nav.projects, nav.about, nav.contact, 'Downloads']}
           />
         ) : undefined,
@@ -620,8 +682,79 @@ export default function Mesa({
     </a>
   );
 
+  const marca = (icone: ReactNode) => <span className="icone-marca">{icone}</span>;
+  const marcasWin: Atalho[] = dock
+    .filter((d) => d.externo)
+    .map((d) => ({ id: d.id, nome: d.rotulo, href: d.href!, externo: true, icone: marca(d.icone) }));
+  const projetosWin: Atalho[] = dados.projetos.map((p) => ({
+    id: p.slug,
+    nome: p.nome,
+    href: `${rotas.projetos}/${p.slug}`,
+    icone: <PastaWin />,
+  }));
+
+  /* Ícone que troca o lado da mesa, na grade dos celulares. */
+  const trocaDeSistema = (rotulo: string, icone: ReactNode) => (
+    <button type="button" className="ios-app" onClick={trocarSistema}>
+      <span className="ios-app__icone">{icone}</span>
+      <span className="ios-app__rotulo">{rotulo}</span>
+    </button>
+  );
+  const linkIdioma = (
+    <TransitionLink href={`/${outro}`} hrefLang={outro} aria-label={switchLabel} className="ios-app">
+      <span className="ios-app__icone">
+        <AppIdioma />
+      </span>
+      <span className="ios-app__rotulo">{t.idioma}</span>
+    </TransitionLink>
+  );
+
   return (
     <section className="mesa" aria-label={t.app} ref={secaoRef}>
+      {!(so === 'apple') && (
+        <>
+          <MesaWindows
+            locale={locale}
+            title={title}
+            t={t}
+            foto={FOTO}
+            fotoWidget={fotoWidget}
+            producao={producao}
+            arquivos={arquivos.map((a) => (a.id === 'projetos' ? { ...a, icone: <PastaWin /> } : a))}
+            marcas={marcasWin}
+            projetos={projetosWin}
+            rotas={rotas}
+            nav={nav}
+            idioma={{ href: `/${outro}`, lang: outro, rotulo: switchLabel }}
+            notif={notif}
+            pronta={pronta}
+            abrir={abrir}
+            descer={descer}
+            fecharNotif={() => setNotif('saindo')}
+            onNotifFim={() => setNotif('fora')}
+            trocarSistema={trocarSistema}
+          />
+          <MesaAndroid
+            locale={locale}
+            title={title}
+            t={t}
+            fotoWidget={fotoWidget}
+            producao={producao}
+            apps={
+              <>
+                {appsIos.map((app) => linkIos(app, true))}
+                {linkIdioma}
+                {trocaDeSistema(t.verIphone, <AppIphone />)}
+              </>
+            }
+            dock={dockIos.map((app) => linkIos(app, true))}
+            descer={descer}
+          />
+        </>
+      )}
+
+      {!windows && (
+        <>
       {/* ---------------- Mac ---------------- */}
       <div className={`mesa-mac${pronta ? ' mesa-mac--pronta' : ''}`}>
         <Papel />
@@ -663,6 +796,15 @@ export default function Mesa({
             >
               <span>{locale.toUpperCase()}</span>
             </TransitionLink>
+            <button
+              type="button"
+              className="mesa-menu__item mesa-menu__troca"
+              aria-label={t.verWindows}
+              title={t.verWindows}
+              onClick={trocarSistema}
+            >
+              <LogoWindowsLinha />
+            </button>
             <span className="mesa-menu__extra" aria-hidden="true">
               <Bateria />
             </span>
@@ -773,17 +915,8 @@ export default function Mesa({
           {fotoWidget}
           {producao}
           {appsIos.map((app) => linkIos(app, true))}
-          <TransitionLink
-            href={`/${outro}`}
-            hrefLang={outro}
-            aria-label={switchLabel}
-            className="ios-app"
-          >
-            <span className="ios-app__icone">
-              <AppIdioma />
-            </span>
-            <span className="ios-app__rotulo">{t.idioma}</span>
-          </TransitionLink>
+          {linkIdioma}
+          {trocaDeSistema(t.verAndroid, <AppAndroid />)}
         </div>
         <button type="button" className="ios-rolar" onClick={descer}>
           {t.rolar}
@@ -795,6 +928,9 @@ export default function Mesa({
           {dockIos.map((app) => linkIos(app, true))}
         </nav>
       </div>
+
+        </>
+      )}
 
       {abertura && (
         <CamadaDeAbertura abertura={abertura} onFim={() => router.push(abertura.href)} />

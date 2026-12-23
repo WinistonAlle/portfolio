@@ -16,6 +16,7 @@
 
 import * as THREE from 'three';
 import { desenharWA, type Pose } from '@/components/macbook/laptop-scene';
+import type { CenaDeAparelho } from './aparelho';
 
 const DEG = Math.PI / 180;
 
@@ -46,8 +47,10 @@ function roundedRect(w: number, h: number, r: number): THREE.Shape {
   return s;
 }
 
-/** Monta o celular para uma tela de aspecto `alto / largo`. */
-export function buildPhone(aspect: number): PhoneModel {
+/** Monta o celular para uma tela de aspecto `alto / largo`. No Android muda o
+ *  que se reconhece de longe: câmera frontal em furo, visor de câmeras em
+ *  barra de lado a lado e um corpo mais escuro. */
+export function buildPhone(aspect: number, android = false): PhoneModel {
   const root = new THREE.Group();
   root.name = 'phone';
 
@@ -59,12 +62,12 @@ export function buildPhone(aspect: number): PhoneModel {
   /* Titânio natural, no tom do alumínio do notebook: um titânio preto sumia
      no fundo escuro e o giro virava uma silhueta. Polido na moldura. */
   const titanio = new THREE.MeshStandardMaterial({
-    name: 'titanium', color: 0xb0b4bc, metalness: 0.9, roughness: 0.24, envMapIntensity: 1.35,
+    name: 'titanium', color: android ? 0x8b97ad : 0xb0b4bc, metalness: 0.9, roughness: 0.24, envMapIntensity: 1.35,
   });
   /* Vidro traseiro fosco com verniz por cima (clearcoat): o fosco dá a cor, e
      o verniz dá o brilho que corre pela peça enquanto ela gira. */
   const vidroTras = new THREE.MeshPhysicalMaterial({
-    name: 'back-glass', color: 0x8f949e, metalness: 0.25, roughness: 0.5,
+    name: 'back-glass', color: android ? 0x50627f : 0x8f949e, metalness: 0.25, roughness: 0.5,
     clearcoat: 0.7, clearcoatRoughness: 0.22, envMapIntensity: 1.1,
   });
   /* O platô das câmeras é o mesmo vidro, só que polido. */
@@ -159,7 +162,9 @@ export function buildPhone(aspect: number): PhoneModel {
      conteúdo acende por cima, quem desenha o topo do celular é o próprio iOS
      da página. */
   const ilha = new THREE.Mesh(
-    new THREE.ShapeGeometry(roundedRect(SCREEN_W * 0.3, SCREEN_W * 0.09, SCREEN_W * 0.045), 16),
+    android
+      ? new THREE.CircleGeometry(SCREEN_W * 0.032, 28)
+      : new THREE.ShapeGeometry(roundedRect(SCREEN_W * 0.3, SCREEN_W * 0.09, SCREEN_W * 0.045), 16),
     preto,
   );
   ilha.position.set(0, screenH / 2 - SCREEN_W * 0.075, BODY_T / 2 + 0.0006);
@@ -200,59 +205,86 @@ export function buildPhone(aspect: number): PhoneModel {
      Platô de vidro polido no canto de cima, levantado do vidro fosco, com
      três objetivas, flash, sensor de profundidade e microfone. Cada objetiva
      é um anel de aço que sobe do platô, um aro preto por dentro e o vidro. */
-  const platoLado = bodyW * 0.5;
-  const platoAlt = 0.0011;
-  const platoGeo = new THREE.ExtrudeGeometry(roundedRect(platoLado, platoLado, platoLado * 0.27), {
-    depth: platoAlt, bevelEnabled: true, bevelThickness: 0.0005, bevelSize: 0.0005,
-    bevelSegments: 3, curveSegments: 20,
-  });
-  const plato = new THREE.Mesh(platoGeo, vidroPlato);
-  /* Visto de trás, o platô fica no canto de cima à esquerda; no sistema do
-     modelo (tela para +z) isso é x positivo. */
-  const platoX = bodyW / 2 - platoLado / 2 - 0.003;
-  const platoY = bodyH / 2 - platoLado / 2 - 0.003;
-  plato.rotation.y = Math.PI;
-  plato.position.set(platoX, platoY, -BODY_T / 2 - 0.0002);
-  root.add(plato);
-
-  const zPlato = -BODY_T / 2 - 0.0002 - platoAlt - 0.0005;   // face de fora do platô
-  const r = platoLado * 0.215;
   const deCostas = (m: THREE.Mesh, x: number, y: number, z: number) => {
     m.rotation.y = Math.PI;
     m.position.set(x, y, z);
     root.add(m);
     return m;
   };
-  const lentes: [number, number][] = [
-    [platoX + platoLado * 0.215, platoY + platoLado * 0.215],
-    [platoX + platoLado * 0.215, platoY - platoLado * 0.215],
-    [platoX - platoLado * 0.215, platoY],
-  ];
-  for (const [x, y] of lentes) {
-    const anel = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.96, r, 0.002, 40), aco);
-    anel.rotation.x = Math.PI / 2;
-    anel.position.set(x, y, zPlato - 0.001);
-    root.add(anel);
-    /* O aro de aço fica com 20% do raio à vista: mais fino que isso ele some
-       a esta distância e a objetiva volta a parecer um furo preto. */
-    deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.8, 40), preto), x, y, zPlato - 0.00202);
-    deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.7, 40), lente), x, y, zPlato - 0.00206);
-  }
+  if (android) {
+    /* Barra: uma pílula de vidro escuro que atravessa as costas, com três
+       objetivas e o flash alinhados. */
+    const barH = bodyW * 0.25, barW = bodyW * 0.9, barY = bodyH / 2 - bodyW * 0.36, alt = 0.0016;
+    const barra = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(roundedRect(barW, barH, barH / 2), {
+        depth: alt, bevelEnabled: true, bevelThickness: 0.0006, bevelSize: 0.0006,
+        bevelSegments: 3, curveSegments: 20,
+      }),
+      aco,
+    );
+    barra.rotation.y = Math.PI;
+    barra.position.set(0, barY, -BODY_T / 2 - 0.0002);
+    root.add(barra);
+    const z = -BODY_T / 2 - 0.0002 - alt - 0.0006;
+    deCostas(new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(barW * 0.96, barH * 0.84, barH * 0.42), 20), preto), 0, barY, z - 0.00004);
+    for (const x of [0.3, 0.09, -0.12]) {
+      deCostas(new THREE.Mesh(new THREE.RingGeometry(barH * 0.3, barH * 0.34, 40), aco), bodyW * x, barY, z - 0.00008);
+      deCostas(new THREE.Mesh(new THREE.CircleGeometry(barH * 0.28, 40), lente), bodyW * x, barY, z - 0.0001);
+    }
+    deCostas(
+      new THREE.Mesh(new THREE.CircleGeometry(barH * 0.14, 24),
+        new THREE.MeshStandardMaterial({ name: 'flash', color: 0xf3e9c8, roughness: 0.35, emissive: 0x4a3f1c, emissiveIntensity: 0.5 })),
+      -bodyW * 0.31, barY, z - 0.00008,
+    );
+  } else {
+    const platoLado = bodyW * 0.5;
+    const platoAlt = 0.0011;
+    const platoGeo = new THREE.ExtrudeGeometry(roundedRect(platoLado, platoLado, platoLado * 0.27), {
+      depth: platoAlt, bevelEnabled: true, bevelThickness: 0.0005, bevelSize: 0.0005,
+      bevelSegments: 3, curveSegments: 20,
+    });
+    const plato = new THREE.Mesh(platoGeo, vidroPlato);
+    /* Visto de trás, o platô fica no canto de cima à esquerda; no sistema do
+       modelo (tela para +z) isso é x positivo. */
+    const platoX = bodyW / 2 - platoLado / 2 - 0.003;
+    const platoY = bodyH / 2 - platoLado / 2 - 0.003;
+    plato.rotation.y = Math.PI;
+    plato.position.set(platoX, platoY, -BODY_T / 2 - 0.0002);
+    root.add(plato);
 
-  /* Flash (dois tons, com aro), sensor de profundidade e microfone, na
-     coluna livre do platô. */
-  const colX = platoX - platoLado * 0.215;
-  const flashY = platoY + platoLado * 0.3;
-  deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.36, 28), aco), colX, flashY, zPlato - 0.00004);
-  deCostas(
-    new THREE.Mesh(
-      new THREE.CircleGeometry(r * 0.29, 28),
-      new THREE.MeshStandardMaterial({ name: 'flash', color: 0xf3e9c8, roughness: 0.35, emissive: 0x4a3f1c, emissiveIntensity: 0.5 }),
-    ),
-    colX, flashY, zPlato - 0.00008,
-  );
-  deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.32, 28), preto), colX, platoY - platoLado * 0.3, zPlato - 0.00004);
-  deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.07, 12), preto), platoX + platoLado * 0.02, platoY + platoLado * 0.02, zPlato - 0.00004);
+    const zPlato = -BODY_T / 2 - 0.0002 - platoAlt - 0.0005;   // face de fora do platô
+    const r = platoLado * 0.215;
+    const lentes: [number, number][] = [
+      [platoX + platoLado * 0.215, platoY + platoLado * 0.215],
+      [platoX + platoLado * 0.215, platoY - platoLado * 0.215],
+      [platoX - platoLado * 0.215, platoY],
+    ];
+    for (const [x, y] of lentes) {
+      const anel = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.96, r, 0.002, 40), aco);
+      anel.rotation.x = Math.PI / 2;
+      anel.position.set(x, y, zPlato - 0.001);
+      root.add(anel);
+      /* O aro de aço fica com 20% do raio à vista: mais fino que isso ele some
+         a esta distância e a objetiva volta a parecer um furo preto. */
+      deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.8, 40), preto), x, y, zPlato - 0.00202);
+      deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.7, 40), lente), x, y, zPlato - 0.00206);
+    }
+
+    /* Flash (dois tons, com aro), sensor de profundidade e microfone, na
+       coluna livre do platô. */
+    const colX = platoX - platoLado * 0.215;
+    const flashY = platoY + platoLado * 0.3;
+    deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.36, 28), aco), colX, flashY, zPlato - 0.00004);
+    deCostas(
+      new THREE.Mesh(
+        new THREE.CircleGeometry(r * 0.29, 28),
+        new THREE.MeshStandardMaterial({ name: 'flash', color: 0xf3e9c8, roughness: 0.35, emissive: 0x4a3f1c, emissiveIntensity: 0.5 }),
+      ),
+      colX, flashY, zPlato - 0.00008,
+    );
+    deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.32, 28), preto), colX, platoY - platoLado * 0.3, zPlato - 0.00004);
+    deCostas(new THREE.Mesh(new THREE.CircleGeometry(r * 0.07, 12), preto), platoX + platoLado * 0.02, platoY + platoLado * 0.02, zPlato - 0.00004);
+  }
 
   /* ------------------------------------------------------------- moldura */
   /* Botões em pílula: a cápsula é achatada na largura e esticada na
@@ -304,7 +336,7 @@ export function buildPhone(aspect: number): PhoneModel {
 
   /* Câmera frontal dentro da ilha dinâmica: um ponto de vidro com reflexo. */
   const selfie = new THREE.Mesh(new THREE.CircleGeometry(SCREEN_W * 0.028, 24), lente);
-  selfie.position.set(SCREEN_W * 0.085, screenH / 2 - SCREEN_W * 0.075, BODY_T / 2 + 0.00075);
+  selfie.position.set(android ? 0 : SCREEN_W * 0.085, screenH / 2 - SCREEN_W * 0.075, BODY_T / 2 + 0.00075);
   root.add(selfie);
 
   return { root, screen, screenW: SCREEN_W, screenH };
@@ -377,3 +409,11 @@ export function heroPose(final: Pose): Pose {
     up: new THREE.Vector3(0, 1, 0),
   };
 }
+
+export const cenaIphone: CenaDeAparelho = {
+  montar: (aspecto) => buildPhone(aspecto),
+  posar: (m, p) => posePhone(m as PhoneModel, p),
+  solveFinalPose: (m, alvo, vh) => solveFinalPose(m as PhoneModel, alvo, vh),
+  heroPose, lerpFov, cameraT, brilhoTela, BOOT, exposicao: 1.45, tetoDeDefinicao: 1.5,
+};
+export const cenaAndroid: CenaDeAparelho = { ...cenaIphone, montar: (aspecto) => buildPhone(aspecto, true) };
