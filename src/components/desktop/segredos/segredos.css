@@ -354,3 +354,20 @@
     animation: none;
   }
 }
+
+.seg-lixo .seg-lixo__seu small {
+  color: #7fb0ff;
+}
+
+.seg-lixo__tudo {
+  margin: 0 18px 14px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #0a64d9;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}

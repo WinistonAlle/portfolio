@@ -1,6 +1,7 @@
 'use client';
 
-import { Fragment, useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useMemo, useRef, useState, type ReactNode } from 'react';
+import { rolarAte } from '@/components/scroll/SmoothScroll';
 
 /* Filtro + grade de /projetos.
 
@@ -36,12 +37,14 @@ export default function ProjectGrid({
   filterLabel,
   countOne,
   countMany,
+  drawLabel,
 }: {
   abas: Aba[];
   itens: Item[];
   filterLabel: string;
   countOne: string;
   countMany: string;
+  drawLabel: string;
 }) {
   /* O estado começa na primeira aba, que o servidor sempre monta como o
      "todos" do idioma. Guardar a string literal 'Todos' aqui deixaria o filtro
@@ -55,6 +58,49 @@ export default function ProjectGrid({
         : itens.filter((i) => i.grupos.includes(filtro)),
     [filtro, itens, abas],
   );
+
+  const lista = useRef<HTMLUListElement>(null);
+  const [sorteando, setSorteando] = useState(false);
+
+  /* Sorteio: um card aceso pula de projeto em projeto enquanto a página corre
+     até o escolhido, freando como roleta. Não abre sozinho: quem decide é a
+     pessoa, com o foco já no link. */
+  const sortear = () => {
+    const cards = [...(lista.current?.children ?? [])] as HTMLElement[];
+    const antes = cards.findIndex((c) => c.dataset.sorteio === 'caiu');
+    cards.forEach((c) => delete c.dataset.sorteio);
+    if (cards.length < 2 || sorteando) return;
+    let alvo = Math.floor(Math.random() * (cards.length - (antes < 0 ? 0 : 1)));
+    if (antes >= 0 && alvo >= antes) alvo++;
+    const escolhido = cards[alvo];
+    const r = escolhido.getBoundingClientRect();
+    const topo = r.top + scrollY - Math.max(90, (innerHeight - r.height) / 2);
+    const cair = () => {
+      escolhido.dataset.sorteio = 'caiu';
+      escolhido.querySelector('a')?.focus({ preventScroll: true });
+      setSorteando(false);
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo({ top: topo });
+      return cair();
+    }
+    setSorteando(true);
+    rolarAte(topo, 2.1, true);
+    let atual: HTMLElement | null = null;
+    const passo = (n: number) => {
+      if (atual) delete atual.dataset.sorteio;
+      if (!escolhido.isConnected) return setSorteando(false);
+      if (n === 17) return cair();
+      const naTela = cards.filter((c) => {
+        const b = c.getBoundingClientRect();
+        return c !== atual && b.bottom > 80 && b.top < innerHeight - 60;
+      });
+      atual = naTela[Math.floor(Math.random() * naTela.length)] ?? null;
+      if (atual) atual.dataset.sorteio = 'passa';
+      setTimeout(() => passo(n + 1), 70 + n * n * 0.75);
+    };
+    passo(0);
+  };
 
   return (
     <>
@@ -86,6 +132,18 @@ export default function ProjectGrid({
             </button>
           );
         })}
+        <button
+          type="button"
+          onClick={sortear}
+          disabled={sorteando}
+          className="sorteio inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[0.8rem] font-medium text-foreground transition-colors hover:border-accent/70"
+        >
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" strokeWidth="1.3" />
+            <g fill="currentColor"><circle cx="5" cy="5" r="1.1" /><circle cx="11" cy="5" r="1.1" /><circle cx="8" cy="8" r="1.1" /><circle cx="5" cy="11" r="1.1" /><circle cx="11" cy="11" r="1.1" /></g>
+          </svg>
+          {drawLabel}
+        </button>
       </div>
 
       {/* Quem navega por leitor de tela clica no filtro e ouve quantos projetos
@@ -96,7 +154,7 @@ export default function ProjectGrid({
 
       {/* Fragment e não <li> em volta: o ProjectCard já é o próprio <li>, e
           envolver de novo daria lista dentro de item de lista. */}
-      <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8 xl:grid-cols-3 xl:gap-6">
+      <ul ref={lista} className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8 xl:grid-cols-3 xl:gap-6">
         {visiveis.map((i) => (
           <Fragment key={i.slug}>{i.card}</Fragment>
         ))}

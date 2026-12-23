@@ -3,7 +3,7 @@
 /* Os segredos da mesa. Aqui só ficam os gatilhos, que pesam quase nada; cada
  * segredo mora no próprio arquivo e só é baixado quando alguém o descobre.
  *
- *   dois cliques no papel de parede .... pétalas
+ *   dois cliques no papel de parede .... onda de pixels
  *   clicar no número de projetos ....... constelação
  *   cinco cliques no título ou Konami .. gravidade
  *   lixeira ............................ arquivos (e a tela de erro)
@@ -24,6 +24,7 @@ type Projeto = { slug: string; nome: string };
 
 const KONAMI = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a'.split(' ');
 const OCUPADO = 'a, button, input, h1, .widget, [role="dialog"], [role="status"]';
+const SENTEM = '.win-arquivo, .mesa-arquivo, .widget, .ios-app, .tarefas__app, h1';
 const poucoMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let recadoDado = false;
@@ -44,12 +45,11 @@ export default function Segredos({
     devolverFoco.current?.focus({ preventScroll: true });
   }, []);
 
-  const soltarPetalas = useCallback(async (x?: number, y?: number) => {
+  const soltarOnda = useCallback(async (x = innerWidth / 2, y = innerHeight * 0.42) => {
     const el = mesa.current;
-    if (!el || poucoMovimento()) return;
-    const r = el.getBoundingClientRect();
-    const { petalas } = await import('./petalas');
-    petalas(el, (x ?? r.left + r.width / 2) - r.left, (y ?? r.top + r.height * 0.42) - r.top);
+    if (!el) return;
+    const { onda } = await import('@/components/interacoes/onda');
+    onda(x, y, [...el.querySelectorAll<HTMLElement>(SENTEM)].filter((i) => i.getClientRects().length));
   }, [mesa]);
 
   const soltarGravidade = useCallback(async () => {
@@ -65,12 +65,12 @@ export default function Segredos({
   }, [mesa, locale]);
 
   const revelar = useCallback((nome: Segredo) => {
-    if (nome === 'petalas') return void soltarPetalas();
+    if (nome === 'onda') return void soltarOnda();
     if (nome === 'gravidade') { setAberto(null); return void soltarGravidade(); }
     const foco = document.activeElement;
     if (foco instanceof HTMLElement && !foco.closest('[role="dialog"]')) devolverFoco.current = foco;
     setAberto(nome);
-  }, [soltarPetalas, soltarGravidade]);
+  }, [soltarOnda, soltarGravidade]);
 
   useEffect(() => {
     const ouvir = (e: Event) => revelar((e as CustomEvent<Segredo>).detail);
@@ -101,7 +101,7 @@ export default function Segredos({
       const perto = Math.hypot(e.clientX - ultimo.x, e.clientY - ultimo.y) < 40;
       if (perto && e.timeStamp - ultimo.t < 380) {
         ultimo = { t: 0, x: 0, y: 0 };
-        void soltarPetalas(e.clientX, e.clientY);
+        void soltarOnda(e.clientX, e.clientY);
       } else ultimo = { t: e.timeStamp, x: e.clientX, y: e.clientY };
     };
 
@@ -122,7 +122,7 @@ export default function Segredos({
       el.removeEventListener('click', clique);
       window.removeEventListener('keydown', tecla);
     };
-  }, [mesa, revelar, soltarPetalas]);
+  }, [mesa, revelar, soltarOnda]);
 
   /* Aberto: Esc fecha, e rolar para fora da mesa também. */
   useEffect(() => {

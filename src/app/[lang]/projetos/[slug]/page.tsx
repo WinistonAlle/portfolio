@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import Inclina from '@/components/interacoes/Inclina';
 import SlideIn from '@/components/scroll/SlideIn';
 import ProjectFrame from '@/components/projects/ProjectFrame';
 import Gallery from '@/components/projects/Gallery';
@@ -140,7 +141,9 @@ export default async function ProjectPage(
                 from="right"
                 className="lg:w-[calc(100%+2.5rem)] xl:w-[calc(100%+6rem)]"
               >
-                <ProjectFrame media={project.media} locale={lang} />
+                <Inclina>
+                  <ProjectFrame media={project.media} locale={lang} />
+                </Inclina>
               </SlideIn>
             </ExpandableFrame>
           )}
@@ -193,7 +196,7 @@ export default async function ProjectPage(
               {dict.project.galleryTitle}
             </h2>
             <div className="mt-10">
-              <Gallery shots={project.gallery} locale={lang} />
+              <Gallery shots={project.gallery} locale={lang} t={dict.project.gallery} />
             </div>
           </section>
         ) : null}

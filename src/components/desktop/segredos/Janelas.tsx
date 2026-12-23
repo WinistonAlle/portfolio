@@ -10,6 +10,7 @@ import type { Locale } from '@/i18n/config';
 import { useSistema } from '@/lib/sistema';
 import { Documento, Pasta } from '../icones';
 import { PastaWin } from '../icones-windows';
+import { restaurar, restaurarTudo, useLixo } from '../area/lixo';
 import { abrirSegredo } from './abrir';
 import './segredos.css';
 
@@ -82,9 +83,21 @@ function Lixeira({ locale }: { locale: Locale }) {
   const [sel, setSel] = useState(-1);
   const windows = useSistema() === 'windows';
   const itens = LIXO[locale];
+  const jogados = useLixo();
+  const pt = locale === 'pt';
   return (
     <>
       <ul className="seg-lixo" data-lenis-prevent>
+        {/* O que a pessoa jogou vem antes, e um clique devolve para a mesa. */}
+        {jogados.map(({ id, nome }) => (
+          <li key={id}>
+            <button type="button" className="seg-lixo__seu" onClick={() => restaurar(id)}>
+              {nome.includes('.') ? <Documento size={48} extensao={nome.split('.').pop()!.toUpperCase()} /> : windows ? <PastaWin /> : <Pasta size={48} />}
+              <span>{nome}</span>
+              <small>{pt ? 'Restaurar' : 'Restore'}</small>
+            </button>
+          </li>
+        ))}
         {itens.map(([nome, peso, recado], i) => (
           <li key={nome}>
             <button
@@ -101,6 +114,9 @@ function Lixeira({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
+      {jogados.length > 1 && (
+        <button type="button" className="seg-lixo__tudo" onClick={restaurarTudo}>{pt ? 'Restaurar tudo' : 'Restore all'}</button>
+      )}
       <p className="seg-lixo__recado" role="status">
         {sel >= 0 ? itens[sel][2] : locale === 'pt' ? `${itens.length} itens que eu prefiro esquecer` : `${itens.length} items I would rather forget`}
       </p>
@@ -138,8 +154,8 @@ function Terminal({ locale, projetos, onFechar }: { locale: Locale; projetos: Pr
     const cmd = semAcento(entrada.trim());
     if (/^(ajuda|help|\?)$/.test(cmd))
       return pt
-        ? 'projetos · sobre · contato · quemsou · gravidade · petalas · constelacao · sudo contratar winiston · limpar · sair'
-        : 'projects · about · contact · whoami · gravity · petals · constellation · sudo hire winiston · clear · exit';
+        ? 'projetos · sobre · contato · quemsou · gravidade · onda · constelacao · sudo contratar winiston · limpar · sair'
+        : 'projects · about · contact · whoami · gravity · wave · constellation · sudo hire winiston · clear · exit';
     if (/^(projetos|projects|ls|dir)$/.test(cmd))
       return <span className="seg-term__lista">{projetos.map((p) => <span key={p.slug}>{link(`/${locale}/projetos/${p.slug}`, p.nome)}</span>)}</span>;
     if (/^(sobre|about)$/.test(cmd)) return ir('sobre-mim');
@@ -147,10 +163,10 @@ function Terminal({ locale, projetos, onFechar }: { locale: Locale; projetos: Pr
     if (/^(quemsou|whoami)$/.test(cmd))
       return pt ? 'Alguém curioso o bastante para abrir um terminal num portfólio. Gostei de você.' : 'Someone curious enough to open a terminal in a portfolio. I like you.';
     if (/^(gravidade|gravity)$/.test(cmd)) { setTimeout(() => abrirSegredo('gravidade'), 350); return pt ? 'Segura a mesa...' : 'Hold on to the desk...'; }
-    if (/^(petalas|petals)$/.test(cmd)) { abrirSegredo('petalas'); return pt ? 'Primavera.' : 'Spring.'; }
+    if (/^(onda|wave)$/.test(cmd)) { abrirSegredo('onda'); return pt ? 'Tremeu tudo.' : 'Everything shook.'; }
     if (/^(constelacao|constellation)$/.test(cmd)) { setTimeout(() => abrirSegredo('constelacao'), 250); return pt ? 'Olha pra cima.' : 'Look up.'; }
     if (/^sudo (contratar|hire)( winiston)?$/.test(cmd)) {
-      abrirSegredo('petalas');
+      abrirSegredo('onda');
       return <>{pt ? 'Permissão concedida. Melhor comando do dia: ' : 'Permission granted. Best command of the day: '}<a href={zap} target="_blank" rel="noopener noreferrer">{pt ? 'me chama no WhatsApp' : 'message me on WhatsApp'}</a></>;
     }
     if (cmd.startsWith('sudo')) return pt ? 'Boa tentativa. Só aceito "sudo contratar winiston".' : 'Nice try. I only accept "sudo hire winiston".';

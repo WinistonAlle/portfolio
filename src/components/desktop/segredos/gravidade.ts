@@ -7,7 +7,7 @@
 
 type Corpo = {
   el: HTMLElement; x0: number; y0: number; w: number; h: number;
-  x: number; y: number; vx: number; vy: number; ang: number; va: number; espera: number;
+  x: number; y: number; vx: number; vy: number; ang: number; va: number; espera: number; bx: number; by: number;
 };
 
 const CORPOS = '.win-arquivo, .mesa-arquivo, .widget, .ios-grade .ios-app, .and-grade .ios-app, h1';
@@ -19,14 +19,16 @@ export function gravidade(mesa: HTMLElement, rotulo: string, aoFim: () => void) 
   /* O tranco: tudo pula antes de cair, puxado para o meio, senão as colunas
      de ícones só desceriam em fila. */
   const corpos: Corpo[] = [...mesa.querySelectorAll<HTMLElement>(CORPOS)]
-    .filter((el) => visivel(el) && !el.parentElement!.closest('.widget'))
+    .filter((el) => visivel(el) && !el.hasAttribute('data-no-lixo') && !el.parentElement!.closest('.widget'))
     .map((el, i) => {
       const r = el.getBoundingClientRect();
+      /* Onde a pessoa já tinha arrastado: a queda parte dali e volta para lá. */
+      const [bx = 0, by = 0] = el.style.translate.split(' ').map((v) => parseFloat(v) || 0);
       return {
         el, x0: r.left - m.left, y0: r.top - m.top, w: r.width, h: r.height,
         x: r.left - m.left, y: r.top - m.top, vx: ((m.left + m.width / 2 - r.left - r.width / 2) / m.width) * 26 * Math.random() + (Math.random() - 0.5) * 7,
         vy: -5 - Math.random() * 9,
-        ang: 0, va: (Math.random() - 0.5) * 3.4, espera: 90 + (i % 7) * 55,
+        ang: 0, va: (Math.random() - 0.5) * 3.4, espera: 90 + (i % 7) * 55, bx, by,
       };
     });
 
@@ -129,7 +131,7 @@ export function gravidade(mesa: HTMLElement, rotulo: string, aoFim: () => void) 
     antes = t;
     while (sobra >= 16.7) { passo(); sobra -= 16.7; }
     for (const b of corpos) {
-      b.el.style.translate = `${(b.x - b.x0).toFixed(1)}px ${(b.y - b.y0).toFixed(1)}px`;
+      b.el.style.translate = `${(b.x - b.x0 + b.bx).toFixed(1)}px ${(b.y - b.y0 + b.by).toFixed(1)}px`;
       b.el.style.rotate = `${b.ang.toFixed(2)}deg`;
     }
     raf = requestAnimationFrame(quadro);
@@ -148,14 +150,18 @@ export function gravidade(mesa: HTMLElement, rotulo: string, aoFim: () => void) 
     window.removeEventListener('keydown', tecla);
     botao.remove();
     mesa.classList.remove('mesa--gravidade');
-    for (const b of corpos) for (const p of ['translate', 'rotate', 'will-change']) b.el.style.removeProperty(p);
+    for (const b of corpos) {
+      for (const p of ['rotate', 'will-change']) b.el.style.removeProperty(p);
+      if (b.bx || b.by) b.el.style.translate = `${b.bx}px ${b.by}px`;
+      else b.el.style.removeProperty('translate');
+    }
     aoFim();
   };
   const arrumar = () => {
     if (acabou) return;
     const voltas = corpos.map((b, i) =>
       b.el.animate(
-        [{ translate: b.el.style.translate, rotate: b.el.style.rotate }, { translate: '0px 0px', rotate: '0deg' }],
+        [{ translate: b.el.style.translate, rotate: b.el.style.rotate }, { translate: `${b.bx}px ${b.by}px`, rotate: '0deg' }],
         { duration: 620, delay: (i % 8) * 28, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'both' },
       ));
     desligar();

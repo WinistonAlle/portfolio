@@ -65,7 +65,7 @@ const pt = {
       curriculoApp: 'Currículo',
       fotoLegenda: 'Desenvolvedor full-stack',
       notifTitulo: 'Bem-vindo ao meu portfólio',
-      notifTexto: 'Clique nos ícones para abrir. Role para ver o resto.',
+      notifTexto: 'Clique para abrir, arraste, use o botão direito. Role para ver o resto.',
       notifAgora: 'agora',
       rolar: 'Role para ver mais',
       producao: 'Feitos por mim',
@@ -138,6 +138,7 @@ const pt = {
     title: 'Conheça um pouco do *meu trabalho*.',
     filterLabel: 'Filtrar projetos',
     filterAll: 'Todos',
+    draw: 'Sortear um projeto',
     groups: {
       'gostinho-mineiro': 'Gostinho Mineiro',
       sites: 'Landing pages e sites',
@@ -164,6 +165,7 @@ const pt = {
     /* Rótulos de link e de estado ficam aqui, e não no dado do projeto: são os
        mesmos em todo card, e repetir "Abrir o site" seis vezes no projects.ts
        é seis lugares pra desencontrar tradução. */
+    gallery: { zoom: 'Ampliar', prev: 'Imagem anterior', next: 'Próxima imagem', close: 'Fechar' },
     expand: 'Ampliar o vídeo',
     collapse: 'Fechar',
     linkSite: 'Abrir o site',
@@ -189,6 +191,7 @@ const pt = {
       message: 'Mensagem',
       messagePlaceholder: 'uma linha já basta pra começar',
       submit: 'Chamar no WhatsApp',
+      preview: 'É assim que chega pra mim:',
       /* {nome} é trocado pelo que a pessoa digitou. Fica como marcador e não
          como concatenação no componente porque a ordem da frase muda de idioma
          pra idioma, e concatenar engessa a ordem em português. */

@@ -1,0 +1,190 @@
+/* Mesa interativa (AreaDeTrabalho.tsx). */
+
+.mesa :is(.mesa-arquivo, .win-arquivo, .widget) {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+[data-no-lixo] {
+  visibility: hidden;
+}
+
+.mesa--arrastando,
+.mesa--arrastando * {
+  cursor: grabbing !important;
+}
+
+[data-no-ar] {
+  z-index: 34;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.mesa-arquivo[data-sel] .mesa-arquivo__icone {
+  background: rgb(0 0 0 / 0.28);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+.mesa-arquivo[data-sel] .mesa-arquivo__nome {
+  background: #0a64d9;
+  text-shadow: none;
+}
+
+.win-arquivo[data-sel] {
+  border-color: rgb(170 205 255 / 0.42);
+  background: rgb(120 178 255 / 0.26);
+}
+
+/* A lixeira abre a boca quando tem algo em cima. */
+:is(.dock__item--lixo, .win-arquivo) :is(.dock__icone, .win-arquivo__icone) {
+  transition: scale 200ms cubic-bezier(0.2, 0, 0, 1), filter 200ms;
+}
+
+[data-alvo] :is(.dock__icone, .win-arquivo__icone) {
+  scale: 1.22;
+  filter: drop-shadow(0 0 14px rgb(127 176 255 / 0.95));
+}
+
+.area-laco {
+  position: absolute;
+  z-index: 33;
+  border: 1px solid rgb(127 176 255 / 0.9);
+  background: rgb(91 156 255 / 0.2);
+  pointer-events: none;
+}
+
+.area-pasta {
+  position: absolute;
+  z-index: 5;
+  cursor: pointer;
+}
+
+.area-pasta input {
+  width: 100%;
+  margin-top: 3px;
+  padding: 1px 4px;
+  border: 1px solid #7fb0ff;
+  border-radius: 3px;
+  outline: 0;
+  background: #0b1020;
+  color: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.area-menu {
+  position: absolute;
+  z-index: 70;
+  min-width: 226px;
+  padding: 5px;
+  border-radius: 8px;
+  background: #20263a;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.13), 0 16px 44px rgb(0 0 0 / 0.55);
+  animation: area-surge 130ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.area-menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: default;
+}
+
+.area-menu button:focus {
+  outline: 0;
+  background: #0a64d9;
+}
+
+.area-menu .area-menu__separa {
+  position: relative;
+  margin-top: 11px;
+}
+
+.area-menu__separa::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 8px;
+  left: 8px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.area-aviso {
+  position: absolute;
+  right: 0;
+  bottom: 104px;
+  left: 0;
+  z-index: 45;
+  text-align: center;
+  pointer-events: none;
+}
+
+.area-aviso span {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #20263a;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.13), 0 12px 34px rgb(0 0 0 / 0.5);
+  color: #fff;
+  font-size: 14px;
+  animation: area-surge 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes area-surge {
+  from { opacity: 0; translate: 0 6px; }
+}
+
+.area-papel {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #050a18 right bottom / cover no-repeat;
+  animation: area-acende 420ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.area-papel--windows {
+  background-image: linear-gradient(90deg, rgb(3 7 20 / 0.86) 0 24%, rgb(3 7 20 / 0.62) 44%, transparent 62%), url('/mesa/papel-windows.webp');
+}
+
+.area-papel--android {
+  background-image: linear-gradient(90deg, rgb(3 7 20 / 0.7), transparent 70%), url('/mesa/papel-android.webp');
+}
+
+/* Papel milimetrado de projeto. */
+.area-papel--malha {
+  background:
+    radial-gradient(90% 80% at 78% 88%, rgb(47 107 255 / 0.34), transparent 70%),
+    repeating-linear-gradient(0deg, rgb(127 176 255 / 0.13) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(90deg, rgb(127 176 255 / 0.13) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(0deg, rgb(127 176 255 / 0.05) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgb(127 176 255 / 0.05) 0 1px, transparent 1px 24px),
+    #060b1b;
+}
+
+@keyframes area-acende {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area-menu,
+  .area-aviso span,
+  .area-papel {
+    animation: none;
+  }
+}
+
+/* A animação de entrada faz de cada <li> uma camada própria: sem isto o ícone
+   arrastado passaria por trás dos vizinhos. */
+li:has(> [data-no-ar]) {
+  position: relative;
+  z-index: 34;
+}

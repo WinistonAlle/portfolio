@@ -32,6 +32,7 @@ export default async function Projects({ locale }: { locale: Locale }) {
         filterLabel={dict.projects.filterLabel}
         countOne={dict.projects.countOne}
         countMany={dict.projects.countMany}
+        drawLabel={dict.projects.draw}
       />
 
       {/* Fecho: quem chegou até aqui já passou pela grade inteira, então a

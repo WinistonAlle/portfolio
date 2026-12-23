@@ -13,6 +13,7 @@ import ParticlesBackground from '@/components/background/ParticlesBackground';
 import Header from '@/components/Header';
 import AvisoCookies from '@/components/ui/AvisoCookies';
 import { PixelTransitionProvider } from '@/components/transition/PixelTransition';
+import OndaNoVazio from '@/components/interacoes/OndaNoVazio';
 import SmoothScroll from '@/components/scroll/SmoothScroll';
 import { SISTEMA_INICIAL } from '@/lib/sistema-inicial';
 import { SITE_URL } from '@/config/site';
@@ -150,6 +151,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
         <PixelTransitionProvider>
           {/* Dentro do provider: precisa saber quando o boot trava a rolagem. */}
           <SmoothScroll />
+          <OndaNoVazio />
           {/* O Header é componente de cliente, então recebe texto por prop em
               vez de importar dicionário: import atravessaria a fronteira e
               levaria as duas traduções inteiras pro bundle. */}

@@ -4,6 +4,7 @@ import CrachaCartao from '@/components/lanyard/CrachaCartao';
 import LanyardBadge from '@/components/lanyard/LanyardBadge';
 import StackPreguicoso from '@/components/home/secoes/StackPreguicoso';
 import { Iphone16Pro } from '@/components/iphone/Iphone16Pro';
+import Inclina from '@/components/interacoes/Inclina';
 import SlideIn from '@/components/scroll/SlideIn';
 import VideoLoop from '@/components/media/VideoLoop';
 import Timeline from '@/components/timeline/Timeline';
@@ -157,15 +158,17 @@ export default async function SobreMimPage(
       <section className="relative w-full pb-28">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-10">
           <SlideIn className="mx-auto w-[min(70vw,280px)] lg:w-[min(20vw,300px)]">
-            <Iphone16Pro
-              className="w-full"
-              screen={
-                <VideoLoop
-                  src="/portal-pedidos.mp4"
-                  className="h-full w-full object-cover"
-                />
-              }
-            />
+            <Inclina graus={11}>
+              <Iphone16Pro
+                className="w-full"
+                screen={
+                  <VideoLoop
+                    src="/portal-pedidos.mp4"
+                    className="h-full w-full object-cover"
+                  />
+                }
+              />
+            </Inclina>
           </SlideIn>
 
           <p className="max-w-2xl text-2xl leading-relaxed text-muted">

@@ -14,6 +14,7 @@
 
 import { useState } from 'react';
 import { WHATSAPP_NUMBER } from '@/data/socials';
+import PreviaConversa from './PreviaConversa';
 import GlowButton, { GlowArrow } from '@/components/ui/GlowButton';
 
 type Texto = {
@@ -28,6 +29,7 @@ type Texto = {
   subjects: string[];
   greeting: string;
   subjectLine: string;
+  preview: string;
 };
 
 const CAMPO =
@@ -36,15 +38,20 @@ const CAMPO =
 export default function QuickMessage({ t }: { t: Texto }) {
   const [abriu, setAbriu] = useState(false);
   const [link, setLink] = useState('');
+  const [campos, setCampos] = useState({ nome: '', assunto: t.subjects[0], mensagem: '' });
+
+  const montar = (c: typeof campos) =>
+    `${t.greeting.replace('{nome}', c.nome.trim() || '...')}\n\n${t.subjectLine}: ${c.assunto}\n\n${c.mensagem.trim()}`.trim();
+
+  const ler = (form: HTMLFormElement) => {
+    const f = new FormData(form);
+    const s = (k: string) => String(f.get(k) ?? '');
+    return { nome: s('nome'), assunto: s('assunto'), mensagem: s('mensagem') };
+  };
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const nome = String(form.get('nome') ?? '').trim();
-    const assunto = String(form.get('assunto') ?? '');
-    const mensagem = String(form.get('mensagem') ?? '').trim();
-
-    const texto = `${t.greeting.replace('{nome}', nome)}\n\n${t.subjectLine}: ${assunto}\n\n${mensagem}`;
+    const texto = montar(ler(e.currentTarget));
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
 
     /* Aba nova para a pessoa não perder o portfólio de vista. Como a chamada
@@ -58,6 +65,7 @@ export default function QuickMessage({ t }: { t: Texto }) {
     <div>
       <form
         onSubmit={onSubmit}
+        onInput={(e) => { setCampos(ler(e.currentTarget)); setAbriu(false); }}
         className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1.1fr_1.5fr_auto] lg:items-end"
       >
         <label className="block">
@@ -108,6 +116,13 @@ export default function QuickMessage({ t }: { t: Texto }) {
           <GlowArrow />
         </GlowButton>
       </form>
+
+      <PreviaConversa
+        texto={montar(campos)}
+        vazia={!campos.nome.trim() && !campos.mensagem.trim()}
+        enviada={abriu}
+        rotulo={t.preview}
+      />
 
       {/* Se o navegador barrar a aba nova, nada acontece na tela e a pessoa
           fica sem saber. O link fica aqui como saída. */}

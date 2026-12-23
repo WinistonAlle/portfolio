@@ -15,7 +15,8 @@
  * Todo atalho é um <a href> de verdade: buscador e cmd+clique continuam
  * funcionando. A animação só sequestra o clique simples. */
 
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import TituloAcento from '@/components/text/TituloAcento';
@@ -51,6 +52,9 @@ import MesaWindows, { type Atalho } from './MesaWindows';
 import { useAgora } from './relogio';
 import { abrirSegredo } from './segredos/abrir';
 import Segredos from './segredos/Segredos';
+
+/* Só o computador com mouse baixa a mesa interativa. */
+const AreaDeTrabalho = dynamic(() => import('./area/AreaDeTrabalho'), { ssr: false });
 import { trocarSistema, useSistema } from '@/lib/sistema';
 import './mesa.css';
 
@@ -106,6 +110,18 @@ type Abertura = {
   /* Android: o ícone é um círculo, e a tela cresce a partir dele. */
   redondo?: boolean;
 };
+
+/* Falso no servidor e na hidratação, que é o que segura o pacote do mouse. */
+const useMedia = (consulta: string) =>
+  useSyncExternalStore(
+    (avisar) => {
+      const m = matchMedia(consulta);
+      m.addEventListener('change', avisar);
+      return () => m.removeEventListener('change', avisar);
+    },
+    () => matchMedia(consulta).matches,
+    () => false,
+  );
 
 const social = (id: string) => SOCIALS.find((s) => s.id === id)!;
 
@@ -526,6 +542,7 @@ export default function Mesa({
      DOM o lado que esta pessoa não usa. */
   const so = useSistema();
   const windows = so === 'windows';
+  const comMouse = useMedia('(hover: hover) and (pointer: fine) and (min-width: 641px)');
   const nomes = dados.projetos.map((p) => p.nome);
 
   const outro: Locale = locale === 'pt' ? 'en' : 'pt';
@@ -886,6 +903,7 @@ export default function Mesa({
             <li key={a.id} style={{ '--i': i } as React.CSSProperties}>
               <a
                 href={a.href}
+                data-id={a.id}
                 {...(a.externo ? { target: '_blank', rel: 'noopener' } : {})}
                 className={`mesa-arquivo${selecionado === a.id ? ' mesa-arquivo--sel' : ''}`}
                 onClick={(e) => {
@@ -939,6 +957,7 @@ export default function Mesa({
         </>
       )}
 
+      {so && comMouse && <AreaDeTrabalho key={so} mesa={secaoRef} locale={locale} so={so} />}
       <Segredos mesa={secaoRef} locale={locale} projetos={dados.projetos} />
 
       {abertura && (

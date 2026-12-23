@@ -245,6 +245,7 @@ export default function MesaWindows({
           <li key={a.id} style={{ '--i': i } as React.CSSProperties}>
             <a
               href={a.href}
+              data-id={a.id}
               {...externo(a)}
               className={`win-arquivo${sel === a.id ? ' win-arquivo--sel' : ''}`}
               onClick={(e) => {
