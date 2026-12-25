@@ -1081,12 +1081,12 @@ export const PROJECTS: Project[] = [
     },
     stat: {
       pt: [
-        'Quarenta e dois cases, cada um com vídeo do sistema rodando de verdade',
+        'Quarenta e três cases, cada um com vídeo do sistema rodando de verdade',
         'Português e inglês na mesma base: tradução faltando quebra o build',
         'A abertura é um MacBook 3D em three.js, guiado pela rolagem; no celular, um iPhone',
       ],
       en: [
-        'Forty-two cases, each with video of the system actually running',
+        'Forty-three cases, each with video of the system actually running',
         'Portuguese and English from one source: a missing translation breaks the build',
         'The opening is a 3D MacBook in three.js, driven by scroll; on phones, an iPhone',
       ],
@@ -4485,6 +4485,81 @@ export const PROJECTS: Project[] = [
       { src: '/cases/inoface/fecho-2.webp', alt: { pt: 'Fim da dobra dourada e rodapé cinza com endereço, telefone e o letreiro INOFACE aceso', en: 'End of the golden section and grey footer with the address, phone number and the INOFACE sign lit' }, caption: { pt: 'O letreiro do rodapé acende e apaga com um toque, como o da fachada.', en: 'The footer sign turns on and off with a tap, like the one on the building.' } },
       { src: '/cases/inoface/celular-3.webp', alt: { pt: 'Três telas de celular: a abertura com a estrela, a harmonização facial e a escolha do tratamento', en: 'Three phone screens: the opening with the star, the facial aesthetics section and the treatment choice' }, caption: { pt: 'No celular, a estrela mede o espaço livre e os tratamentos passam de lado com o dedo.', en: 'On phones, the star measures the free space and the treatments swipe sideways.' } },
       { src: '/cases/inoface/celular-4.webp', alt: { pt: 'Três telas de celular: a recepção em tela cheia, a noite da inauguração e o rodapé com o letreiro', en: 'Three phone screens: the full-screen reception, the opening night and the footer with the sign' }, caption: { pt: 'O resto da página no celular, até o letreiro do rodapé.', en: 'The rest of the page on a phone, down to the footer sign.' } },
+    ],
+  },
+  {
+    n: '43',
+    slug: 'es-beauty-clinic',
+    name: 'ES Beauty Clinic',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de uma clínica de estética em Buritis, MG, em cor de mel e luz de fim de tarde: a câmera passeia por um rosto de perfil, um traço branco desenha cada região e a primeira consulta aparece em três cenas.',
+      en: 'Website for an aesthetics clinic in Buritis, Brazil, in honey tones and late afternoon light: the camera travels across a face in profile, a white line draws each region and the first appointment plays out in three scenes.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar à clínica, publicado fora dos buscadores',
+        'Cada procedimento abre o WhatsApp com a mensagem daquele assunto já escrita',
+        'Rolagem medida a 60 quadros por segundo, inclusive com a placa de vídeo desligada',
+        'Página abre com cerca de 0,6 MB: as fotos só carregam quando estão chegando na tela',
+        'Conferido no Chrome e no motor do Safari, do celular pequeno ao monitor grande',
+      ],
+      en: [
+        'Built as a preview to show the clinic, published out of search engines',
+        'Each procedure opens WhatsApp with a message on that subject already written',
+        'Scroll measured at 60 frames per second, even with the graphics card turned off',
+        'The page opens at around 0.6 MB: photos only load as they get close to the screen',
+        'Checked in Chrome and in the Safari engine, from a small phone to a large monitor',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'GSAP', 'Lenis', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/es-beauty-clinic/capa.webp',
+      video: '/cases/es-beauty-clinic/tour.mp4',
+      poster: '/cases/es-beauty-clinic/poster.webp',
+      alt: {
+        pt: 'Primeira tela cor de mel com sombras de folhas na parede, a Dra. Elen Soares de camisa clara e o título A sua estética segura',
+        en: 'Honey colored first screen with leaf shadows on the wall, Dr. Elen Soares in a light shirt and the headline A sua estética segura',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://es-beauty-clinic.vercel.app' }],
+    problem: {
+      pt: [
+        'A ES Beauty Clinic já tinha aplicativo de agendamento e um Instagram ativo. Faltava um lugar para quem ainda não conhece a clínica entender os procedimentos e quem atende antes de marcar.',
+        'São muitos cuidados, do botox à remoção de tatuagem, e uma lista comprida não ajuda ninguém a escolher. A página também precisava falar de rosto e corpo sem preço, antes e depois, paciente ou promessa de resultado.',
+      ],
+      en: [
+        'ES Beauty Clinic already had a booking app and an active Instagram. What was missing was a place for people who do not know the clinic yet to understand the procedures and who is behind them before booking.',
+        'There are many treatments, from botox to tattoo removal, and a long list helps nobody choose. The page also had to talk about face and body with no prices, no before and after, no patients and no promised results.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A logo da clínica é um rosto de perfil em traço, e essa linha virou a ideia do site. Ela se desenha na abertura e volta sobre a foto: a câmera anda pelo rosto com a rolagem, para em testa, olhar, nariz, lábios, pele e contorno, e cada parada mostra só os cuidados daquela região. No corpo, o mesmo traço marca o assunto de cada foto.',
+        'A primeira consulta ganhou uma dobra própria, com três cenas que trocam na tela: você conta, a gente olha junto e só então vem o cuidado. No fim, a pessoa monta a mensagem trocando palavras de uma frase, e o que está escrito é exatamente o que vai para o WhatsApp.',
+        'As imagens foram dirigidas e geradas com IA. Os retratos da Dra. Elen partiram de fotos reais dela, com luz e cenário novos, e as outras pessoas são inventadas. Isso deu à página uma luz só, coisa difícil de conseguir com fotos soltas de rede social.',
+        'O site está na quarta versão. Saíram a paleta rosa, os recortes, uma parede verde e três telas com palavras genéricas. Para aparelhos sem placa de vídeo, a dobra do rosto troca de técnica sozinha: cada parada é pintada uma vez, fora da linha principal, e a rolagem continua lisa.',
+      ],
+      en: [
+        'The clinic logo is a face in profile drawn in a single line, and that line became the idea for the site. It draws itself in the opening and returns over the photo: the camera moves across the face with the scroll, stops at forehead, eyes, nose, lips, skin and contour, and each stop shows only the treatments for that region. In the body section, the same line marks the subject of each photo.',
+        'The first appointment has its own section, with three scenes that change on screen: you talk, we look together and only then comes the treatment. At the end, visitors build the message by swapping words in a sentence, and what they read is exactly what goes to WhatsApp.',
+        'The images were directed and generated with AI. The portraits of Dr. Elen started from real photos of her, with new light and setting, and everyone else is fictional. That gave the page a single light, which is hard to get from loose social media photos.',
+        'The site is on its fourth version. A pink palette, cut-out photos, a green wall and three screens of generic words all came out. On devices without a graphics card, the face section switches technique by itself: each stop is painted once, off the main thread, and the scroll stays smooth.',
+      ],
+    },
+    gallery: [
+      { src: '/cases/es-beauty-clinic/perfil.webp', alt: { pt: 'Mulher de perfil em parede cor de mel, com um traço branco contornando o nariz e o título Nariz', en: 'Woman in profile against a honey colored wall, with a white line around the nose and the headline Nariz' }, caption: { pt: 'A câmera para em seis regiões do rosto. Cada uma mostra só o que a clínica faz ali.', en: 'The camera stops at six regions of the face. Each one shows only what the clinic does there.' } },
+      { src: '/cases/es-beauty-clinic/perto.webp', alt: { pt: 'Três closes em alturas diferentes, com os nomes Cílios, Lábios e Sobrancelhas', en: 'Three close-ups at different heights, named Cílios, Lábios and Sobrancelhas' }, caption: { pt: 'Passar o mouse abre uma lupa sobre a pele. Um clique leva o assunto para o WhatsApp.', en: 'Hovering opens a magnifier over the skin. One click takes the subject to WhatsApp.' } },
+      { src: '/cases/es-beauty-clinic/corpo.webp', alt: { pt: 'Cinco painéis de fotos em tons de bege, com Depilação a laser aberto e os outros em frestas', en: 'Five photo panels in beige tones, with Depilação a laser open and the others as narrow strips' }, caption: { pt: 'O painel em foco abre e o traço da logo se desenha na foto. No celular, eles passam com o dedo.', en: 'The focused panel opens and the line from the logo draws itself on the photo. On phones they swipe.' } },
+      { src: '/cases/es-beauty-clinic/primeira-vez.webp', alt: { pt: 'Título Como é a sua primeira vez ao lado de uma mulher conversando com a profissional, que aparece de costas', en: 'Headline Como é a sua primeira vez next to a woman talking to the professional, seen from behind' }, caption: { pt: 'A consulta em três cenas. A tela fica presa e a próxima foto sobe como uma cortina.', en: 'The appointment in three scenes. The screen holds and the next photo rises like a curtain.' } },
+      { src: '/cases/es-beauty-clinic/avaliacao.webp', alt: { pt: 'Segunda cena, A gente olha junto: a mulher se olha num espelho enquanto uma mão de luva aponta a maçã do rosto', en: 'Second scene, A gente olha junto: the woman looks in a mirror while a gloved hand points at her cheekbone' }, caption: { pt: 'A linha de cada etapa enche com a rolagem e mostra em que ponto a pessoa está.', en: 'The line above each step fills with the scroll and shows where you are.' } },
+      { src: '/cases/es-beauty-clinic/quem.webp', alt: { pt: 'Retrato da Dra. Elen de jaleco em fundo escuro, ao lado do título Quem cuida é a Elen e da história dela em quatro linhas', en: 'Portrait of Dr. Elen in a white coat on a dark background, next to the headline Quem cuida é a Elen and her story in four lines' }, caption: { pt: 'Uma dobra só sobre a fundadora, com a história em quatro linhas.', en: 'A single section about the founder, with her story in four lines.' } },
+      { src: '/cases/es-beauty-clinic/fecho.webp', alt: { pt: 'Dra. Elen de braços cruzados, o título Seja bem-vinda e um cartão com a mensagem Olá, quero saber mais sobre cuidados com a pele', en: 'Dr. Elen with her arms crossed, the headline Seja bem-vinda and a card with a ready-made message about skin care' }, caption: { pt: 'As palavras sublinhadas trocam com um toque. O texto do cartão é o que chega no WhatsApp.', en: 'The underlined words change with a tap. The text on the card is what arrives on WhatsApp.' } },
+      { src: '/cases/es-beauty-clinic/celular.webp', alt: { pt: 'Três telas de celular: a abertura com a Dra. Elen, a parada no nariz e os cuidados do corpo', en: 'Three phone screens: the opening with Dr. Elen, the stop at the nose and the body treatments' }, caption: { pt: 'No celular, a foto fica em cima e o texto embaixo, com o botão de agendar já na primeira tela.', en: 'On phones the photo sits on top and the text below, with the booking button on the first screen.' } },
+      { src: '/cases/es-beauty-clinic/celular-2.webp', alt: { pt: 'Três telas de celular: a avaliação no espelho, o retrato da fundadora e a mensagem pronta', en: 'Three phone screens: the mirror assessment, the founder portrait and the ready-made message' }, caption: { pt: 'O resto da página no celular, até a mensagem pronta para enviar.', en: 'The rest of the page on a phone, down to the message ready to send.' } },
     ],
   },
 ];
