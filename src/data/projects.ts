@@ -1081,12 +1081,12 @@ export const PROJECTS: Project[] = [
     },
     stat: {
       pt: [
-        'Quarenta e três cases, cada um com vídeo do sistema rodando de verdade',
+        'Quarenta e quatro cases, cada um com vídeo do sistema rodando de verdade',
         'Português e inglês na mesma base: tradução faltando quebra o build',
         'A abertura é um MacBook 3D em three.js, guiado pela rolagem; no celular, um iPhone',
       ],
       en: [
-        'Forty-three cases, each with video of the system actually running',
+        'Forty-four cases, each with video of the system actually running',
         'Portuguese and English from one source: a missing translation breaks the build',
         'The opening is a 3D MacBook in three.js, driven by scroll; on phones, an iPhone',
       ],
@@ -4560,6 +4560,81 @@ export const PROJECTS: Project[] = [
       { src: '/cases/es-beauty-clinic/fecho.webp', alt: { pt: 'Dra. Elen de braços cruzados, o título Seja bem-vinda e um cartão com a mensagem Olá, quero saber mais sobre cuidados com a pele', en: 'Dr. Elen with her arms crossed, the headline Seja bem-vinda and a card with a ready-made message about skin care' }, caption: { pt: 'As palavras sublinhadas trocam com um toque. O texto do cartão é o que chega no WhatsApp.', en: 'The underlined words change with a tap. The text on the card is what arrives on WhatsApp.' } },
       { src: '/cases/es-beauty-clinic/celular.webp', alt: { pt: 'Três telas de celular: a abertura com a Dra. Elen, a parada no nariz e os cuidados do corpo', en: 'Three phone screens: the opening with Dr. Elen, the stop at the nose and the body treatments' }, caption: { pt: 'No celular, a foto fica em cima e o texto embaixo, com o botão de agendar já na primeira tela.', en: 'On phones the photo sits on top and the text below, with the booking button on the first screen.' } },
       { src: '/cases/es-beauty-clinic/celular-2.webp', alt: { pt: 'Três telas de celular: a avaliação no espelho, o retrato da fundadora e a mensagem pronta', en: 'Three phone screens: the mirror assessment, the founder portrait and the ready-made message' }, caption: { pt: 'O resto da página no celular, até a mensagem pronta para enviar.', en: 'The rest of the page on a phone, down to the message ready to send.' } },
+    ],
+  },
+  {
+    n: '44',
+    slug: 'cardo-odontologia',
+    name: 'CARDO Odontologia',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de uma clínica odontológica em Vazante, MG: a lente que está sendo esculpida na primeira tela se levanta da mesa, gira em 3D, se abre em camadas de resina e vira a luz que acende um sorriso.',
+      en: 'Website for a dental clinic in Vazante, Brazil: the veneer being sculpted on the first screen lifts off the table, turns in 3D, opens into layers of resin and becomes the light that brings up a smile.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar à clínica, publicado fora dos buscadores',
+        'Objetos 3D modelados em three.js e entregues como quadros e vídeo: nenhum 3D roda no aparelho de quem visita',
+        'Rolagem medida a 60 quadros por segundo, inclusive com a placa de vídeo desligada',
+        'Página abre com cerca de 0,7 MB, sem contar os vídeos',
+        'Conferido no Chrome e no motor do Safari, do celular pequeno ao monitor grande',
+      ],
+      en: [
+        'Built as a preview to show the clinic, published out of search engines',
+        '3D objects modeled in three.js and delivered as frames and video: no 3D runs on the visitor device',
+        'Scroll measured at 60 frames per second, even with the graphics card turned off',
+        'The page opens at around 0.7 MB, not counting the videos',
+        'Checked in Chrome and in the Safari engine, from a small phone to a large monitor',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'three.js', 'GSAP', 'Lenis', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/cardo-odontologia/capa.webp',
+      video: '/cases/cardo-odontologia/tour.mp4',
+      poster: '/cases/cardo-odontologia/poster.webp',
+      alt: {
+        pt: 'Primeira tela azul escura com mãos de luva esculpindo uma lente de resina sob luz de cobre e o título Feito para o seu rosto',
+        en: 'Dark blue first screen with gloved hands sculpting a resin veneer under copper light and the headline Feito para o seu rosto',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://cardo-odontologia.vercel.app' }],
+    problem: {
+      pt: [
+        'A CARDO é conhecida pelas lentes e facetas em resina, feitas em camadas e à mão. No Instagram isso aparece em pedaços, um post de cada vez, e quem chega de fora não entende o que há de especial nesse trabalho.',
+        'O site precisava explicar uma técnica de consultório para quem nunca ouviu falar dela, sem jargão e sem os atalhos comuns da área: nada de antes e depois, paciente, preço ou promessa de resultado.',
+      ],
+      en: [
+        'CARDO is known for resin veneers, built in layers and by hand. On Instagram that shows up in pieces, one post at a time, and newcomers do not get what is special about the work.',
+        'The site had to explain a clinical technique to people who had never heard of it, without jargon and without the usual shortcuts in the field: no before and after, no patients, no prices and no promised results.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A lente conduz o começo da página. Ela sai da foto do hero, gira no ar e pousa na dobra seguinte, onde se separa em camadas: primeiro as de tom quente, que dão a cor, depois as translúcidas, que dão o brilho. No fim ela vira um ponto de luz, e a luz acende o sorriso.',
+        'A logo da clínica é uma flor feita de dentes, e a abertura conta isso: um dente se desenha, vira a flor e a câmera atravessa o centro. No fim da página, a mesma flor está em relevo numa porta 3D que se abre para a sala verdadeira da clínica.',
+        'A Dra. Carla fala por ela mesma, num trecho de vídeo que a clínica já tinha publicado, e a frase acende no tempo da voz. As dúvidas são uma conversa dentro de um celular: cada pergunta tocada vira mensagem e a resposta chega na tela.',
+        'Foram três heros até este. As mãos, o rapaz e os objetos foram gerados com IA, e o retrato da Dra. Carla partiu de fotos reais dela. Uma troca de imagens que engasgava foi refeita, e daí nasceu um teste que hoje mede cada dobra dos meus sites separadamente.',
+      ],
+      en: [
+        'The veneer leads the start of the page. It leaves the hero photo, turns in the air and lands in the next section, where it splits into layers: first the warm ones, which give the color, then the translucent ones, which give the shine. At the end it becomes a point of light, and that light brings up the smile.',
+        'The clinic logo is a flower made of teeth, and the opening tells that story: a tooth draws itself, becomes the flower and the camera goes through its center. At the end of the page, the same flower sits in relief on a 3D door that opens onto the real treatment room.',
+        'Dr. Carla speaks for herself, in a video excerpt the clinic had already published, and the sentence lights up in time with her voice. The questions are a conversation inside a phone: each one you tap becomes a message and the answer arrives on screen.',
+        'It took three heroes to get here. The hands, the young man and the objects were generated with AI, and the portrait of Dr. Carla started from real photos of her. An image swap that stuttered was rebuilt, and it led to a test that now measures each section of my sites separately.',
+      ],
+    },
+    gallery: [
+      { src: '/cases/cardo-odontologia/camadas.webp', alt: { pt: 'Cinco camadas de resina separadas no ar, do âmbar ao transparente, com o título Seu sorriso, camada por camada', en: 'Five resin layers floating apart, from amber to clear, with the headline Seu sorriso, camada por camada' }, caption: { pt: 'A lente do hero pousa aqui e se abre nas camadas de resina que a formam.', en: 'The veneer from the hero lands here and opens into the resin layers it is made of.' } },
+      { src: '/cases/cardo-odontologia/sorriso.webp', alt: { pt: 'Homem de cabelo escuro sorrindo em fundo azul, com o título No fim, o seu sorriso', en: 'Dark haired man smiling on a blue background, with the headline No fim, o seu sorriso' }, caption: { pt: 'As camadas se juntam, viram luz e a luz acende o sorriso.', en: 'The layers come together, turn into light and the light brings up the smile.' } },
+      { src: '/cases/cardo-odontologia/tratamentos.webp', alt: { pt: 'Alinhador transparente sobre fundo azul claro, com os três tratamentos em abas abaixo', en: 'Clear aligner on a light blue background, with the three treatments as tabs below' }, caption: { pt: 'Cada tratamento traz o próprio objeto, que entra girando enquanto o anterior sai.', en: 'Each treatment brings its own object, turning in as the previous one leaves.' } },
+      { src: '/cases/cardo-odontologia/fala.webp', alt: { pt: 'Dra. Carla falando no corredor da clínica, com a frase dela em letras grandes ao lado', en: 'Dr. Carla speaking in the clinic hallway, with her sentence in large type next to her' }, caption: { pt: 'Vídeo real da clínica. As palavras acendem conforme ela fala.', en: 'Real footage from the clinic. The words light up as she speaks.' } },
+      { src: '/cases/cardo-odontologia/irlanda.webp', alt: { pt: 'Janela de avião com um pôr do sol sobre morros e o título Da Irlanda até Vazante', en: 'Airplane window with a sunset over hills and the headline Da Irlanda até Vazante' }, caption: { pt: 'A clínica atende quem mora fora. A persiana desce na costa da Irlanda e sobe no cerrado.', en: 'The clinic sees people who live abroad. The shade closes on the Irish coast and opens on the Brazilian hills.' } },
+      { src: '/cases/cardo-odontologia/duvidas.webp', alt: { pt: 'Mão segurando um celular com uma conversa da CARDO, ao lado de perguntas em balões', en: 'Hand holding a phone with a CARDO conversation, next to questions in speech bubbles' }, caption: { pt: 'Tocar numa pergunta manda a mensagem, e a resposta chega no celular da foto.', en: 'Tapping a question sends the message, and the answer arrives on the phone in the photo.' } },
+      { src: '/cases/cardo-odontologia/porta.webp', alt: { pt: 'Porta laranja com a flor da logo em relevo, aberta para o consultório, ao lado do título A porta está aberta', en: 'Orange door with the logo flower in relief, open onto the treatment room, next to the headline A porta está aberta' }, caption: { pt: 'A porta 3D abre para a sala real. O que a pessoa marca vira a mensagem do WhatsApp.', en: 'The 3D door opens onto the real room. What people check becomes the WhatsApp message.' } },
+      { src: '/cases/cardo-odontologia/celular.webp', alt: { pt: 'Três telas de celular: o hero das mãos, as camadas da lente e o sorriso', en: 'Three phone screens: the hero with the hands, the veneer layers and the smile' }, caption: { pt: 'A mesma viagem da lente no celular, com o botão de agendar já na primeira tela.', en: 'The same veneer journey on a phone, with the booking button on the first screen.' } },
+      { src: '/cases/cardo-odontologia/celular-2.webp', alt: { pt: 'Três telas de celular: os tratamentos, a janela de avião e a conversa', en: 'Three phone screens: the treatments, the airplane window and the conversation' }, caption: { pt: 'Tratamentos, pacientes que vêm de fora e dúvidas, desenhados para o celular.', en: 'Treatments, patients from abroad and questions, designed for the phone.' } },
     ],
   },
 ];
