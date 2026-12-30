@@ -1121,12 +1121,12 @@ export const PROJECTS: Project[] = [
     },
     stat: {
       pt: [
-        'Quarenta e quatro cases, cada um com vídeo do sistema rodando de verdade',
+        'Quarenta e seis cases, cada um com vídeo do sistema rodando de verdade',
         'Português e inglês na mesma base: tradução faltando quebra o build',
         'A abertura é um MacBook 3D em three.js, guiado pela rolagem; no celular, um iPhone',
       ],
       en: [
-        'Forty-four cases, each with video of the system actually running',
+        'Forty-six cases, each with video of the system actually running',
         'Portuguese and English from one source: a missing translation breaks the build',
         'The opening is a 3D MacBook in three.js, driven by scroll; on phones, an iPhone',
       ],
@@ -4714,6 +4714,81 @@ export const PROJECTS: Project[] = [
       { src: '/cases/center-fisio/fim.webp', alt: { pt: 'Dobra amarela com o título Vamos olhar a sua coluna, o endereço e um vídeo da sala de Pilates ocupando a metade direita', en: 'Yellow section with the headline Vamos olhar a sua coluna, the address and a video of the Pilates room filling the right half' }, caption: { pt: 'O vídeo é da sala de verdade e se abre como uma janela quando chega.', en: 'The video is of the real room and opens like a window as it arrives.' } },
       { src: '/cases/center-fisio/celular.webp', alt: { pt: 'Três telas de celular: a primeira tela, a coluna de porcelana e os sinais nas costas', en: 'Three phone screens: the first screen, the porcelain spine and the signs on the back' }, caption: { pt: 'No celular, endereço e botão de agendar já aparecem na primeira tela.', en: 'On phones, the address and booking button already show on the first screen.' } },
       { src: '/cases/center-fisio/celular-2.webp', alt: { pt: 'Três telas de celular: os outros cuidados, as dúvidas e o fechamento com o vídeo da sala', en: 'Three phone screens: the other treatments, the questions and the ending with the room video' }, caption: { pt: 'O resto da página no celular, com os cuidados passando de lado com o dedo.', en: 'The rest of the page on a phone, with the treatments swiping sideways.' } },
+    ],
+  },
+  {
+    n: '46',
+    slug: 'beniclin',
+    name: 'Beniclin',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Site de uma clínica de estética em Águas Lindas de Goiás: a pessoa toca no que incomoda no espelho, e a pétala da logo mostra no rosto por onde a Dra. Dara começa a olhar.',
+      en: 'Website for an aesthetics clinic in Águas Lindas de Goiás, Brazil: visitors tap what bothers them in the mirror, and the logo petal shows on the face where Dr. Dara starts looking.',
+    },
+    stat: {
+      pt: [
+        'Feito como prévia para apresentar à clínica, publicado fora dos buscadores',
+        'Cinco queixas comuns, cada uma com sua marcação no rosto e sua mensagem pronta no WhatsApp',
+        'Abertura em que a logo se desenha e a flor vira janela para a foto da Dra. Dara',
+        'Voz e vídeos reais, tirados do Instagram da clínica',
+        'Rolagem perto de 60 quadros por segundo no motor do Safari, em computador e celular',
+      ],
+      en: [
+        'Built as a preview to show the clinic, published out of search engines',
+        'Five common complaints, each with its own mark on the face and its own WhatsApp message',
+        'An opening where the logo draws itself and the flower becomes a window to the photo of Dr. Dara',
+        'Real voice and videos, taken from the clinic Instagram',
+        'Scroll close to 60 frames per second on the Safari engine, at desktop and phone sizes',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'GSAP', 'Lenis', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/beniclin/capa.webp',
+      video: '/cases/beniclin/tour.mp4',
+      poster: '/cases/beniclin/poster.webp',
+      alt: {
+        pt: 'Primeira tela areia com a Dra. Dara apoiada na mesa, de blusa vinho, e o título Antes de tratar, eu olho o rosto inteiro',
+        en: 'Sand colored first screen with Dr. Dara leaning on a table in a wine colored top, and the headline Antes de tratar, eu olho o rosto inteiro',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://beniclin.vercel.app' }],
+    problem: {
+      pt: [
+        'A Beniclin é a clínica da Dra. Dara Beatrice, biomédica esteta, e a presença dela na internet era o Instagram. Quem chega costuma pedir um procedimento pelo nome, e ela explica nos vídeos que a queixa nem sempre é o que vai ser tratado primeiro.',
+        'O site precisava mostrar esse jeito de avaliar sem virar diagnóstico, e respeitar as regras de publicidade da profissão: nome e registro à vista, sem preço, promoção nem promessa de resultado.',
+      ],
+      en: [
+        'Beniclin is the clinic of Dr. Dara Beatrice, an aesthetic biomedical professional, and Instagram was its presence online. People usually arrive asking for a procedure by name, and she explains in her videos that the complaint is not always what gets treated first.',
+        'The site had to show that way of assessing without becoming a diagnosis, and follow the advertising rules of the profession: name and license in view, with no prices, promotions or promised results.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A ideia saiu da logo, uma flor de pétalas. Na abertura ela se desenha, vira janela e abre no rosto da Dra. Dara. Na cena principal, a pétala deixa de ser enfeite: anda pelo rosto e marca por onde a avaliação começa em cada queixa.',
+        'A escolha segue com a pessoa. Quem toca em Meu perfil chega ao WhatsApp com essa mensagem já escrita, e um aviso ao lado lembra que quem define é a avaliação.',
+        'A primeira versão do retrato, gerada com IA, foi recusada porque não parecia com ela. Refiz a partir de uma foto real do Instagram e usei IA só para trocar a roupa e o fundo. As outras mulheres também foram trocadas, e nenhuma delas aparece ligada a relato ou resultado.',
+        'A frase grande é da própria Dra. Dara e acende junto com a voz dela no vídeo. No fim, imagens reais da clínica ajudam quem vai chegar a reconhecer o lugar.',
+      ],
+      en: [
+        'The idea came from the logo, a flower made of petals. In the opening it draws itself, becomes a window and opens onto the face of Dr. Dara. In the main scene the petal stops being decoration: it moves across the face and marks where the assessment starts for each complaint.',
+        'The choice travels with the visitor. Tapping Meu perfil leads to WhatsApp with that message already written, and a note beside it says the assessment has the final word.',
+        'The first portrait, generated with AI, was rejected because it did not look like her. I rebuilt it from a real Instagram photo and used AI only to change the clothes and the background. The other women were replaced too, and none of them is tied to a testimonial or a result.',
+        'The large sentence is by Dr. Dara herself and lights up along with her voice in the video. At the end, real footage of the clinic helps visitors recognize the place.',
+      ],
+    },
+    gallery: [
+      { src: '/cases/beniclin/queixa.webp', alt: { pt: 'Rosto de uma mulher sobre fundo vinho com pétalas douradas nas maçãs do rosto, ao lado do título O que mais incomoda no espelho e de cinco opções', en: 'Face of a woman on a wine background with golden petals on her cheeks, next to the headline O que mais incomoda no espelho and five options' }, caption: { pt: 'A pétala da logo marca o rosto: a linha branca é a queixa, a pétala é onde a avaliação começa.', en: 'The logo petal marks the face: the white line is the complaint, the petal is where the assessment starts.' } },
+      { src: '/cases/beniclin/perfil.webp', alt: { pt: 'A mesma cena com a opção Meu perfil escolhida e as pétalas no nariz, nos lábios e no queixo', en: 'The same scene with the option Meu perfil chosen and the petals on the nose, lips and chin' }, caption: { pt: 'Trocar de queixa move as pétalas, muda a explicação e a mensagem do WhatsApp.', en: 'Changing the complaint moves the petals and changes the explanation and the WhatsApp message.' } },
+      { src: '/cases/beniclin/fala.webp', alt: { pt: 'Frase da Dra. Dara em letras grandes ao lado do vídeo dela com o botão Ouvir a Dra. Dara', en: 'A sentence by Dr. Dara in large type next to her video with the button Ouvir a Dra. Dara' }, caption: { pt: 'A frase é dela, de um vídeo do Instagram, e acende junto com a voz.', en: 'The sentence is hers, from an Instagram video, and lights up along with her voice.' } },
+      { src: '/cases/beniclin/cuidados.webp', alt: { pt: 'Fita de cartões com recorte de pétala: Harmonização facial, Botox, Preenchimentos e outros cuidados', en: 'Strip of cards with a petal shaped crop: Harmonização facial, Botox, Preenchimentos and other treatments' }, caption: { pt: 'Cada cuidado abre o WhatsApp já no assunto. As pessoas destes cartões são geradas com IA.', en: 'Each treatment opens WhatsApp already on that subject. The people on these cards are generated with AI.' } },
+      { src: '/cases/beniclin/duvidas.webp', alt: { pt: 'Mão segurando um celular com uma conversa da Beniclin, ao lado do título Pode perguntar e de cinco perguntas', en: 'Hand holding a phone with a Beniclin chat, next to the headline Pode perguntar and five questions' }, caption: { pt: 'As dúvidas viram conversa: a pessoa toca na pergunta e a resposta chega no aparelho.', en: 'The questions become a chat: tap one and the answer arrives on the phone.' } },
+      { src: '/cases/beniclin/clinica.webp', alt: { pt: 'Vídeo de uma sacola com o selo da Beniclin ao lado do título Vem tomar um café com ela, o endereço e o WhatsApp', en: 'Video of a bag with the Beniclin seal next to the headline Vem tomar um café com ela, the address and WhatsApp' }, caption: { pt: 'O vídeo é da clínica de verdade, publicado no Instagram dela.', en: 'The video is from the real clinic, published on its Instagram.' } },
+      { src: '/cases/beniclin/fim.webp', alt: { pt: 'Rodapé areia com a flor da logo e o nome Beniclin Saúde e Estética em tamanho grande', en: 'Sand colored footer with the logo flower and the name Beniclin Saúde e Estética in large size' }, caption: { pt: 'A logo foi redesenhada em vetor a partir de uma arte do Instagram.', en: 'The logo was redrawn as a vector from an Instagram post.' } },
+      { src: '/cases/beniclin/celular.webp', alt: { pt: 'Três telas de celular: a primeira tela, a cena da queixa e a fala da Dra. Dara', en: 'Three phone screens: the first screen, the complaint scene and the words of Dr. Dara' }, caption: { pt: 'No celular, o botão de agendar e o endereço já aparecem na primeira tela.', en: 'On phones, the booking button and the address already show on the first screen.' } },
+      { src: '/cases/beniclin/celular-2.webp', alt: { pt: 'Três telas de celular: os cuidados, as dúvidas em conversa e o convite para o café', en: 'Three phone screens: the treatments, the questions as a chat and the invitation for coffee' }, caption: { pt: 'Cuidados e perguntas passam de lado com o dedo.', en: 'Treatments and questions swipe sideways.' } },
     ],
   },
 ];

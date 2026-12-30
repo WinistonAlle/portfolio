@@ -1,6 +1,6 @@
 // Mídia de case a partir do site no ar: fotos 1800x1140, três celulares numa folha e o vídeo de passeio 1400x886.
 // Uso: node scripts/case.mjs <url> <pasta> <roteiro.json> [fotos|celular|tour]
-// roteiro: { ate?: máximo de quadros do vídeo (para regravar só o começo), sufixo?: '-v2' (mídia trocada precisa de nome novo, por causa do cache), inicio?: ms de espera ao abrir, fotos: d? = fração da altura da dobra a descer, fotos: [{ nome, sel, f?, clica?, espera? }], celular: [[sel, f?]...] (múltiplos de 3), abertura?: ms, pular?: "chave do sessionStorage", css?: estilo extra só na gravação, ex.: "#resultados{display:none}" para paciente sem autorização }
+// roteiro: { ate?: máximo de quadros do vídeo (para regravar só o começo), sufixo?: '-v2' (mídia trocada precisa de nome novo, por causa do cache), inicio?: ms de espera ao abrir, capaVideo?: quadro do poster (160), fotos: d? = fração da altura da dobra a descer, fotos: [{ nome, sel, f?, clica?, espera? }], celular: [[sel, f?]...] (múltiplos de 3), abertura?: ms, pular?: "chave do sessionStorage", css?: estilo extra só na gravação, ex.: "#resultados{display:none}" para paciente sem autorização }
 import { createRequire } from 'module'; import fs from 'fs'; import { execFileSync } from 'child_process';
 const { chromium } = createRequire(process.env.HOME + '/Desktop/projetos/pessoal/onboarding-clientes/')('playwright-core');
 const [url, pasta, rot, so] = process.argv.slice(2); const R = JSON.parse(fs.readFileSync(rot, 'utf8')); const S = R.sufixo ?? ''; fs.mkdirSync(pasta, { recursive: true });
@@ -45,7 +45,7 @@ const tour = async () => { const K = 0.35; const ctx = await b.newContext({ view
   const paradas = await p.evaluate((ss) => ss.map((s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top + scrollY : -1; }), R.paradas ?? []);
   while (y < alto - 2 && n < (R.ate ?? 30 * 90)) { if (parado > 0) { parado--; } else { await p.mouse.move(700, 450); await p.mouse.wheel(0, passo); const ny = await p.evaluate(() => scrollY); if (paradas.some((q) => y < q && ny >= q)) parado = 50; y = ny; } await quadro(); }
   for (let i = 0; i < 45; i++) await quadro();
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '30', '-i', `${fr}/%05d.jpg`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '26', '-preset', 'slow', '-movflags', '+faststart', `${pasta}/tour${S}.mp4`]);
-  execFileSync('cwebp', ['-quiet', '-q', '80', `${fr}/00${String(Math.min(n - 1, 160)).padStart(3, '0')}.jpg`, '-o', `${pasta}/poster${S}.webp`]); console.log('tour', n, 'quadros'); await ctx.close(); };
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '30', '-i', `${fr}/%05d.jpg`, '-vf', 'crop=iw:ih-4:0:4,scale=1400:886', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '26', '-preset', 'slow', '-movflags', '+faststart', `${pasta}/tour${S}.mp4`]);
+  execFileSync('cwebp', ['-quiet', '-q', '80', '-crop', '0', '4', '1400', '882', '-resize', '1400', '886', `${fr}/00${String(Math.min(n - 1, R.capaVideo ?? 160)).padStart(3, '0')}.jpg`, '-o', `${pasta}/poster${S}.webp`]); console.log('tour', n, 'quadros'); await ctx.close(); };
 if (!so || so === 'fotos') await fotos(); if (!so || so === 'celular') await celular(); if (!so || so === 'tour') await tour();
 await b.close();
