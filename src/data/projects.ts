@@ -26,7 +26,7 @@ export type ProjectMedia = {
      grade continua no print estático. Nove vídeos com autoplay na grade
      custariam megabytes para mostrar tudo ao mesmo tempo e não deixar ler
      nada. */
-  /** Vídeo em loop na tela da moldura, ex.: '/cases/aluplex/scroll.mp4'. */
+  /** Vídeo em loop na tela da moldura, ex.: '/cases/aluplex/tour-v2.mp4'. */
   video?: string;
   /** Frame exibido enquanto o vídeo carrega. Sem ele a tela pisca preta. */
   poster?: string;
@@ -120,81 +120,71 @@ export const PROJECTS: Project[] = [
     context: 'Cliente',
     groups: ['sites'],
     line: {
-      pt: 'Landing de uma empresa de fachadas de vidro, feita pra transformar visita em orçamento no WhatsApp.',
-      en: 'Landing page for a glass façade company, built to turn a visit into a quote on WhatsApp.',
+      pt: 'Site de uma empresa de fachadas de vidro e esquadrias em Brasília: de dia o vidro reflete o céu, à noite a casa acende, e a pessoa desenha o próprio vão antes de pedir orçamento.',
+      en: 'Website for a glass façade and window frame company in Brasília: by day the glass reflects the sky, by night the house lights up, and visitors draw their own opening before asking for a quote.',
     },
     stat: {
       pt: [
-        'Uma página, sem framework e sem build',
-        'Formulário qualifica o lead e abre o WhatsApp',
-        'Hospedada na Vercel',
+        'Vão desenhado na tela vira mensagem de orçamento no WhatsApp, já com tipo e medidas',
+        'Porta e camadas de vidro modeladas em three.js e entregues como quadros: nenhum 3D roda no aparelho de quem visita',
+        'Rolagem medida a 60 quadros por segundo, inclusive com a placa de vídeo desligada',
+        'Página abre com cerca de 0,8 MB no computador e 0,55 MB no celular',
+        'Conferido no Chrome e no motor do Safari, do celular pequeno ao monitor grande',
       ],
       en: [
-        'One page, no framework and no build step',
-        'The form qualifies the lead and opens WhatsApp',
-        'Hosted on Vercel',
+        'The opening drawn on screen becomes a WhatsApp quote request, with type and measurements included',
+        'Door and glass layers modeled in three.js and delivered as frames: no 3D runs on the visitor device',
+        'Scroll measured at 60 frames per second, even with the graphics card turned off',
+        'The page opens at around 0.8 MB on desktop and 0.55 MB on phones',
+        'Checked in Chrome and in the Safari engine, from a small phone to a large monitor',
       ],
     },
-    tags: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    tags: ['Astro', 'TypeScript', 'three.js', 'GSAP', 'Lenis', 'Vercel'],
     media: {
       frame: 'desktop',
-      src: '/cases/aluplex/capa.webp',
-      video: '/cases/aluplex/scroll.mp4',
-      poster: '/cases/aluplex/poster.webp',
+      src: '/cases/aluplex/capa-v2.webp',
+      video: '/cases/aluplex/tour-v2.mp4',
+      poster: '/cases/aluplex/poster-v2.webp',
       alt: {
-        pt: 'Topo da landing da Aluplex, com uma fachada de vidro ao fundo',
-        en: 'Top of the Aluplex landing page, with a glass façade behind it',
+        pt: 'Casa com frente toda de vidro no cerrado, refletindo o céu, com o título O céu entra em casa',
+        en: 'House with an all-glass front in the Brazilian savanna, reflecting the sky, with the headline O céu entra em casa',
       },
     },
-    links: [
-      { kind: 'site', href: 'https://site-aluplex.vercel.app' },
-      { kind: 'github', href: 'https://github.com/WinistonAlle/site-aluplex' },
-    ],
+    links: [{ kind: 'site', href: 'https://aluplex-vidros.vercel.app' }],
+    problem: {
+      pt: [
+        'A Aluplex faz pele de vidro, structural glazing, esquadrias de alumínio, portas pivotantes e guarda-corpos. A primeira versão do site explicava tudo isso em texto e cartões, e vidro é difícil de vender assim: quem está construindo quer imaginar o resultado na própria casa.',
+        'O orçamento passava por um formulário de escopo e faixa de investimento. Faltava o que mais importa numa peça sob medida: o tipo e o tamanho do vão. E pouca gente sabe dizer de cabeça se 3 metros é muito ou pouco.',
+      ],
+      en: [
+        'Aluplex makes curtain walls, structural glazing, aluminium frames, pivot doors and glass railings. The first version of the site explained all of it in text and cards, and glass is hard to sell that way: people who are building want to picture the result in their own house.',
+        'Quotes went through a form with scope and budget range. It left out what matters most in a made-to-measure piece: the type and size of the opening. And few people can tell off the top of their head whether 3 meters is a lot or a little.',
+      ],
+    },
+    solution: {
+      pt: [
+        'O site parte do que o vidro faz. De dia ele devolve o céu, à noite mostra a casa. As duas fotos do começo se encaixam ponto a ponto, então basta rolar para anoitecer e ver as folhas de vidro acenderem uma a uma.',
+        'Os serviços são folhas de correr, que deslizam como uma esquadria de verdade. Depois uma porta pivotante gira com a rolagem, e o vidro laminado se abre em camadas para mostrar a película que segura os cacos e o perfil de alumínio por dentro.',
+        'Em Desenhe o seu vão, a pessoa puxa o canto do vidro até chegar na medida, com alguém ao lado para dar a escala, e escolhe entre porta de correr, pivotante, vidro fixo ou guarda-corpo. O que está na tela vira a mensagem do orçamento.',
+        'Nas dúvidas, o vidro está embaçado e limpa quando a mão passa. As imagens foram dirigidas e geradas com IA, e por isso o site não apresenta nenhuma delas como obra entregue. O 3D já vem pronto em quadros, que saem da memória quando a pessoa passa da dobra, para rodar liso também em computador simples.',
+      ],
+      en: [
+        'The site starts from what glass does. By day it gives back the sky, by night it shows the house. The two opening photos match point by point, so scrolling is enough to bring nightfall and watch the panes light up one by one.',
+        'The services are sliding panes that move like a real window frame. Then a pivot door turns with the scroll, and the laminated glass opens into layers to show the film that holds the shards and the inside of the aluminium profile.',
+        'In Desenhe o seu vão, visitors drag the corner of the glass to the size they need, with a person next to it for scale, and choose between sliding, pivot, fixed glass or railing. What is on screen becomes the quote message.',
+        'In the questions section the glass is fogged and clears when a hand passes over it. The images were directed and generated with AI, so the site presents none of them as finished work. The 3D comes ready as frames, which leave memory once the visitor moves past that section, so it also runs smoothly on basic computers.',
+      ],
+    },
     gallery: [
-      {
-        src: '/cases/aluplex/solucoes.webp',
-        alt: {
-          pt: 'Grade com as cinco soluções da Aluplex',
-          en: "Grid with Aluplex's five solutions",
-        },
-        caption: {
-          pt: 'As cinco soluções da empresa, cada uma com a foto da coisa pronta. Quem chega procurando "guarda-corpo de vidro" acha o nome que procurava sem ler o resto da página.',
-          en: 'The five solutions, each with a photo of the finished job. Someone arriving in search of "glass railing" finds the words they came for without reading the rest of the page.',
-        },
-      },
-      {
-        src: '/cases/aluplex/obras.webp',
-        alt: {
-          pt: 'Carrossel de obras entregues, com a peça central colorida',
-          en: 'Carousel of completed jobs, with the centre item in colour',
-        },
-        caption: {
-          pt: 'O carrossel de obras entregues. Só a peça em foco fica colorida, as vizinhas ficam em preto e branco, então o olho sabe onde parar.',
-          en: 'The carousel of completed jobs. Only the item in focus keeps its colour, its neighbours go black and white, so the eye knows where to stop.',
-        },
-      },
-      {
-        src: '/cases/aluplex/numeros.webp',
-        alt: {
-          pt: 'Seção de engenharia com os números da empresa',
-          en: "Engineering section with the company's numbers",
-        },
-        caption: {
-          pt: 'Os números que sustentam o discurso: 250 obras entregues, 120 mil m² instalados, 15 anos de mercado. Numa compra cara, é isso que responde "posso confiar?".',
-          en: 'The numbers that back the pitch: 250 jobs delivered, 120,000 m² installed, 15 years in business. On an expensive purchase, this is what answers "can I trust them?".',
-        },
-      },
-      {
-        src: '/cases/aluplex/orcamento.webp',
-        alt: {
-          pt: 'Formulário de orçamento com escopo e faixa de investimento',
-          en: 'Quote form with scope and budget range',
-        },
-        caption: {
-          pt: 'O formulário de orçamento. Escopo e faixa de investimento viram uma mensagem pronta no WhatsApp da empresa, e o vendedor já abre a conversa sabendo do que se trata.',
-          en: "The quote form. Scope and budget range become a ready-made message in the company's WhatsApp, so the salesperson opens the conversation already knowing what it is about.",
-        },
-      },
+      { src: '/cases/aluplex/noite-v2.webp', alt: { pt: 'A mesma casa de vidro à noite, com a sala acesa e o título E à noite, a casa acende', en: 'The same glass house at night, with the living room lit and the headline E à noite, a casa acende' }, caption: { pt: 'Rolar a página faz anoitecer. As folhas de vidro acendem uma por uma.', en: 'Scrolling brings nightfall. The glass panes light up one by one.' } },
+      { src: '/cases/aluplex/folhas-v2.webp', alt: { pt: 'Quatro folhas de correr com os serviços, a de pele de vidro aberta mostrando um prédio', en: 'Four sliding panes with the services, the curtain wall one open and showing a building' }, caption: { pt: 'Os serviços são folhas de correr: uma abre, as outras se recolhem.', en: 'The services are sliding panes: one opens and the others tuck away.' } },
+      { src: '/cases/aluplex/porta-v2.webp', alt: { pt: 'Porta pivotante de vidro entreaberta diante de um pôr do sol, com o título Uma parede que gira', en: 'Glass pivot door half open in front of a sunset, with the headline Uma parede que gira' }, caption: { pt: 'A porta gira conforme a página rola e deixa a paisagem entrar.', en: 'The door turns as the page scrolls and lets the landscape in.' } },
+      { src: '/cases/aluplex/camadas-v2.webp', alt: { pt: 'Chapas de vidro separadas no ar ao lado do perfil de alumínio cortado, com o título Vidro que segura', en: 'Glass sheets floating apart next to a cut aluminium profile, with the headline Vidro que segura' }, caption: { pt: 'O laminado aberto em camadas, até se fechar dentro do perfil de alumínio.', en: 'Laminated glass opened into layers, until it closes inside the aluminium profile.' } },
+      { src: '/cases/aluplex/vao-v2.webp', alt: { pt: 'Janela de vidro desenhada numa parede de concreto, com medidas, réguas e uma mulher ao lado como escala', en: 'Glass window drawn on a concrete wall, with measurements, sliders and a woman next to it for scale' }, caption: { pt: 'A pessoa puxa o canto, vê o tamanho real e manda a medida pronta no WhatsApp.', en: 'Visitors drag the corner, see the real size and send the measurements over WhatsApp.' } },
+      { src: '/cases/aluplex/instala-v2.webp', alt: { pt: 'Dois instaladores guiando uma chapa de vidro içada por ventosas, com o título Vidro no lugar', en: 'Two installers guiding a glass sheet lifted by suction cups, with the headline Vidro no lugar' }, caption: { pt: 'A chapa içada passa pelo meio do título. É a dobra da equipe própria.', en: 'The lifted sheet passes through the middle of the headline. This section is about the in-house team.' } },
+      { src: '/cases/aluplex/duvidas-v2.webp', alt: { pt: 'Janela de seis vidros embaçados com perguntas, um deles limpo mostrando a resposta', en: 'Window with six fogged panes holding questions, one of them clear and showing the answer' }, caption: { pt: 'O vidro embaçado limpa com o mouse ou com o dedo, e embaça de novo depois.', en: 'The fogged glass clears with the mouse or a finger, then fogs up again.' } },
+      { src: '/cases/aluplex/celular-v2.webp', alt: { pt: 'Três telas de celular: a casa de vidro, a porta pivotante e as camadas do vidro', en: 'Three phone screens: the glass house, the pivot door and the glass layers' }, caption: { pt: 'No celular, a foto foi refeita em pé e o orçamento já está na primeira tela.', en: 'On phones the photo was remade in portrait and the quote button is on the first screen.' } },
+      { src: '/cases/aluplex/celular-2-v2.webp', alt: { pt: 'Três telas de celular: o desenho do vão, as dúvidas no vidro embaçado e o final com a logo', en: 'Three phone screens: the opening tool, the questions on fogged glass and the ending with the logo' }, caption: { pt: 'Desenhar o vão e limpar o vidro também funcionam com o dedo.', en: 'Drawing the opening and clearing the glass also work with a finger.' } },
     ],
   },
   {
