@@ -986,84 +986,134 @@ export const PROJECTS: Project[] = [
     context: 'Cliente',
     groups: ['gostinho-mineiro'],
     line: {
-      pt: 'Totem de autoatendimento da loja: o cliente monta o pedido na tela e o caixa só cobra.',
-      en: 'Self-service kiosk for the shop: the customer builds the order on screen and the till only takes the money.',
+      pt: 'Totem de autoatendimento da loja: a pessoa escolhe por foto, vê o preço de atacado abrir sozinho aos 10 kg e sai com uma senha para pagar no caixa.',
+      en: 'Self-service kiosk for the shop: people choose by photo, watch the wholesale price unlock by itself at 10 kg and leave with a number to pay at the till.',
     },
     stat: {
       pt: [
-        '178 produtos no catálogo, 177 já casados com o ERP',
-        'O pedido sai do totem pronto pra ser cobrado no PDV',
-        'PWA em tela cheia, servida pelo servidor da própria loja',
+        'Segunda versão, com a interface refeita do zero; hoje no ar em demonstração, antes de entrar na loja',
+        'A regra do atacado saiu da análise de 2.487 vendas do PDV',
+        'As sugestões da sacola vêm do que os clientes já compram junto',
+        'Dez temas, que trocam sozinhos conforme a época do ano',
+        '25 roteiros de teste percorrem o totem num navegador de verdade',
       ],
       en: [
-        '178 products in the catalog, 177 already matched to the ERP',
-        'The order leaves the kiosk ready to be charged at the POS',
-        "Full-screen PWA, served from the shop's own server",
+        'Second version, with the interface rebuilt from scratch; now live as a demo, before going into the shop',
+        'The wholesale rule came from analysing 2,487 POS sales',
+        'Bag suggestions come from what customers already buy together',
+        'Ten themes that switch by themselves with the time of year',
+        '25 test scripts walk through the kiosk in a real browser',
       ],
     },
-    tags: ['React', 'TypeScript', 'Supabase', 'PWA'],
+    tags: ['React', 'TypeScript', 'Supabase', 'PWA', 'Playwright'],
     media: {
       frame: 'totem',
-      src: '/cases/totem/capa.webp',
-      video: '/cases/totem/scroll.mp4',
-      poster: '/cases/totem/poster.webp',
+      src: '/cases/totem/capa-v2.webp',
+      video: '/cases/totem/tour-v2.mp4',
+      poster: '/cases/totem/poster-v2.webp',
       alt: {
-        pt: 'Tela de abertura do totem, com a marca e o botão de começar',
-        en: 'Kiosk welcome screen, with the brand and the start button',
+        pt: 'Tela de abertura do totem em vermelho e amarelo, com a foto de pães de queijo e o botão Toque para pedir',
+        en: 'Kiosk welcome screen in red and yellow, with a photo of cheese breads and the Tap to order button',
       },
     },
     problem: {
       pt: [
-        'Fila na loja. E boa parte dela não era gente pagando: era gente decidindo, parada na frente do balcão.',
-        'Escolher leva tempo, e ali esse tempo acontecia no lugar mais caro possível, com o caixa ocupado e a fila crescendo atrás.',
+        'Boa parte da fila da loja não é gente pagando: é gente decidindo, parada na frente do balcão. O totem existe para levar essa escolha para antes do caixa.',
+        'A primeira versão fazia isso com cara de catálogo de site. Ela também não explicava a dúvida mais comum da loja: quanto falta para o pedido virar atacado.',
       ],
       en: [
-        'Queues in the shop. And much of the queue was not people paying: it was people deciding, standing at the counter.',
-        'Choosing takes time, and there that time happened in the most expensive place possible, with the till occupied and the line growing behind.',
+        'Much of the queue in the shop is not people paying: it is people deciding, standing at the counter. The kiosk exists to move that choice to before the till.',
+        'The first version did it looking like a website catalog. It also did not answer the most common question in the shop: how much is missing for the order to become wholesale.',
       ],
     },
     solution: {
       pt: [
-        'Agora escolher acontece antes do caixa, no totem, e no tempo de cada um. Ninguém mais segura a fila lendo o catálogo.',
-        'O pedido confirmado cai montado na fila do PDV, e de lá vira documento no CIGAM sem ninguém redigitar. Ao caixa sobrou a parte rápida: abrir e cobrar.',
+        'Refiz a interface tendo como referência os totens de fast food: foto grande, letra grande, poucas palavras e botões que se acertam de pé. A pessoa começa escolhendo entre varejo e atacado, e uma barra mostra quantos quilos faltam. Aos 10 kg, misturando o que quiser, o pedido inteiro muda de preço e a tela comemora.',
+        'A promoção dos potes de alho virou uma tela própria: escolhe um sabor, escolhe o outro, paga um. Na sacola, as sugestões mostram o que costuma ir junto com aquele produto, com base nas vendas reais.',
+        'No fim a pessoa digita o nome e recebe uma senha de três dígitos. O pagamento continua no caixa, e o pedido foi desenhado para chegar pronto ao PDV, sem ninguém redigitar.',
       ],
       en: [
-        'Choosing now happens before the till, at the kiosk, at each person’s own pace. Nobody holds up the queue reading the catalog.',
-        'The confirmed order lands fully built in the POS queue, and from there it becomes a document in CIGAM with nobody retyping it. What is left for the till is the fast part: open and charge.',
+        'I rebuilt the interface with fast-food kiosks as the reference: big photos, big type, few words and buttons that are easy to hit standing up. People start by choosing retail or wholesale, and a bar shows how many kilos are missing. At 10 kg, mixing anything, the whole order changes price and the screen celebrates.',
+        'The garlic cream offer became its own screen: pick one flavour, pick the other, pay for one. In the bag, suggestions show what usually goes with that product, based on real sales.',
+        'At the end people type their name and get a three-digit number. Payment stays at the till, and the order was designed to reach the POS ready, with nobody retyping it.',
       ],
     },
     gallery: [
       {
-        src: '/cases/totem/catalogo.webp',
+        src: '/cases/totem/escolha-v2.webp',
         alt: {
-          pt: 'Catálogo do totem, com as categorias na lateral e os produtos em grade',
-          en: 'Kiosk catalog, with categories on the side and products in a grid',
+          pt: 'Tela Como vai ser hoje?, com os cartões Varejo e Atacado ocupando a altura toda',
+          en: 'How will it be today? screen, with the Retail and Wholesale cards filling the full height',
         },
         caption: {
-          pt: 'Tudo ao alcance do polegar, sem menu escondido: as categorias ficam abertas na lateral e cada produto tem foto, preço e o botão de adicionar na mesma célula. Quem está de pé na loja não vai caçar submenu.',
-          en: 'Everything within thumb reach, nothing hidden in a menu: categories stay open on the side and each product carries photo, price and the add button in the same cell. Someone standing in a shop will not go hunting through submenus.',
+          pt: 'A primeira pergunta é a que muda o preço de tudo. São dois cartões do tamanho da tela, cada um com a regra em uma linha.',
+          en: 'The first question is the one that changes every price. Two screen-sized cards, each with its rule in one line.',
         },
       },
       {
-        src: '/cases/totem/sacola.webp',
+        src: '/cases/totem/destaques-v2.webp',
         alt: {
-          pt: 'Catálogo com a sacola mostrando itens e total na parte de baixo',
-          en: 'Catalog with the bag showing items and total along the bottom',
+          pt: 'Destaques do totem, com as categorias em foto na lateral, um banner e os produtos em três colunas',
+          en: 'Kiosk highlights, with photo categories on the side, a banner and products in three columns',
         },
         caption: {
-          pt: 'A sacola acompanha a pessoa pelo catálogo inteiro, com a conta somando ao vivo. Numa loja, saber quanto já deu antes de chegar no caixa é o que evita a desistência na frente da fila.',
-          en: 'The bag follows the person through the whole catalog, with the total adding up live. In a shop, knowing the running total before reaching the till is what prevents someone backing out in front of the queue.',
+          pt: 'As categorias ficam sempre abertas na lateral, em foto. A ordem dos destaques segue o que a loja mais vende.',
+          en: 'Categories stay open on the side, as photos. The highlights follow what the shop sells most.',
         },
       },
       {
-        src: '/cases/totem/revisao.webp',
+        src: '/cases/totem/produto-v2.webp',
         alt: {
-          pt: 'Revisão do pedido, com itens, quantidades e total antes de confirmar',
-          en: 'Order review, with items, quantities and total before confirming',
+          pt: 'Pão de Queijo Premium com escolha de peso, pacote e a comparação entre varejo e atacado',
+          en: 'Premium cheese bread with a choice of weight and pack, and retail compared to wholesale',
         },
         caption: {
-          pt: 'A última tela do totem, e ela não cobra nada. O pedido confirmado aqui vai para a fila do PDV, e o caixa só abre e recebe. É esse recorte que faz o totem valer: ele tira do balcão a parte demorada, que é decidir.',
-          en: 'The last screen of the kiosk, and it takes no payment. The order confirmed here goes into the POS queue, and the cashier just opens it and collects. That split is what makes the kiosk worth it: it takes the slow part, deciding, off the counter.',
+          pt: 'O mesmo pão de queijo existe em vários pesos e pacotes. Em vez de um card para cada, um produto só, com varejo e atacado lado a lado.',
+          en: 'The same cheese bread comes in several weights and packs. Instead of one card each, a single product, with retail and wholesale side by side.',
+        },
+      },
+      {
+        src: '/cases/totem/leve-v2.webp',
+        alt: {
+          pt: 'Promoção Compre 1, leve outro, com a escolha dos dois sabores de alho em creme',
+          en: 'Buy 1, take another offer, with the choice of two garlic cream flavours',
+        },
+        caption: {
+          pt: 'Compre 1, leve outro: a tela deixa claro qual pote a pessoa paga e qual vai por conta da casa.',
+          en: 'Buy 1, take another: the screen makes clear which jar you pay for and which one is on the house.',
+        },
+      },
+      {
+        src: '/cases/totem/festa-v2.webp',
+        alt: {
+          pt: 'Aviso Atacado liberado, você economiza R$ 99,00, com confete e pães de queijo caindo',
+          en: 'Wholesale unlocked message, saving R$ 99.00, with confetti and cheese breads falling',
+        },
+        caption: {
+          pt: 'Aos 10 kg caem confete e pão de queijo, e todos os preços mudam na hora. A animação não trava a tela: dá para continuar tocando.',
+          en: 'At 10 kg, confetti and cheese breads fall and every price changes at once. The animation does not block the screen: you can keep tapping.',
+        },
+      },
+      {
+        src: '/cases/totem/sacola-v2.webp',
+        alt: {
+          pt: 'Sacola com dois itens, preço de atacado liberado e quatro sugestões de produtos',
+          en: 'Bag with two items, wholesale price unlocked and four product suggestions',
+        },
+        caption: {
+          pt: 'A sacola mostra a economia e o que combina com o pedido, com frases como “6 em cada 10 levam com Coxinha com Requeijão”.',
+          en: 'The bag shows the savings and what goes with the order, with lines like “6 out of 10 take it with cream cheese coxinha”.',
+        },
+      },
+      {
+        src: '/cases/totem/senha-v2.webp',
+        alt: {
+          pt: 'Tela final com a senha 025 em destaque e o aviso para ir até o caixa',
+          en: 'Final screen with the number 025 and the message to go to the till',
+        },
+        caption: {
+          pt: 'O fim é uma senha grande e uma instrução só. Nesta demonstração, nenhum pedido vai para a loja.',
+          en: 'It ends with a big number and a single instruction. In this demo, no order reaches the shop.',
         },
       },
     ],
