@@ -1,13 +1,14 @@
 // Mídia de case a partir do site no ar: fotos 1800x1140, três celulares numa folha e o vídeo de passeio 1400x886.
 // Uso: node scripts/case.mjs <url> <pasta> <roteiro.json> [fotos|celular|tour]
-// roteiro: { ate?: máximo de quadros do vídeo (para regravar só o começo), sufixo?: '-v2' (mídia trocada precisa de nome novo, por causa do cache), inicio?: ms de espera ao abrir, fotos: d? = fração da altura da dobra a descer, fotos: [{ nome, sel, f?, clica?, espera? }], celular: [[sel, f?]...] (múltiplos de 3), abertura?: ms, pular?: "chave do sessionStorage" }
+// roteiro: { ate?: máximo de quadros do vídeo (para regravar só o começo), sufixo?: '-v2' (mídia trocada precisa de nome novo, por causa do cache), inicio?: ms de espera ao abrir, fotos: d? = fração da altura da dobra a descer, fotos: [{ nome, sel, f?, clica?, espera? }], celular: [[sel, f?]...] (múltiplos de 3), abertura?: ms, pular?: "chave do sessionStorage", css?: estilo extra só na gravação, ex.: "#resultados{display:none}" para paciente sem autorização }
 import { createRequire } from 'module'; import fs from 'fs'; import { execFileSync } from 'child_process';
 const { chromium } = createRequire(process.env.HOME + '/Desktop/projetos/pessoal/onboarding-clientes/')('playwright-core');
 const [url, pasta, rot, so] = process.argv.slice(2); const R = JSON.parse(fs.readFileSync(rot, 'utf8')); const S = R.sufixo ?? ''; fs.mkdirSync(pasta, { recursive: true });
 const tmp = fs.mkdtempSync((process.env.TMPDIR || '/tmp').replace(/\/$/, '') + '/case-');
 const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu', '--hide-scrollbars'] });
+const estilo = async (p) => { if (R.css) await p.route((u) => u.href === new URL(url).href, async (r) => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()).replace('</head>', `<style>${R.css}</style></head>`) }); }); };
 const abre = async (w, h, dpr, pula = true, toque = false) => { const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: toque, isMobile: toque });
-  if (pula && R.pular) await p.addInitScript((k) => { try { sessionStorage.setItem(k, '1'); } catch {} }, R.pular);
+  await estilo(p); if (pula && R.pular) await p.addInitScript((k) => { try { sessionStorage.setItem(k, '1'); } catch {} }, R.pular);
   await p.goto(url, { waitUntil: 'networkidle' }); await p.waitForTimeout(R.inicio ?? 1500); return p; };
 const vai = async (p, sel, f = 0, d = 0) => { await p.evaluate(([s, f, d]) => { const e = document.querySelector(s); if (!e) throw new Error('sem ' + s); const r = e.getBoundingClientRect(); const y = r.top + scrollY - innerHeight * f + r.height * d; window.__lenis?.scrollTo?.(y, { immediate: true }); scrollTo(0, y); }, [sel, f, d]); };
 const fotos = async () => { const p = await abre(1440, 912, 1.25);
@@ -31,7 +32,7 @@ for i, f in enumerate(sys.argv[2:5]):
     x = x0 + i * (w + gap); fundo.paste((0, 0, 0), (x - 30, 70 - 30), sombra); fundo.paste(im, (x, 70), m)
 fundo.save(sys.argv[5])`, R.fundo || '#eeeeee', ...tiras.slice(g * 3, g * 3 + 3), `${tmp}/${nome}.png`]);
     execFileSync('cwebp', ['-quiet', '-q', '84', `${tmp}/${nome}.png`, '-o', `${pasta}/${nome}${S}.webp`]); console.log('celular', nome); } };
-const tour = async () => { const K = 0.35; const ctx = await b.newContext({ viewport: { width: 1400, height: 886 }, deviceScaleFactor: 1 }); const p = await ctx.newPage();
+const tour = async () => { const K = 0.35; const ctx = await b.newContext({ viewport: { width: 1400, height: 886 }, deviceScaleFactor: 1 }); const p = await ctx.newPage(); await estilo(p);
   await p.addInitScript((K) => { const pn = performance.now.bind(performance), t0 = pn(); performance.now = () => t0 + (pn() - t0) * K; const dn = Date.now, d0 = dn(); Date.now = () => d0 + (dn() - d0) * K;
     const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (cb) => raf(() => cb(performance.now()));
     const st = window.setTimeout.bind(window), si = window.setInterval.bind(window); window.setTimeout = (f, d = 0, ...a) => st(f, d / K, ...a); window.setInterval = (f, d = 0, ...a) => si(f, d / K, ...a);
