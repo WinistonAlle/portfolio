@@ -1,6 +1,6 @@
 // Mídia de case a partir do site no ar: fotos 1800x1140, três celulares numa folha e o vídeo de passeio 1400x886.
 // Uso: node scripts/case.mjs <url> <pasta> <roteiro.json> [fotos|celular|tour]
-// roteiro: { ate?: máximo de quadros do vídeo (para regravar só o começo), sufixo?: '-v2' (mídia trocada precisa de nome novo, por causa do cache), inicio?: ms de espera ao abrir, capaVideo?: quadro do poster (160), fotos: d? = fração da altura da dobra a descer, fotos: [{ nome, sel, f?, clica?, espera? }], celular: [[sel, f?]...] (múltiplos de 3), abertura?: ms, pular?: "chave do sessionStorage", css?: estilo extra só na gravação, ex.: "#resultados{display:none}" para paciente sem autorização }
+// roteiro: { ate?: máximo de quadros do vídeo (para regravar só o começo), sufixo?: '-v2' (mídia trocada precisa de nome novo, por causa do cache), inicio?: ms de espera ao abrir, capaVideo?: quadro do poster (160), fotos: d? = fração da altura da dobra a descer, fotos: [{ nome, sel, f?, clica?, espera?, url?: outra página, roda?: JS antes da foto }], celular: [[sel, f?, clica?, d?, página?]...] (múltiplos de 3), abertura?: ms, pular?: "chave do sessionStorage", css?: estilo extra só na gravação, ex.: "#resultados{display:none}" para paciente sem autorização }
 import { createRequire } from 'module'; import fs from 'fs'; import { execFileSync } from 'child_process';
 const { chromium } = createRequire(process.env.HOME + '/Desktop/projetos/pessoal/onboarding-clientes/')('playwright-core');
 const [url, pasta, rot, so] = process.argv.slice(2); const R = JSON.parse(fs.readFileSync(rot, 'utf8')); const S = R.sufixo ?? ''; fs.mkdirSync(pasta, { recursive: true });
@@ -12,11 +12,11 @@ const abre = async (w, h, dpr, pula = true, toque = false) => { const p = await 
   await p.goto(url, { waitUntil: 'networkidle' }); await p.waitForTimeout(R.inicio ?? 1500); return p; };
 const vai = async (p, sel, f = 0, d = 0) => { await p.evaluate(([s, f, d]) => { const e = document.querySelector(s); if (!e) throw new Error('sem ' + s); const r = e.getBoundingClientRect(); const y = r.top + scrollY - innerHeight * f + r.height * d; window.__lenis?.scrollTo?.(y, { immediate: true }); scrollTo(0, y); }, [sel, f, d]); };
 const fotos = async () => { const p = await abre(1440, 912, 1.25);
-  for (const x of R.fotos) { await vai(p, x.sel, x.f, x.d); await p.waitForTimeout(1200); if (x.clica) { await p.dispatchEvent(x.clica, 'click'); } await p.mouse.move(720, 2); await p.waitForTimeout(x.espera ?? 2200);
+  for (const x of R.fotos) { if (x.url) { await p.goto(new URL(x.url, url).href, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500); } if (x.roda) await p.evaluate(x.roda); await vai(p, x.sel, x.f, x.d); await p.waitForTimeout(1200); if (x.clica) { await p.dispatchEvent(x.clica, 'click'); } await p.mouse.move(720, 2); await p.waitForTimeout(x.espera ?? 2200);
     await p.screenshot({ path: `${tmp}/${x.nome}.png` }); execFileSync('cwebp', ['-quiet', '-q', '82', `${tmp}/${x.nome}.png`, '-o', `${pasta}/${x.nome}${S}.webp`]); console.log('foto', x.nome); }
   await p.close(); };
 const celular = async () => { const p = await abre(390, 844, 2, true, true); const tiras = [];
-  for (const [i, [sel, f, clica, d]] of R.celular.entries()) { await vai(p, sel, f ?? 0, d ?? 0); await p.waitForTimeout(1300); if (clica) await p.click(clica); await p.waitForTimeout(1800); await p.screenshot({ path: `${tmp}/c${i}.png` }); tiras.push(`${tmp}/c${i}.png`); }
+  for (const [i, [sel, f, clica, d, pag]] of R.celular.entries()) { if (pag) { await p.goto(new URL(pag, url).href, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500); } await vai(p, sel, f ?? 0, d ?? 0); await p.waitForTimeout(1300); if (clica) await p.click(clica); await p.waitForTimeout(1800); await p.screenshot({ path: `${tmp}/c${i}.png` }); tiras.push(`${tmp}/c${i}.png`); }
   await p.close();
   for (let g = 0; g < tiras.length / 3; g++) { const nome = g ? `celular-${g + 1}` : 'celular';
     execFileSync('python3', ['-c', `
