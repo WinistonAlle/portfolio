@@ -195,81 +195,71 @@ export const PROJECTS: Project[] = [
     context: 'Cliente',
     groups: ['sites'],
     line: {
-      pt: 'Landing de uma fábrica de esquadrias de alumínio, do hero que se expande até o orçamento no WhatsApp.',
-      en: 'Landing page for an aluminium frame manufacturer, from the expanding hero to the quote on WhatsApp.',
+      pt: 'Site de uma empresa de esquadrias de alumínio sob medida: dois perfis se encaixam num corte de 45°, a janela se monta peça por peça e a pessoa escolhe como ela abre antes de pedir orçamento.',
+      en: 'Website for a made-to-measure aluminium window company: two profiles meet in a 45° cut, the window assembles piece by piece, and visitors choose how it opens before asking for a quote.',
     },
     stat: {
       pt: [
-        'React 18 direto do CDN, sem etapa de build',
-        'Hero que abre conforme a página rola',
-        'Formulário abre o WhatsApp com a mensagem pronta',
+        'Jeito de abrir e tom escolhidos na página já vão na mensagem do WhatsApp',
+        'Cinco tipos de abertura em 3D que a pessoa abre e fecha arrastando',
+        'Peças modeladas em three.js e entregues como quadros: nenhum 3D roda no aparelho de quem visita',
+        'Rolagem medida a 60 quadros por segundo, inclusive com a placa de vídeo desligada',
+        'Conferido no Chrome e no motor do Safari, do celular pequeno ao monitor grande',
       ],
       en: [
-        'React 18 straight from the CDN, no build step',
-        'A hero that opens up as the page scrolls',
-        'The form opens WhatsApp with the message written',
+        'The opening type and tone chosen on the page go straight into the WhatsApp message',
+        'Five opening types in 3D that visitors open and close by dragging',
+        'Pieces modeled in three.js and delivered as frames: no 3D runs on the visitor device',
+        'Scroll measured at 60 frames per second, even with the graphics card turned off',
+        'Checked in Chrome and in the Safari engine, from a small phone to a large monitor',
       ],
     },
-    tags: ['React', 'JavaScript', 'CSS', 'Vercel'],
+    tags: ['Astro', 'TypeScript', 'three.js', 'GSAP', 'Lenis', 'Vercel'],
     media: {
       frame: 'desktop',
-      src: '/cases/alucraft/capa.webp',
-      video: '/cases/alucraft/scroll.mp4',
-      poster: '/cases/alucraft/poster.webp',
+      src: '/cases/alucraft/capa-v2.webp',
+      video: '/cases/alucraft/tour-v2.mp4',
+      poster: '/cases/alucraft/poster-v2.webp',
       alt: {
-        pt: 'Hero da Alucraft, com a fachada de um prédio ocupando a tela inteira',
-        en: 'Alucraft hero, with a building façade filling the whole screen',
+        pt: 'Duas mãos com luvas aproximando perfis de alumínio cortados a 45 graus, com o título Tudo começa num corte de 45°',
+        en: 'Two gloved hands bringing together aluminium profiles cut at 45 degrees, with the headline Tudo começa num corte de 45°',
       },
     },
-    links: [
-      { kind: 'site', href: 'https://site-alucraft.vercel.app' },
-      { kind: 'github', href: 'https://github.com/WinistonAlle/site-alucraft' },
-    ],
+    links: [{ kind: 'site', href: 'https://alucraft-esquadrias.vercel.app' }],
+    problem: {
+      pt: [
+        'A Alucraft faz janelas, portas, fachadas, box e guarda-corpos de alumínio sob medida. A primeira versão do site mostrava os produtos num carrossel, com texto e formulário, e poderia servir a qualquer empresa do ramo.',
+        'Quem vai pedir uma janela costuma travar no nome. Maxim-ar, basculante e pivotante dizem pouco para quem está construindo a primeira casa, e o pedido de orçamento chega sem essa informação.',
+      ],
+      en: [
+        'Alucraft makes aluminium windows, doors, façades, shower enclosures and railings to measure. The first version of the site showed the products in a carousel, with text and a form, and could have belonged to any company in the trade.',
+        'People asking for a window often get stuck on the name. Awning, louvre and pivot mean little to someone building their first house, and the quote request arrives without that information.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A ideia saiu da logo: três peças cortadas que se encaixam. O corte de 45° abre o site, fecha os dois perfis da primeira tela e volta na troca das fotos, nos botões e no rodapé.',
+        'Depois do encaixe, uma janela inteira se monta com a rolagem, do vidro às roldanas. Os seis produtos dividem uma dobra só, cada um com a própria foto e o próprio botão de orçamento.',
+        'Em Como ela abre?, a pessoa escolhe pelo movimento e arrasta a peça para abrir e fechar. Em seguida escolhe o tom entre quatro perfis cortados. As duas escolhas viram a mensagem do orçamento.',
+        'As imagens foram dirigidas e geradas com IA, e por isso o site não apresenta nenhuma delas como obra entregue. O 3D já vem pronto em quadros, para rodar liso também em computador simples.',
+      ],
+      en: [
+        'The idea came from the logo: three cut pieces that fit together. The 45° cut opens the site, joins the two profiles on the first screen and returns in the photo changes, the buttons and the footer.',
+        'Once the profiles meet, a whole window assembles with the scroll, from the glass to the rollers. The six products share a single section, each with its own photo and quote button.',
+        'In Como ela abre?, visitors choose by the movement and drag the piece to open and close it. Then they pick a tone from four cut profiles. Both choices become the quote message.',
+        'The images were directed and generated with AI, so the site presents none of them as finished work. The 3D comes ready as frames, so it also runs smoothly on basic computers.',
+      ],
+    },
     gallery: [
-      {
-        src: '/cases/alucraft/catalogo.webp',
-        alt: {
-          pt: 'Carrossel de produtos da Alucraft, com a peça central em destaque',
-          en: 'Alucraft product carousel, with the centre item brought forward',
-        },
-        caption: {
-          pt: 'Os produtos num carrossel em coverflow: a peça central vem à frente e as vizinhas recuam. Numa fábrica que faz seis coisas diferentes, isso deixa mostrar uma de cada vez sem esconder o resto.',
-          en: 'Products in a coverflow carousel: the centre item comes forward and its neighbours fall back. In a factory that makes six different things, this shows one at a time without hiding the rest.',
-        },
-      },
-      {
-        src: '/cases/alucraft/garantias.webp',
-        alt: {
-          pt: 'Seção com as três garantias da Alucraft',
-          en: "Section with Alucraft's three guarantees",
-        },
-        caption: {
-          pt: 'As três objeções que aparecem em toda obra, respondidas antes de virarem pergunta: o alumínio é certificado, o prazo está em contrato e o atendimento é direto com quem executa.',
-          en: 'The three objections that come up on every job, answered before they turn into questions: the aluminium is certified, the deadline is in the contract, and you deal directly with the people doing the work.',
-        },
-      },
-      {
-        src: '/cases/alucraft/etapas.webp',
-        alt: {
-          pt: 'As quatro etapas do processo e os depoimentos de clientes',
-          en: 'The four stages of the process and the customer testimonials',
-        },
-        caption: {
-          pt: 'Medição, projeto, fabricação e instalação, com data marcada em cada etapa, e logo abaixo os depoimentos. Quem está decidindo uma obra cara quer ver o processo antes do preço.',
-          en: 'Measurement, design, manufacturing and installation, each with a date attached, and the testimonials right below. Someone deciding on an expensive job wants to see the process before the price.',
-        },
-      },
-      {
-        src: '/cases/alucraft/orcamento.webp',
-        alt: {
-          pt: 'Formulário de orçamento da Alucraft',
-          en: 'Alucraft quote form',
-        },
-        caption: {
-          pt: 'O formulário de orçamento. Nome, WhatsApp e tipo de esquadria viram uma mensagem pronta, e o envio abre a conversa direto no WhatsApp da fábrica.',
-          en: "Name, WhatsApp and frame type become a ready-made message, and submitting opens the conversation straight in the factory's WhatsApp.",
-        },
-      },
+      { src: '/cases/alucraft/montagem-v2.webp', alt: { pt: 'Janela de alumínio desmontada no ar, com folhas, cantos, trilho e roldanas separados, e o título Peça por peça', en: 'Aluminium window taken apart in mid-air, with panes, corners, track and rollers separated, and the headline Peça por peça' }, caption: { pt: 'A janela se monta conforme a página rola: vidro, cantos, roldanas e trilho.', en: 'The window assembles as the page scrolls: glass, corners, rollers and track.' } },
+      { src: '/cases/alucraft/produtos-v2.webp', alt: { pt: 'Lista de seis produtos com Box marcado, ao lado de um banheiro de azulejo verde com box de vidro', en: 'List of six products with Box selected, next to a green tiled bathroom with a glass shower enclosure' }, caption: { pt: 'Seis produtos numa dobra só. A foto troca em quatro triângulos cortados a 45°.', en: 'Six products in a single section. The photo changes in four triangles cut at 45°.' } },
+      { src: '/cases/alucraft/fachada-v2.webp', alt: { pt: 'Janela com o topo em bico acompanhando o telhado de madeira, com jardim ao fundo', en: 'Window with a pointed top following the wooden roof, with a garden behind it' }, caption: { pt: 'Vão inclinado também tem lugar na lista, com o próprio botão de orçamento.', en: 'Slanted openings are on the list too, with their own quote button.' } },
+      { src: '/cases/alucraft/abre-v2.webp', alt: { pt: 'Janela maxim-ar aberta em 3D, com a lista dos cinco jeitos de abrir e o título Como ela abre?', en: 'Awning window open in 3D, with the list of five opening types and the headline Como ela abre?' }, caption: { pt: 'Quem não sabe o nome escolhe pelo movimento e arrasta para abrir e fechar.', en: 'Anyone who does not know the name chooses by the movement and drags to open and close.' } },
+      { src: '/cases/alucraft/tons-v2.webp', alt: { pt: 'Quatro perfis de alumínio de pé com o corte à mostra, em natural, champanhe, bronze e preto', en: 'Four upright aluminium profiles showing their cut, in natural, champagne, bronze and black' }, caption: { pt: 'O perfil escolhido sobe, e a luz do galpão vai para as barras do mesmo tom.', en: 'The chosen profile rises, and the light in the warehouse moves to the bars in the same tone.' } },
+      { src: '/cases/alucraft/medida-v2.webp', alt: { pt: 'Título Sob medida apoiado em cima de uma janela larga de alumínio, com um homem ao lado', en: 'Headline Sob medida resting on top of a wide aluminium window, with a man beside it' }, caption: { pt: 'O jeito de abrir e o tom escolhidos aparecem na frase e já vão na mensagem.', en: 'The chosen opening type and tone show up in the sentence and go into the message.' } },
+      { src: '/cases/alucraft/fim-v2.webp', alt: { pt: 'Final do site com a logo da Alucraft em metal escovado e o título Tem um vão esperando?', en: 'End of the site with the Alucraft logo in brushed metal and the headline Tem um vão esperando?' }, caption: { pt: 'A logo volta no fim, com as três peças em alumínio escovado.', en: 'The logo returns at the end, its three pieces in brushed aluminium.' } },
+      { src: '/cases/alucraft/celular-v2.webp', alt: { pt: 'Três telas de celular: o corte de 45 graus, a janela se montando e a lista de produtos', en: 'Three phone screens: the 45-degree cut, the window assembling and the product list' }, caption: { pt: 'No celular, o corte continua sendo a primeira coisa que aparece.', en: 'On phones, the cut is still the first thing to appear.' } },
+      { src: '/cases/alucraft/celular-2-v2.webp', alt: { pt: 'Três telas de celular: os jeitos de abrir, os tons do alumínio e a dobra Sob medida', en: 'Three phone screens: the opening types, the aluminium tones and the Sob medida section' }, caption: { pt: 'Arrastar a janela e escolher o tom também funcionam com o dedo.', en: 'Dragging the window and choosing the tone also work with a finger.' } },
     ],
   },
   {
