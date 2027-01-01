@@ -1102,12 +1102,12 @@ export const PROJECTS: Project[] = [
     },
     stat: {
       pt: [
-        'Quarenta e seis cases, cada um com vídeo do sistema rodando de verdade',
+        'Quarenta e sete cases, cada um com vídeo do sistema rodando de verdade',
         'Português e inglês na mesma base: tradução faltando quebra o build',
         'A abertura é um MacBook 3D em three.js, guiado pela rolagem; no celular, um iPhone',
       ],
       en: [
-        'Forty-six cases, each with video of the system actually running',
+        'Forty-seven cases, each with video of the system actually running',
         'Portuguese and English from one source: a missing translation breaks the build',
         'The opening is a 3D MacBook in three.js, driven by scroll; on phones, an iPhone',
       ],
@@ -4741,6 +4741,84 @@ export const PROJECTS: Project[] = [
       { src: '/cases/beniclin/fim.webp', alt: { pt: 'Rodapé areia com a flor da logo e o nome Beniclin Saúde e Estética em tamanho grande', en: 'Sand colored footer with the logo flower and the name Beniclin Saúde e Estética in large size' }, caption: { pt: 'A logo foi redesenhada em vetor a partir de uma arte do Instagram.', en: 'The logo was redrawn as a vector from an Instagram post.' } },
       { src: '/cases/beniclin/celular.webp', alt: { pt: 'Três telas de celular: a primeira tela, a cena da queixa e a fala da Dra. Dara', en: 'Three phone screens: the first screen, the complaint scene and the words of Dr. Dara' }, caption: { pt: 'No celular, o botão de agendar e o endereço já aparecem na primeira tela.', en: 'On phones, the booking button and the address already show on the first screen.' } },
       { src: '/cases/beniclin/celular-2.webp', alt: { pt: 'Três telas de celular: os cuidados, as dúvidas em conversa e o convite para o café', en: 'Three phone screens: the treatments, the questions as a chat and the invitation for coffee' }, caption: { pt: 'Cuidados e perguntas passam de lado com o dedo.', en: 'Treatments and questions swipe sideways.' } },
+    ],
+  },
+  {
+    n: '47',
+    slug: 'dra-lais-noe-v2',
+    name: 'Dra. Laís Noé, versão 2',
+    status: 'live',
+    context: 'Cliente',
+    groups: ['sites'],
+    line: {
+      pt: 'Segunda versão do site da psiquiatra Laís Noé: o traço da logo vira um fio embolado que se acalma com a rolagem e desata, resposta a resposta, no teste de ansiedade.',
+      en: 'Second version of the website for psychiatrist Laís Noé: the line in her logo becomes a tangled thread that calms down as you scroll and loosens, answer by answer, in the anxiety check.',
+    },
+    stat: {
+      pt: [
+        'Feito como segunda opção para a cliente comparar; a primeira versão continua no ar',
+        'O mesmo conteúdo da primeira versão, com outra direção visual',
+        'Cinco páginas em Astro, publicadas fora dos buscadores',
+        'Teste de ansiedade em sete cartas; as respostas não saem do aparelho',
+        'Rolagem perto de 60 quadros por segundo no motor do Safari, em computador e celular',
+      ],
+      en: [
+        'Built as a second option for the client to compare; the first version is still online',
+        'The same content as the first version, with a different visual direction',
+        'Five pages in Astro, published out of search engines',
+        'Anxiety check on seven cards; the answers never leave the device',
+        'Scroll close to 60 frames per second on the Safari engine, at desktop and phone sizes',
+      ],
+    },
+    tags: ['Astro', 'TypeScript', 'GSAP', 'Lenis', 'Vercel'],
+    media: {
+      frame: 'desktop',
+      src: '/cases/dra-lais-noe-v2/capa.webp',
+      video: '/cases/dra-lais-noe-v2/tour.mp4',
+      poster: '/cases/dra-lais-noe-v2/poster.webp',
+      alt: {
+        pt: 'Primeira tela areia com a Dra. Laís em uma poltrona de couro, o título Ser forte o tempo todo dói. passando por trás dela e um fio caramelo embolado que vira linha',
+        en: 'Sand coloured first screen with Dr. Laís in a leather armchair, the headline Ser forte o tempo todo dói. passing behind her and a tangled caramel thread that turns into a line',
+      },
+    },
+    links: [{ kind: 'site', href: 'https://dra-lais-noe-v2.vercel.app' }],
+    problem: {
+      pt: [
+        'O primeiro site da Dra. Laís foi também um dos meus primeiros na área da saúde. Depois dele vieram muitos outros, e dava para contar a mesma história com mais força.',
+        'O conteúdo já estava quase todo validado, então o desafio era mudar a direção inteira sem mexer no que ela tinha aprovado.',
+      ],
+      en: [
+        'The first site for Dr. Laís was also one of my first in healthcare. Many others came after it, and the same story could be told with more strength.',
+        'The content was almost fully approved, so the challenge was to change the whole direction without touching what she had signed off.',
+      ],
+    },
+    solution: {
+      pt: [
+        'A ideia estava na logo dela, um L que vira cérebro em um traço só. Esse traço saiu da logo e virou o fio do site: começa embolado ao lado dela, se acalma com a rolagem e liga as duas poltronas da consulta.',
+        'O título saiu de uma arte que ela já tinha postado: ser forte o tempo todo dói. A cor de destaque começou em vinho e acabou no caramelo do couro das fotos dela, que aparece mais no perfil.',
+        'O retrato do hero foi refeito com IA a partir do ensaio dela, só para trocar a roupa, a luz e o cenário. As pessoas dos sinais e do espelho são inventadas, e nenhuma delas aparece ligada a relato.',
+        'O teste orienta e não diagnostica. Quando os sinais são intensos, o resultado mostra os telefones do CVV e do SAMU antes do botão de conversar.',
+      ],
+      en: [
+        'The idea was in her logo, an L that becomes a brain in a single stroke. That stroke left the logo and became the thread of the site: it starts tangled beside her, calms down as you scroll and joins the two armchairs of the appointment.',
+        'The headline came from a post she had already published: being strong all the time hurts. The accent colour started as wine red and ended as the caramel of the leather in her photos, which shows up more on her profile.',
+        'The hero portrait was remade with AI from her own photo shoot, only to change the clothes, the light and the setting. The people in the signs and in the mirror are invented, and none of them is tied to a testimonial.',
+        'The check guides and does not diagnose. When the signs are intense, the result shows the Brazilian crisis and emergency numbers before the button to talk.',
+      ],
+    },
+    gallery: [
+      { src: '/cases/dra-lais-noe-v2/cuidado.webp', alt: { pt: 'Dois cartões grandes lado a lado: Presencial, com a foto da médica em uma poltrona, e Online, com ela na tela de um notebook', en: 'Two large cards side by side: Presencial, with the physician in an armchair, and Online, with her on a laptop screen' }, caption: { pt: 'Duas poltronas vazias, ligadas pelo fio, viram os dois jeitos de ser atendido.', en: 'Two empty armchairs, joined by the thread, lead into the two ways of being seen.' } },
+      { src: '/cases/dra-lais-noe-v2/sinais.webp', alt: { pt: 'Mulher inquieta no sofá, de mãos apertadas, ao lado do título Quando procurar um psiquiatra? e da lista com Ansiedade em destaque', en: 'Restless woman on a sofa, hands clasped, next to the headline Quando procurar um psiquiatra? and a list with Ansiedade highlighted' }, caption: { pt: 'Cada sinal tem a própria cena, que troca com a rolagem ou com o mouse. As pessoas são geradas com IA.', en: 'Each sign has its own scene, which changes with the scroll or the mouse. The people are generated with AI.' } },
+      { src: '/cases/dra-lais-noe-v2/espelho-antes.webp', alt: { pt: 'Dobra escura com uma mulher de blazer caramelo sorrindo e o espelho ao lado dela apagado, com a frase Nem sempre quem sorri', en: 'Dark section with a smiling woman in a caramel blazer and an unlit mirror beside her, with the words Nem sempre quem sorri' }, caption: { pt: 'Primeiro só se vê o sorriso.', en: 'At first, only the smile shows.' } },
+      { src: '/cases/dra-lais-noe-v2/espelho.webp', alt: { pt: 'A mesma cena com a mulher na sombra e o reflexo dela iluminado, cansado, de olhar baixo', en: 'The same scene with the woman in shadow and her reflection lit, tired, looking down' }, caption: { pt: 'Com a rolagem, o reflexo acende e a frase se completa.', en: 'As you scroll, the reflection lights up and the sentence is completed.' } },
+      { src: '/cases/dra-lais-noe-v2/teste.webp', alt: { pt: 'Título Como anda a sua ansiedade?, o fio embolado e um monte de cartas com a pergunta 1 de 7', en: 'Headline Como anda a sua ansiedade?, the tangled thread and a stack of cards showing question 1 of 7' }, caption: { pt: 'As perguntas são um baralho. A cada resposta a carta voa e o nó se desfaz um pouco: ele mostra avanço, nunca gravidade.', en: 'The questions are a deck. With each answer the card flies off and the knot loosens a little: it shows progress, never severity.' } },
+      { src: '/cases/dra-lais-noe-v2/mitos.webp', alt: { pt: 'Seis cartas de mitos e verdades com foto, uma delas virada mostrando a palavra Mito e a explicação', en: 'Six myth and truth cards with photos, one of them flipped to show the word Mito and the explanation' }, caption: { pt: 'As seis cartas saem de um monte no centro e viram com um toque.', en: 'The six cards are dealt from a pile in the centre and flip with a tap.' } },
+      { src: '/cases/dra-lais-noe-v2/duvidas.webp', alt: { pt: 'Mão segurando um celular com uma conversa, ao lado do título Perguntas frequentes e de oito perguntas', en: 'Hand holding a phone with a chat, next to the headline Perguntas frequentes and eight questions' }, caption: { pt: 'A pessoa toca na pergunta e a resposta chega como mensagem.', en: 'Tap a question and the answer arrives as a message.' } },
+      { src: '/cases/dra-lais-noe-v2/instagram.webp', alt: { pt: 'Duas fileiras inclinadas com as artes do Instagram da médica, abaixo do título Saúde mental sem tabu', en: 'Two tilted rows of the physician’s Instagram posts below the headline Saúde mental sem tabu' }, caption: { pt: 'As fileiras correm em sentidos opostos. Esta dobra veio da primeira versão.', en: 'The rows slide in opposite directions. This section came from the first version.' } },
+      { src: '/cases/dra-lais-noe-v2/areas.webp', alt: { pt: 'Página Áreas de atendimento com o grupo Ansiedade, pânico e fobias aberto', en: 'Areas of care page with the group Ansiedade, pânico e fobias open' }, caption: { pt: 'As 14 áreas viraram quatro grupos que abrem, para ninguém precisar ler uma lista enorme.', en: 'The 14 areas became four groups that open, so nobody has to read a huge list.' } },
+      { src: '/cases/dra-lais-noe-v2/laudos.webp', alt: { pt: 'Página de laudos com as etapas da avaliação dos dois lados de uma linha curva', en: 'Medical reports page with the assessment steps on both sides of a curved line' }, caption: { pt: 'Nas etapas da avaliação, o mesmo fio vira caminho.', en: 'In the assessment steps, the same thread becomes a path.' } },
+      { src: '/cases/dra-lais-noe-v2/celular.webp', alt: { pt: 'Três telas de celular: a primeira tela, os sinais com a foto presa em cima e o espelho', en: 'Three phone screens: the first screen, the signs with the photo pinned on top and the mirror' }, caption: { pt: 'No celular a foto fica presa em cima enquanto os sinais passam.', en: 'On phones the photo stays pinned on top while the signs scroll by.' } },
+      { src: '/cases/dra-lais-noe-v2/celular-2.webp', alt: { pt: 'Três telas de celular: o teste em cartas, os mitos e as artes do Instagram', en: 'Three phone screens: the card check, the myths and the Instagram posts' }, caption: { pt: 'O teste e as cartas foram feitos para o polegar.', en: 'The check and the cards were made for the thumb.' } },
     ],
   },
 ];
