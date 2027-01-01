@@ -4757,14 +4757,14 @@ export const PROJECTS: Project[] = [
     stat: {
       pt: [
         'Feito como segunda opção para a cliente comparar; a primeira versão continua no ar',
-        'O mesmo conteúdo da primeira versão, com outra direção visual',
+        'Quase todo o conteúdo da primeira versão, com outra direção visual',
         'Cinco páginas em Astro, publicadas fora dos buscadores',
         'Teste de ansiedade em sete cartas; as respostas não saem do aparelho',
         'Rolagem perto de 60 quadros por segundo no motor do Safari, em computador e celular',
       ],
       en: [
         'Built as a second option for the client to compare; the first version is still online',
-        'The same content as the first version, with a different visual direction',
+        'Almost all the content of the first version, with a different visual direction',
         'Five pages in Astro, published out of search engines',
         'Anxiety check on seven cards; the answers never leave the device',
         'Scroll close to 60 frames per second on the Safari engine, at desktop and phone sizes',
@@ -4784,12 +4784,12 @@ export const PROJECTS: Project[] = [
     links: [{ kind: 'site', href: 'https://dra-lais-noe-v2.vercel.app' }],
     problem: {
       pt: [
-        'O primeiro site da Dra. Laís foi também um dos meus primeiros na área da saúde. Depois dele vieram muitos outros, e dava para contar a mesma história com mais força.',
-        'O conteúdo já estava quase todo validado, então o desafio era mudar a direção inteira sem mexer no que ela tinha aprovado.',
+        'A Dra. Laís já tinha um site feito por mim. Depois dele fiz vários outros na área da saúde, e dava para contar a mesma história com mais força.',
+        'O conteúdo já estava quase todo validado, então o desafio era mudar a direção visual inteira mexendo o mínimo nos textos.',
       ],
       en: [
-        'The first site for Dr. Laís was also one of my first in healthcare. Many others came after it, and the same story could be told with more strength.',
-        'The content was almost fully approved, so the challenge was to change the whole direction without touching what she had signed off.',
+        'Dr. Laís already had a site I had built. I made several others in healthcare after it, and the same story could be told with more strength.',
+        'The content was almost fully approved, so the challenge was to change the whole visual direction while touching the copy as little as possible.',
       ],
     },
     solution: {
